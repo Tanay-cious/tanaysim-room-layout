@@ -118,6 +118,34 @@ main{overflow:auto;min-width:0;position:relative}
 .kf.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .kf.on .k{border-color:var(--surface)}
 .kf.clr{color:var(--warn)}
+.keys{margin-left:0;gap:4px}
+.keys .kf{border-color:var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:11.5px}
+.keys .kf.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.lsep{width:1px;height:18px;background:var(--line);margin:0 4px}
+.fbtn{display:none}
+.fbtn b{display:inline-grid;place-items:center;min-width:17px;height:17px;border-radius:99px;background:var(--accent,#e0522f);color:#fff;font-size:10.5px;margin-left:2px;padding:0 4px}
+.fsheet{display:none}
+@media (max-width:760px){
+  .fbtn{display:inline-flex;align-items:center;gap:4px;font-weight:700}
+  .fbtn.on{border-color:var(--ink)}
+  #legend,#genSeg,label.toggle:has(#onlyTent),label.toggle:has(#onlyFree){display:none!important}
+  .fsheet{display:block;position:fixed;inset:0;z-index:40;background:rgba(10,12,20,0);pointer-events:none;transition:background .25s}
+  .fsheet.open{background:rgba(10,12,20,.45);pointer-events:auto}
+  .fspanel{position:absolute;left:0;right:0;bottom:0;max-height:82vh;display:flex;flex-direction:column;background:var(--surface);border-radius:20px 20px 0 0;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+  .fsheet.open .fspanel{transform:none}
+  .fshead{display:flex;align-items:center;padding:14px 16px 8px;font-size:16px}
+  .fshead::before{content:"";position:absolute;top:7px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:9px;background:var(--line)}
+  .fsx{margin-left:auto;border:0;background:none;color:var(--warn);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .fsbody{overflow:auto;padding:0 16px 8px}
+  .fsbody h4{margin:14px 0 8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .fsg{display:flex;flex-wrap:wrap;gap:8px}
+  .fsg .kf{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:13.5px;font-weight:600;padding:8px 13px}
+  .fsg .kf.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+  .fsg .tier{font-size:13px;padding:7px 12px 7px 9px}
+  .fsfoot{padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+  .fsfoot .btn{width:100%;padding:12px;font-size:15px;font-weight:700;border-radius:12px}
+  body.fsopen{overflow:hidden}
+}
 .k{width:14px;height:12px;border-radius:3px 3px 5px 5px;border:1.5px solid var(--faint);display:inline-block}
 .k.g{background:var(--groom);border-color:var(--groom)}
 .k.b{background:var(--bride);border-color:var(--bride)}
@@ -352,6 +380,7 @@ body.picking #pool{outline:1.5px dashed var(--accent);outline-offset:-4px}
     <div class="top">
       <div class="toprow">
         <div class="seg" id="wingSeg"><button data-w="all" class="on">All</button><button data-w="H">Heritage</button><button data-w="C">Contemporary</button><button data-w="K">Ginger by Taj</button></div>
+        <button class="btn fbtn" id="fBtn">⚙︎ Filters</button>
         <label class="toggle"><input type="checkbox" id="view3d"> 3D</label>
         <label class="toggle"><input type="checkbox" id="showNames" checked> Names</label>
         <label class="toggle"><input type="checkbox" id="onlyFree"> Only free</label>
@@ -383,6 +412,7 @@ body.picking #pool{outline:1.5px dashed var(--accent);outline-offset:-4px}
 </div>
 <div class="insp" id="insp"></div>
 <div class="nosave" id="nosave" hidden>⚠ This window can't save your changes. They'll be lost on reload. Open <b>index.html</b> in Chrome, or use <b>⬇ Backup</b> before closing.</div>
+<div class="fsheet" id="fSheet"><div class="fspanel"><div class="fshead"><b>Filters</b><button class="fsx" id="fsClear">Clear all</button></div><div class="fsbody" id="fsBody"></div><div class="fsfoot"><button class="btn primary" id="fsShow">Show rooms</button></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -876,8 +906,19 @@ function render(){
 
   // legend
   const counts={}; Object.values(R).filter(r=>!r.skip).forEach(r=>{counts[r.cat]=counts[r.cat]||[0,0];counts[r.cat][0]++;if(loadOf(r.id)<capOf(r.id))counts[r.cat][1]++;});
-  $("#legend").innerHTML=Object.entries(CAT).map(([k,v])=>`<span class="tier ${catF.has(k)?"on":""}" data-cat="${k}" style="--cc:${v.c}"><i class="sw"></i>${catName(k)} <small>${counts[k]?.[1]??0}/${counts[k]?.[0]??0} free</small></span>`).join("")
-    +`<span class="keys">${[["Groom",'<i class="k g"></i>Groom side'],["Bride",'<i class="k b"></i>Bride side'],["empty",'<i class="k"></i>Empty bed'],["pair",'<i class="k pair"></i>Give together'],["gM","♂"],["gF","♀"],["Kid","🧒 kid"],["Elder","🧓 elder"],["Old","👴 old"]].map(([k,h])=>`<button class="kf ${k[0]==="g"&&k.length===2?(genF===k[1]?"on":""):keyF.has(k)?"on":""}" data-k="${k}">${h}</button>`).join("")}${keyF.size||genF?'<button class="kf clr" data-k="clr">✕ Clear</button>':""}</span>`;
+  const kfB=([k,h])=>`<button class="kf ${k==="tent"?(onlyTent?"on":""):k[0]==="g"&&k.length===2?(genF===k[1]?"on":""):keyF.has(k)?"on":""}" data-k="${k}">${h}</button>`;
+  const GUEST_KEYS=[["Groom",'<i class="k g"></i>Groom side'],["Bride",'<i class="k b"></i>Bride side'],["gM","♂ Male"],["gF","♀ Female"],["Kid","🧒 Kid"],["Elder","🧓 Elder"],["Old","👴 Old"]];
+  const ROOM_KEYS=[["empty",'<i class="k"></i>Empty bed'],["pair",'<i class="k pair"></i>Give together']];
+  const tierB=([k,v])=>`<span class="tier ${catF.has(k)?"on":""}" data-cat="${k}" style="--cc:${v.c}"><i class="sw"></i>${catName(k)} <small>${counts[k]?.[1]??0}/${counts[k]?.[0]??0} free</small></span>`;
+  const nAct=keyF.size+(genF?1:0)+catF.size+(onlyTent?1:0);
+  $("#legend").innerHTML=`<span class="keys">${[...GUEST_KEYS,...ROOM_KEYS].map(kfB).join("")}</span><i class="lsep"></i>`+Object.entries(CAT).map(tierB).join("")
+    +(nAct?'<button class="kf clr" data-k="clr">✕ Clear</button>':"");
+  const nShow=[...document.querySelectorAll(".seat:not(.dim):not(.reserved)")].length;
+  $("#fBtn").innerHTML=`⚙︎ Filters${nAct?` <b>${nAct}</b>`:""}`; $("#fBtn").classList.toggle("on",!!nAct);
+  $("#fsBody").innerHTML=`<h4>Guests</h4><div class="fsg">${[...GUEST_KEYS,["tent",'<span class="tq">?</span> Tentative']].map(kfB).join("")}</div>
+    <h4>Rooms</h4><div class="fsg">${ROOM_KEYS.map(kfB).join("")}</div>
+    <h4>Room type</h4><div class="fsg">${Object.entries(CAT).map(tierB).join("")}</div>`;
+  $("#fsShow").textContent=`Show ${nShow} room${nShow===1?"":"s"}`;
   const all=Object.keys(R).filter(id=>!R[id].skip), occR=all.filter(id=>occOf(id).length).length, bedsAll=all.reduce((a,id)=>a+capOf(id),0);
   const trip=tripleRooms(); $("#stats").innerHTML=`<b>${occR}</b>/${all.length} rooms · <b>${done}</b>/${bedsAll} beds · <span class="trip ${trip.length>TRIPLE_MAX?"over":""}" title="Juna Mahal rooms with a 3rd person (quads & the 2BHK don't count): ${trip.join(", ")||"none"}">Triples <b>${trip.length}</b>/${TRIPLE_MAX}</span>`;
 }
@@ -908,10 +949,15 @@ $("#q").oninput=e=>{q=e.target.value.toLowerCase().trim();render();const f=docum
 $("#genSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;genF=b.dataset.g;[...b.parentNode.children].forEach(x=>x.classList.toggle("on",x===b));render();};
 $("#sideSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;sideF=b.dataset.s;[...b.parentNode.children].forEach(x=>x.classList.toggle("on",x===b));render();};
 $("#wingSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;wingF=b.dataset.w;[...b.parentNode.children].forEach(x=>x.classList.toggle("on",x===b));render();};
-$("#legend").onclick=e=>{const f=e.target.closest(".kf"); if(f){ const k=f.dataset.k;
-    if(k==="clr"){ keyF.clear(); genF=""; } else if(k==="gM"||k==="gF"){ genF=genF===k[1]?"":k[1]; } else keyF.has(k)?keyF.delete(k):keyF.add(k);
+const filterClick=e=>{const f=e.target.closest(".kf"); if(f){ const k=f.dataset.k;
+    if(k==="clr"){ keyF.clear(); genF=""; catF.clear(); onlyTent=false; $("#onlyTent").checked=false; }
+    else if(k==="tent"){ onlyTent=!onlyTent; $("#onlyTent").checked=onlyTent; } else if(k==="gM"||k==="gF"){ genF=genF===k[1]?"":k[1]; } else keyF.has(k)?keyF.delete(k):keyF.add(k);
     document.querySelectorAll("#genSeg button").forEach(x=>x.classList.toggle("on",x.dataset.g===genF)); render(); return; }
   const t=e.target.closest(".tier");if(!t)return;const k=t.dataset.cat;catF.has(k)?catF.delete(k):catF.add(k);render();};
+$("#legend").onclick=filterClick; $("#fsBody").onclick=filterClick;
+const fsOpen=o=>{$("#fSheet").classList.toggle("open",o); document.body.classList.toggle("fsopen",o);};
+$("#fBtn").onclick=()=>fsOpen(true); $("#fsShow").onclick=()=>fsOpen(false); $("#fSheet").onclick=e=>{ if(e.target.id==="fSheet") fsOpen(false); };
+$("#fsClear").onclick=()=>{ keyF.clear(); genF=""; catF.clear(); onlyTent=false; $("#onlyTent").checked=false; document.querySelectorAll("#genSeg button").forEach(x=>x.classList.toggle("on",x.dataset.g==="")); render(); };
 $("#showNames").onchange=render; $("#view3d").onchange=render; $("#onlyFree").onchange=e=>{onlyFree=e.target.checked;render();}; $("#onlyTent").onchange=e=>{onlyTent=e.target.checked;render();};
 
 function roomOrder(){return HALLS.flatMap(h=>h.floors.flatMap(f=>f.items.filter(i=>typeof i[0]==="string").map(i=>i[0])));}
