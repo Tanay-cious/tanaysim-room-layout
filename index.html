@@ -53,9 +53,9 @@ header{position:sticky;top:0;z-index:5;margin:0 -12px;padding:12px 12px 10px;bac
 .rh .c{margin-left:auto;font-size:12px;color:var(--muted)}
 .rh .c.all{color:var(--ok);font-weight:600}
 .g{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid var(--line)}
-.g{flex-wrap:wrap}
-.g .nm{flex:1 1 150px;min-width:0}
-.g .act{margin-left:auto}
+.g{display:grid;grid-template-columns:4px minmax(0,1fr) auto;column-gap:10px;row-gap:8px}
+.g .sd{grid-row:1/3}
+.g .nm{min-width:0}
 .g .nm div{font-weight:600;overflow-wrap:anywhere}
 .g .nm small{color:var(--muted);font-size:12px}
 .g .sd{width:4px;align-self:stretch;border-radius:2px;flex:none}
@@ -69,7 +69,9 @@ header{position:sticky;top:0;z-index:5;margin:0 -12px;padding:12px 12px 10px;bac
 .pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;white-space:nowrap}
 .pill.in{background:var(--ok-soft);color:var(--ok)}
 .pill.out{background:var(--out-soft);color:var(--out)}
-.chk{display:flex;gap:6px;flex-basis:100%;padding-left:14px}
+.chk{display:flex;gap:6px;align-items:center;grid-column:2/4;flex-wrap:wrap}
+.chk .when{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.chk .when.in{color:var(--ok)}
 .tick{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;min-height:32px}
 .tick i{font-style:normal;display:none;font-size:11px}
 .tick.on i{display:inline}
@@ -100,9 +102,9 @@ header{position:sticky;top:0;z-index:5;margin:0 -12px;padding:12px 12px 10px;bac
     <div class="bar" id="bar"></div>
     <input class="search" id="q" type="search" placeholder="🔍 Room no. or name" autocomplete="off">
     <div class="filters">
-      <select class="dd" id="stSel"><option value="">👥 All guests</option><option value="not">⏳ Not in</option><option value="in">✅ Checked in</option><option value="out">👋 Checked out</option></select>
-      <select class="dd" id="hSel"><option value="">🏨 Both hotels</option><option value="J">🏰 Juna Mahal</option><option value="K">🌿 Ginger by Taj</option></select>
-      <select class="dd" id="pSel"><option value="">📋 Any</option><option value="key">🔑 Key pending</option><option value="aad">🪪 Aadhaar pending</option></select>
+      <select class="dd" id="stSel"><option value="">👥 All</option><option value="not">⏳ Not in</option><option value="in">✅ In</option><option value="out">👋 Out</option></select>
+      <select class="dd" id="hSel"><option value="">🏨 Both</option><option value="J">🏰 Juna</option><option value="K">🌿 Ginger</option></select>
+      <select class="dd" id="pSel"><option value="">📋 Any</option><option value="key">🔑 Pending</option><option value="aad">🪪 Pending</option></select>
     </div>
     <div class="note" id="note"></div>
   </header>
@@ -215,12 +217,12 @@ function render(){
     return `<div class="room"><div class="rh"><b>${esc(label(r))}</b><span class="h">${hotelName(r)}</span><span class="c ${nin===all.length?"all":""}">${nin}/${all.length} in</span></div>`+
     rooms[r].map(p=>{const s=statusOf(p.name), c=CHK[p.name]||{}, b=busy.has(p.name), n=esc(p.name).replace(/'/g,"&#39;");
       const btns= s==="not"?`<button class="btn in" data-a="in" data-n="${n}" ${b?"disabled":""}>${b?"⏳":"✓ Check in"}</button>`
-        : s==="in"?`<span class="pill in">✓ ${fmt(c.in)}</span><button class="btn out" data-a="out" data-n="${n}" ${b?"disabled":""}>${b?"⏳":"👋 Out"}</button><button class="btn undo" title="Undo check-in" data-a="undoIn" data-n="${n}" ${b?"disabled":""}>↺</button>`
-        : `<span class="pill out">Out ${fmt(c.out)}</span><button class="btn undo" title="Undo check-out" data-a="undoOut" data-n="${n}" ${b?"disabled":""}>↺</button>`;
+        : s==="in"?`<button class="btn out" data-a="out" data-n="${n}" ${b?"disabled":""}>${b?"⏳":"👋 Out"}</button><button class="btn undo" title="Undo check-in" data-a="undoIn" data-n="${n}" ${b?"disabled":""}>↺</button>`
+        : `<button class="btn undo" title="Undo check-out" data-a="undoOut" data-n="${n}" ${b?"disabled":""}>↺</button>`;
       return `<div class="g ${s==="in"?"isin":s==="out"?"isout":""}"><i class="sd" style="background:${p.side==="Groom"?"var(--groom)":p.side==="Bride"?"var(--bride)":"var(--faint)"}"></i>
         <div class="nm"><div>${esc(p.name)}${p.tent?'<span class="tq">?</span>':""}</div><small>${(p.side==="Bride"?"👰 ":p.side==="Groom"?"🤵 ":"")+esc(p.family||"")}</small></div>
         <div class="act">${btns}</div>
-        <div class="chk">${[["key","🔑 Key"],["aad","🪪 Aadhaar"]].map(([f,t])=>`<button class="tick ${c[f]?"on":""}" data-t="${f}" data-n="${n}" ${b?"disabled":""} title="${c[f]?esc(fmt(c[f])):""}"><i>${c[f]?"✓":""}</i>${t}</button>`).join("")}</div></div>`;}).join("")+`</div>`;
+        <div class="chk">${[["key","🔑 Key"],["aad","🪪 Aadhaar"]].map(([f,t])=>`<button class="tick ${c[f]?"on":""}" data-t="${f}" data-n="${n}" ${b?"disabled":""} title="${c[f]?esc(fmt(c[f])):""}"><i>${c[f]?"✓":""}</i>${t}</button>`).join("")}${s==="in"?`<span class="when in">✓ In ${fmt(c.in)}</span>`:s==="out"?`<span class="when">👋 Out ${fmt(c.out)}</span>`:""}</div></div>`;}).join("")+`</div>`;
   }).join("");
 }
 $("#list").addEventListener("click",e=>{const t=e.target.closest("button[data-t]"); if(t&&!t.disabled){ tick(t.dataset.n,t.dataset.t); return; }
