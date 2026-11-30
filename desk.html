@@ -29,7 +29,8 @@ header{position:sticky;top:0;z-index:5;margin:0 -12px;padding:12px 12px 10px;bac
 .ttl{display:flex;align-items:center;gap:10px}
 .ttl h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.03em}
 .ttl h1 span{background:linear-gradient(120deg,#e0522f,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ttl a{margin-left:auto;font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--surface)}
+.ttl .mode{margin-left:auto}
+.ttl a{font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--surface)}
 .mode{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
 .mode.on{background:var(--ok-soft);color:var(--ok)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 8px}
@@ -82,7 +83,7 @@ header{position:sticky;top:0;z-index:5;margin:0 -12px;padding:12px 12px 10px;bac
 <body>
 <div class="wrap">
   <header>
-    <div class="ttl"><h1>Tanaysim <span>Desk</span></h1><span class="mode" id="mode">View only</span><a href="./">Room map →</a></div>
+    <div class="ttl"><h1>Tanaysim <span>Desk</span></h1><span class="mode" id="mode">View only</span></div>
     <div class="stats">
       <div class="st not"><b id="nNot">–</b><small>Not checked in</small></div>
       <div class="st in"><b id="nIn">–</b><small>Checked in</small></div>

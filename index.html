@@ -39,6 +39,7 @@ aside{background:var(--surface);border-right:1px solid var(--line);display:flex;
 body.ro .add,body.ro #autoBtn,body.ro #clearAuto,body.ro #saveFile,body.ro label:has(#loadFile),body.ro #saveState,body.ro #resetPlan,body.ro #resetAssign,body.ro .chip .x,body.ro .brand p{display:none!important}
 body.ro .chip{cursor:default}
 body.ro #publishBtn,body.local #publishBtn{display:none!important}
+body.ro #deskLink{display:none!important}
 #publishBtn{position:relative}
 #publishBtn.pending::after{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:#e8590c;border:2px solid var(--surface)}
 .add{padding:0 18px 10px}
@@ -353,7 +354,7 @@ body.picking #pool{outline:1.5px dashed var(--accent);outline-offset:-4px}
         <label class="toggle" title="Show only rooms with a tentative guest"><input type="checkbox" id="onlyTent"> Tentative <b id="tentN" class="tq" style="display:none"></b></label>
         <span class="spacer"></span>
         <span class="stat" id="stats"></span>
-        <a class="btn" href="desk.html" style="text-decoration:none;color:inherit">🛎 Desk</a>
+        <a class="btn" id="deskLink" href="desk.html" style="text-decoration:none;color:inherit">🛎 Desk</a>
         <button class="btn" id="copyTxt">Copy list</button>
         <button class="btn" id="exportCsv">CSV</button>
         <button class="btn ghost" id="resetAssign">Unassign all</button>
