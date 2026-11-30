@@ -968,7 +968,8 @@
    "age": "Adult",
    "family": "Kamal & Anisha",
    "id": "f115",
-   "name": "Kamal Sajnani"
+   "name": "Kamal Sajnani",
+   "tent": true
   },
   {
    "side": "Groom",
@@ -976,7 +977,8 @@
    "age": "Adult",
    "family": "Kamal & Anisha",
    "id": "f116",
-   "name": "Anisha Bilala"
+   "name": "Anisha Bilala",
+   "tent": true
   },
   {
    "side": "Bride",
@@ -1182,8 +1184,6 @@
   "f108": "K607",
   "f112": "K301",
   "f113": "K301",
-  "f115": "K303",
-  "f116": "K303",
   "f119": "K305",
   "f121": "K305",
   "f122": "K306",
@@ -1201,8 +1201,8 @@
   "f99": "K207",
   "f29": "K302",
   "f30": "K302",
-  "f85": "K504",
-  "f86": "K504",
+  "f85": "K303",
+  "f86": "K303",
   "f101": "K204",
   "f117": "K205",
   "f120": "K205"
