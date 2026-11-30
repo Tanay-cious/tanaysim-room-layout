@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tanaysim Desk</title>
+<style>
+:root{
+  --bg:#f3f4f8; --surface:#ffffff; --surface-2:#f5f6fa; --ink:#0e1016; --muted:#667085; --faint:#b3b9c6; --line:#e4e7ee;
+  --accent:#e0522f; --accent-soft:#fff0eb; --ok:#12a150; --ok-soft:#e7f8ee; --out:#64748b; --out-soft:#eef1f5;
+  --groom:#3b4fd8; --bride:#d0337a; --tent:#d97706;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 20px -4px rgba(16,24,40,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141312; --surface:#1d1c1a; --surface-2:#232220; --ink:#f1ede7; --muted:#9d968d; --faint:#5d5852; --line:#2f2d2a;
+    --accent:#ec7357; --accent-soft:#3a2420; --ok:#3ccf7d; --ok-soft:#173225; --out:#94a3b8; --out-soft:#23272d;
+    --groom:#7d8cff; --bride:#ff6fae; --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.25);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+@media (prefers-color-scheme: light){
+  body{background:radial-gradient(700px 420px at 0% -10%,rgba(224,82,47,.10),transparent 60%),radial-gradient(700px 500px at 110% 0%,rgba(99,102,241,.10),transparent 55%),var(--bg);background-attachment:fixed}
+}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 12px 90px}
+header{position:sticky;top:0;z-index:5;margin:0 -12px;padding:12px 12px 10px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.ttl{display:flex;align-items:center;gap:10px}
+.ttl h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.03em}
+.ttl h1 span{background:linear-gradient(120deg,#e0522f,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ttl a{margin-left:auto;font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--surface)}
+.mode{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
+.mode.on{background:var(--ok-soft);color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 8px}
+.st{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 10px;box-shadow:var(--shadow)}
+.st b{display:block;font-size:20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.st small{color:var(--muted);font-size:11.5px}
+.st.in b{color:var(--ok)} .st.out b{color:var(--out)} .st.not b{color:var(--accent)}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;display:flex;margin-bottom:10px}
+.bar i{display:block;height:100%}
+.search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:16px;outline:none;box-shadow:var(--shadow)}
+.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.filters{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.seg{display:inline-flex;background:var(--surface-2);border-radius:12px;padding:3px;flex:none;box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{border:0;background:none;padding:7px 11px;border-radius:9px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--ink);color:var(--surface)}
+.seg button small{font-weight:500;opacity:.7}
+.list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.room{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.rh{display:flex;align-items:baseline;gap:8px;padding:10px 12px 6px}
+.rh b{font-size:18px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rh .h{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rh .c{margin-left:auto;font-size:12px;color:var(--muted)}
+.rh .c.all{color:var(--ok);font-weight:600}
+.g{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid var(--line)}
+.g{flex-wrap:wrap}
+.g .nm{flex:1 1 150px;min-width:0}
+.g .act{margin-left:auto}
+.g .nm div{font-weight:600;overflow-wrap:anywhere}
+.g .nm small{color:var(--muted);font-size:12px}
+.g .sd{width:4px;align-self:stretch;border-radius:2px;flex:none}
+.tq{display:inline-block;font-size:10px;font-weight:800;color:#fff;background:var(--tent);border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px}
+.act{display:flex;gap:6px;align-items:center;flex:none}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;min-height:40px}
+.btn.in{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:0 4px 12px -4px var(--ok)}
+.btn.out{background:var(--surface-2);color:var(--ink)}
+.btn.undo{border:0;background:none;color:var(--muted);padding:6px;font-size:16px;min-height:0}
+.btn:disabled{opacity:.5;cursor:default}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill.in{background:var(--ok-soft);color:var(--ok)}
+.pill.out{background:var(--out-soft);color:var(--out)}
+.g.isin{background:color-mix(in srgb,var(--ok) 5%,transparent)}
+.g.isout{opacity:.75}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:14px;font-size:13px;opacity:0;transition:.25s;z-index:30;max-width:calc(100% - 24px);text-align:center;box-shadow:0 16px 40px -8px rgba(16,24,40,.45)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+.note button{border:0;background:none;color:var(--accent);font-weight:700;padding:0;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="ttl"><h1>Tanaysim <span>Desk</span></h1><span class="mode" id="mode">View only</span><a href="./">Room map →</a></div>
+    <div class="stats">
+      <div class="st not"><b id="nNot">–</b><small>Not checked in</small></div>
+      <div class="st in"><b id="nIn">–</b><small>Checked in</small></div>
+      <div class="st out"><b id="nOut">–</b><small>Checked out</small></div>
+    </div>
+    <div class="bar" id="bar"></div>
+    <input class="search" id="q" type="search" placeholder="Search room no. or guest name…" autocomplete="off">
+    <div class="filters">
+      <div class="seg" id="stSeg"><button data-s="" class="on">All</button><button data-s="not">Not checked in</button><button data-s="in">Checked in</button><button data-s="out">Checked out</button></div>
+      <div class="seg" id="hSeg"><button data-h="" class="on">Both hotels</button><button data-h="J">Juna Mahal</button><button data-h="K">Ginger, by Taj</button></div>
+    </div>
+    <div class="note" id="note"></div>
+  </header>
+  <div class="list" id="list"><div class="empty">Loading guest list…</div></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const REPO="Tanay-cious/tanaysim-room-layout";
+const API=f=>`https://api.github.com/repos/${REPO}/contents/${f}`;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const b64dec=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+const b64enc=t=>{const u=new TextEncoder().encode(t); let b=""; for(let i=0;i<u.length;i+=8192) b+=String.fromCharCode.apply(null,u.subarray(i,i+8192)); return btoa(b);};
+let toastT; const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),3500);};
+
+// token: shared once via link  …/desk.html#k=TOKEN  (kept in this phone only), or pasted when asked
+(function(){ const m=location.hash.match(/k=([^&]+)/); if(m){ try{localStorage.setItem("tanaysim.ghToken",decodeURIComponent(m[1]));}catch(e){} history.replaceState(null,"",location.pathname+location.search); } })();
+const getTok=()=>{try{return localStorage.getItem("tanaysim.ghToken")||"";}catch(e){return "";}};
+const hdr=()=>{const t=getTok(); return {Accept:"application/vnd.github+json",...(t?{Authorization:"Bearer "+t}:{})};};
+
+let PEOPLE=[], ASSIGN={}, CHK={}, CHK_SHA=null, stF="", hF="", q="", busy=new Set();
+const hotelOf=r=>r&&r.startsWith("K")?"K":"J";
+const hotelName=r=>hotelOf(r)==="K"?"Ginger, by Taj":(+r>=401?"Juna · Contemporary":"Juna · Heritage");
+const label=r=>r?(r.startsWith("K")?r.slice(1):r):"";
+const statusOf=n=>{const c=CHK[n]; return c&&c.out?"out":c&&c.in?"in":"not";};
+const fmt=iso=>{try{return new Date(iso).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});}catch(e){return "";}};
+
+async function getJSON(f){
+  try{ const r=await fetch(API(f)+"?t="+Date.now(),{cache:"no-store",headers:hdr()});
+       if(r.ok){const j=await r.json(); return {data:JSON.parse(b64dec(j.content)),sha:j.sha};}
+       if(r.status===404) return {data:null,sha:null}; }catch(e){}
+  try{ const r=await fetch(f+"?t="+Date.now(),{cache:"no-store"}); if(r.ok) return {data:await r.json(),sha:undefined}; }catch(e){}
+  return null;
+}
+async function loadAll(){
+  const [p,c]=await Promise.all([getJSON("plan.json"),getJSON("checkin.json")]);
+  if(p&&p.data){ PEOPLE=p.data.people||[]; ASSIGN=p.data.assign||{}; }
+  if(c){ CHK=(c.data&&c.data.guests)||{}; if(c.sha!==undefined) CHK_SHA=c.sha; }
+  render();
+}
+
+// save one guest's change: re-read latest file, apply, write; retry if someone else saved in between
+async function setStatus(name,change){
+  const tok=getTok();
+  if(!tok){ const t=(prompt("Paste the team's GitHub key to start ticking guests.\nIt stays on this phone only.")||"").trim(); if(!t) return; try{localStorage.setItem("tanaysim.ghToken",t);}catch(e){} }
+  busy.add(name); render();
+  try{
+    for(let attempt=0;attempt<4;attempt++){
+      const cur=await fetch(API("checkin.json")+"?t="+Date.now(),{cache:"no-store",headers:hdr()});
+      if(cur.status===401||cur.status===403) throw new Error("key");
+      let data={guests:{}}, sha=null;
+      if(cur.ok){ const j=await cur.json(); sha=j.sha; data=JSON.parse(b64dec(j.content)); data.guests=data.guests||{}; }
+      const g={...(data.guests[name]||{})}; change(g);
+      if(!g.in&&!g.out) delete data.guests[name]; else data.guests[name]=g;
+      const who=new URLSearchParams(location.search).get("by")||"desk";
+      const r=await fetch(API("checkin.json"),{method:"PUT",headers:hdr(),body:JSON.stringify({message:`Desk: ${name} ${g.out?"checked out":g.in?"checked in":"reset"} (${who})`,content:b64enc(JSON.stringify(data,null,1)),...(sha?{sha}:{})})});
+      if(r.status===409||r.status===422) continue;          // someone else saved at the same moment — try again on top of theirs
+      if(r.status===401||r.status===403||r.status===404) throw new Error("key");
+      if(!r.ok) throw new Error("GitHub said "+r.status);
+      const rj=await r.json(); CHK=data.guests; CHK_SHA=rj.content.sha; return true;
+    }
+    throw new Error("too many people saving at once: try again");
+  }catch(e){
+    if(e.message==="key"){ try{localStorage.removeItem("tanaysim.ghToken");}catch(_){} toast("That key didn't work: tap again and paste the right one"); }
+    else toast("Not saved: "+e.message);
+    return false;
+  }finally{ busy.delete(name); render(); }
+}
+const now=()=>new Date().toISOString();
+async function act(name,what){
+  const ok=await setStatus(name,g=>{
+    if(what==="in"){ g.in=now(); delete g.out; }
+    else if(what==="out"){ g.out=now(); g.in=g.in||g.out; }
+    else if(what==="undoOut"){ delete g.out; }
+    else if(what==="undoIn"){ delete g.in; delete g.out; }
+  });
+  if(ok) toast(`${name}: ${what==="in"?"checked in ✓":what==="out"?"checked out":"undone"}`);
+}
+
+function render(){
+  const placed=PEOPLE.filter(p=>ASSIGN[p.id]&&(!hF||hotelOf(ASSIGN[p.id])===hF));
+  const cnt={not:0,in:0,out:0}; placed.forEach(p=>cnt[statusOf(p.name)]++);
+  $("#nNot").textContent=cnt.not; $("#nIn").textContent=cnt.in; $("#nOut").textContent=cnt.out;
+  const T=placed.length||1;
+  $("#bar").innerHTML=`<i style="width:${cnt.in/T*100}%;background:var(--ok)"></i><i style="width:${cnt.out/T*100}%;background:var(--out)"></i>`;
+  $("#mode").textContent=getTok()?"✓ Can tick":"View only"; $("#mode").classList.toggle("on",!!getTok());
+  $("#note").innerHTML=getTok()?"":"Viewing only. To tick guests, open the link with the team key, or <button id='addKey'>add the key</button>.";
+  $("#addKey")&&($("#addKey").onclick=()=>{const t=(prompt("Paste the team's GitHub key")||"").trim(); if(t){try{localStorage.setItem("tanaysim.ghToken",t);}catch(e){} render();}});
+
+  const qq=q.toLowerCase().replace(/^(room|rm|ginger|juna|k)\s*/,"").trim();
+  const match=p=>{ if(!qq) return true; const r=label(ASSIGN[p.id]); return r===qq||r.startsWith(qq)&&/^\d+$/.test(qq)||p.name.toLowerCase().includes(qq)||(p.family||"").toLowerCase().includes(qq); };
+  const rooms={};
+  placed.filter(p=>match(p)&&(!stF||statusOf(p.name)===stF)).forEach(p=>(rooms[ASSIGN[p.id]]=rooms[ASSIGN[p.id]]||[]).push(p));
+  const ids=Object.keys(rooms).sort((a,b)=>hotelOf(a).localeCompare(hotelOf(b))||(+label(a))-(+label(b)));
+  if(!PEOPLE.length) return;
+  if(!ids.length){ $("#list").innerHTML=`<div class="empty">${q||stF?"No guests match":"Nobody here"}</div>`; return; }
+  $("#list").innerHTML=ids.map(r=>{
+    const all=PEOPLE.filter(p=>ASSIGN[p.id]===r), nin=all.filter(p=>statusOf(p.name)!=="not").length;
+    return `<div class="room"><div class="rh"><b>${esc(label(r))}</b><span class="h">${hotelName(r)}</span><span class="c ${nin===all.length?"all":""}">${nin}/${all.length} in</span></div>`+
+    rooms[r].map(p=>{const s=statusOf(p.name), c=CHK[p.name]||{}, b=busy.has(p.name), n=esc(p.name).replace(/'/g,"&#39;");
+      const btns= s==="not"?`<button class="btn in" data-a="in" data-n="${n}" ${b?"disabled":""}>${b?"Saving…":"Check in"}</button>`
+        : s==="in"?`<span class="pill in">✓ ${fmt(c.in)}</span><button class="btn out" data-a="out" data-n="${n}" ${b?"disabled":""}>${b?"…":"Check out"}</button><button class="btn undo" title="Undo check-in" data-a="undoIn" data-n="${n}" ${b?"disabled":""}>↺</button>`
+        : `<span class="pill out">Out ${fmt(c.out)}</span><button class="btn undo" title="Undo check-out" data-a="undoOut" data-n="${n}" ${b?"disabled":""}>↺</button>`;
+      return `<div class="g ${s==="in"?"isin":s==="out"?"isout":""}"><i class="sd" style="background:${p.side==="Groom"?"var(--groom)":p.side==="Bride"?"var(--bride)":"var(--faint)"}"></i>
+        <div class="nm"><div>${esc(p.name)}${p.tent?'<span class="tq">?</span>':""}</div><small>${esc([p.side&&p.side+" side",p.family].filter(Boolean).join(" · "))}</small></div>
+        <div class="act">${btns}</div></div>`;}).join("")+`</div>`;
+  }).join("");
+}
+$("#list").addEventListener("click",e=>{const b=e.target.closest("button[data-a]"); if(!b||b.disabled) return;
+  const a=b.dataset.a, n=b.dataset.n;
+  if((a==="undoIn"||a==="undoOut")&&!confirm(`Undo for ${n}?`)) return;
+  act(n,a);});
+$("#q").oninput=e=>{q=e.target.value.trim();render();};
+$("#stSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;stF=b.dataset.s;[...b.parentNode.children].forEach(x=>x.classList.toggle("on",x===b));render();};
+$("#hSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;hF=b.dataset.h;[...b.parentNode.children].forEach(x=>x.classList.toggle("on",x===b));render();};
+loadAll();
+setInterval(()=>{ if(!busy.size&&!document.hidden) loadAll(); },15000);   // pick up other phones' ticks
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) loadAll(); });
+</script>
+</body>
+</html>

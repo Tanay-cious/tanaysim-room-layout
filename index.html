@@ -6,13 +6,13 @@
 <title>Tanaysim Rooms</title>
 <style>
 :root{
-  --bg:#f4f2ee; --surface:#ffffff; --surface-2:#faf9f7; --ink:#1d1b19; --muted:#7c766f; --faint:#b9b2a9;
-  --line:#e8e4de; --accent:#b4462f; --accent-soft:#fbece8;
-  --shadow:0 1px 2px rgba(30,20,10,.05),0 4px 16px rgba(30,20,10,.05);
+  --bg:#f3f4f8; --surface:#ffffff; --surface-2:#f5f6fa; --ink:#0e1016; --muted:#667085; --faint:#b3b9c6;
+  --line:#e4e7ee; --accent:#e0522f; --accent-soft:#fff0eb;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 20px -4px rgba(16,24,40,.08);
   --c-sup:#14936b; --c-dlx:#2f6fd6; --c-ste:#8a4fd8; --c-pdx:#d98a10; --c-gv:#5a9a1e; --c-pv:#0e9bb5; --c-tv:#d6457a; --c-clk:#6b7280; --c-kdl:#334155; --c-kl:#94a3b8; --c-tent:#a16207; --c-gng:#c2410c;
   --groom:#3b4fd8; --bride:#d0337a; --noside:#a49c92;
   --pair:#e0a800; --warn:#dc3b26; --ok:#14936b;
-  --land:#f1eee9; --water:#e2f3f7; --green:#ecf5e2;
+  --land:#f1f3f7; --water:#e3f5fb; --green:#eaf6e4;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -21,6 +21,7 @@
     --land:#24221f; --water:#16313a; --green:#1f2c17; --groom:#7d8cff; --bride:#ff6fae;
   }
 }
+
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13px/1.4 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -244,6 +245,46 @@ main{overflow:auto;min-width:0;position:relative}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:12px;font-size:12.5px;opacity:0;transition:.25s;z-index:30;max-width:560px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .foot{font-size:11.5px;color:var(--muted);padding:0 22px 30px;margin-top:-90px}
+/* ---------- light theme polish (dark mode untouched) ---------- */
+@media (prefers-color-scheme: light){
+  body{background:
+    radial-gradient(900px 520px at 8% -8%, rgba(224,82,47,.10), transparent 60%),
+    radial-gradient(900px 600px at 105% 0%, rgba(99,102,241,.10), transparent 55%),
+    radial-gradient(800px 600px at 50% 115%, rgba(20,184,166,.08), transparent 60%),
+    var(--bg);background-attachment:fixed}
+  aside{background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.4);border-right:1px solid rgba(16,24,40,.06)}
+  .brand h1{font-weight:800;letter-spacing:-.03em}
+  .brand h1 span{background:linear-gradient(120deg,#e0522f,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .top{background:rgba(255,255,255,.66);backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid rgba(16,24,40,.06);box-shadow:0 1px 0 rgba(255,255,255,.8) inset}
+  .rules{background:rgba(255,255,255,.85);border-color:rgba(16,24,40,.06);box-shadow:0 1px 2px rgba(16,24,40,.04);border-radius:14px}
+  .hall{border:1px solid rgba(16,24,40,.06);border-radius:22px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -12px rgba(16,24,40,.14)}
+  .hall-h h2{font-weight:750;letter-spacing:-.02em}
+  .seg{background:var(--surface-2);border-color:transparent;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(16,24,40,.05)}
+  .seg button{border-radius:9px}
+  .seg button.on{background:var(--ink);color:#fff;box-shadow:0 2px 6px rgba(16,24,40,.25)}
+  .btn{border-radius:10px;border-color:rgba(16,24,40,.09);box-shadow:0 1px 2px rgba(16,24,40,.05)}
+  .btn:hover{border-color:rgba(16,24,40,.25);transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(180deg,#1f2330,#0e1016);border-color:#0e1016;box-shadow:0 4px 12px -2px rgba(16,24,40,.35)}
+  .btn.magic{background:linear-gradient(120deg,#e0522f,#f59e0b);box-shadow:0 6px 16px -4px rgba(224,82,47,.55)}
+  .btn.ghost{box-shadow:none}
+  .tier{border-color:rgba(16,24,40,.07);box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .tier.on{box-shadow:0 4px 12px -3px var(--cc)}
+  .search,textarea{background:#fff;border-color:rgba(16,24,40,.1);border-radius:12px}
+  .seat{border-width:1px;border-color:color-mix(in srgb,var(--cc) 30%,rgba(16,24,40,.08));border-radius:12px 12px 16px 16px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 3px 10px -4px rgba(16,24,40,.08)}
+  .seat:not(.reserved):not(.dim):hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(16,24,40,.06),0 12px 24px -8px color-mix(in srgb,var(--cc) 45%,transparent)}
+  .seat.part{background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 6%,#fff),color-mix(in srgb,var(--cc) 11%,#fff))}
+  .seat.full{background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 12%,#fff),color-mix(in srgb,var(--cc) 20%,#fff));border-color:color-mix(in srgb,var(--cc) 70%,transparent)}
+  .names .chip{background:rgba(255,255,255,.82);box-shadow:0 1px 1px rgba(16,24,40,.04)}
+  .chip{border-color:rgba(16,24,40,.08)}
+  .chip:hover{box-shadow:0 4px 12px -4px rgba(16,24,40,.18)}
+  .land{border-color:rgba(16,24,40,.08)}
+  .land.court{background:radial-gradient(ellipse at center,#fdf3c9 0%,#e3f4d9 55%,#d7efcc 100%)}
+  .land.water{background:linear-gradient(160deg,#e6f7fd,#cdeef8)}
+  .insp{border-color:rgba(16,24,40,.06);border-radius:18px;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);box-shadow:0 24px 60px -12px rgba(16,24,40,.28)}
+  .toast{border-radius:14px;box-shadow:0 16px 40px -8px rgba(16,24,40,.45)}
+  .progress .bar{border-radius:99px}
+  .badge.fl{box-shadow:0 2px 6px rgba(16,24,40,.25)}
+}
 /* ---------- phones & small tablets ---------- */
 .chip.picked{outline:2.5px solid var(--accent);outline-offset:1px;background:var(--accent-soft)}
 body.picking .seat:not(.reserved){outline:1.5px dashed color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:2px}
@@ -312,6 +353,7 @@ body.picking #pool{outline:1.5px dashed var(--accent);outline-offset:-4px}
         <label class="toggle" title="Show only rooms with a tentative guest"><input type="checkbox" id="onlyTent"> Tentative <b id="tentN" class="tq" style="display:none"></b></label>
         <span class="spacer"></span>
         <span class="stat" id="stats"></span>
+        <a class="btn" href="desk.html" style="text-decoration:none;color:inherit">🛎 Desk</a>
         <button class="btn" id="copyTxt">Copy list</button>
         <button class="btn" id="exportCsv">CSV</button>
         <button class="btn ghost" id="resetAssign">Unassign all</button>
@@ -331,11 +373,10 @@ body.picking #pool{outline:1.5px dashed var(--accent);outline-offset:-4px}
       <div class="legend" id="legend"></div>
     </div>
     <div class="halls" id="halls"></div>
-    <p class="foot">Read from the hand-drawn layout. Gold outline = rooms sharing an attached balcony/pool (give to one family). Dashed names were placed by Auto-allot; anything you drag in yourself stays locked when Auto-allot runs again. Red ⚠ = a rule is broken in that room (hover for details).</p>
   </main>
 </div>
 <div class="insp" id="insp"></div>
-<div class="nosave" id="nosave" hidden>⚠ This window can't save your changes — they'll be lost on reload. Open <b>index.html</b> in Chrome, or use <b>⬇ Backup</b> before closing.</div>
+<div class="nosave" id="nosave" hidden>⚠ This window can't save your changes. They'll be lost on reload. Open <b>index.html</b> in Chrome, or use <b>⬇ Backup</b> before closing.</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -444,13 +485,13 @@ const HALLS = [
   {wing:"H", name:"Heritage Wing", fill:true, tpl:"60px repeat(5,minmax(124px,1fr)) 64px", screen:"Rooms around the Haldi courtyard", floors:[
     {f:2, label:"2F", items:[
       [{l:"Pool + Veranda",cls:"water v"},1,1,1,2],["301",2,1],[{l:"Attached balcony",cls:"bal"},3,1],["302",4,1],["303",6,1],
-      [{l:"Open to courtyard",cls:"void"},2,2,4,3],
+      [{l:"Haldi below",cls:"void"},2,2,4,3],
       ["304",6,4],[{l:"Attached balcony",cls:"bal"},6,5],["305",5,5],["306",3,5],
       [{l:"Sangeet area",cls:"green v"},7,1,1,2],[{l:"2nd main gate",cls:"gate v"},7,4,1,2]
     ]},
     {f:1, label:"1F", items:[
       [{l:"Pool + Veranda",cls:"water v"},1,1,1,2],["201",2,1],["202",3,1],["203",4,1],["204",6,1],
-      [{l:"Open to Haldi below",cls:"void"},2,2,4,3],
+      [{l:"Haldi below",cls:"void"},2,2,4,3],
       ["205",6,2],["206",6,3],[{l:"Stairs",cls:"stairs"},2,5],["208",3,5],["207",6,5]
     ]},
     {f:0, label:"G", items:[
@@ -471,7 +512,7 @@ const HALLS = [
       ["805",10,5],["806",11,5],[{l:"↑ 1st floor (above 803)",cls:"upnote"},12,5]
     ]},
   ]},
-  {wing:"K", name:"Ginger, by Taj", tpl:CLARKS_TPL, screen:"Separate hotel · 100s–400s: 1st floor on top, ground below · garden → pool → 500s (ground on the pool side + 1st floor) · tents beside the 100s · 100s next to the gate", floors:[
+  {wing:"K", name:"Ginger, by Taj", tpl:CLARKS_TPL, screen:"1st floor on top, ground below · 100s next to the gate", floors:[
     {f:0, label:"GNG", sub:"G + 1F", mixed:true, items:CLARKS_ITEMS},
   ]},
 ];
@@ -525,7 +566,7 @@ if(ONLINE&&new URLSearchParams(location.search).has("edit")){
   let ok=false; try{ok=localStorage.getItem("tanaysim.edit")===EDIT_HASH;}catch(e){}
   if(!ok){ const v=prompt("Passcode to edit Tanaysim Rooms");
     if(v!==null&&fnv(v.trim())===EDIT_HASH){ok=true; try{localStorage.setItem("tanaysim.edit",EDIT_HASH);}catch(e){}}
-    else if(v!==null) alert("Wrong passcode — opening view-only."); }
+    else if(v!==null) alert("Wrong passcode. Opening view only."); }
   EDITING=ok;
 }
 const RO=!EDITING;
@@ -683,7 +724,7 @@ function chipEl(p,inRoom){
   d.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",p.id);e.dataTransfer.effectAllowed="move";d.classList.add("dragging");e.stopPropagation()});
   d.addEventListener("dragend",()=>d.classList.remove("dragging"));
   if(!RO) d.addEventListener("dblclick",e=>{e.stopPropagation();editPerson(p);});
-  if(!RO) d.addEventListener("click",e=>{ if(!isTouch()||e.target.closest(".x")) return; e.stopPropagation(); $("#insp").classList.remove("show"); if(picked===p.id){ setPicked(null); toast("Cancelled"); } else { setPicked(p.id); toast(`Moving ${p.name} — tap a room (or the guest list to unassign)`); } });
+  if(!RO) d.addEventListener("click",e=>{ if(!isTouch()||e.target.closest(".x")) return; e.stopPropagation(); $("#insp").classList.remove("show"); if(picked===p.id){ setPicked(null); toast("Cancelled"); } else { setPicked(p.id); toast(`Moving ${p.name}: tap a room (or the guest list to unassign)`); } });
   if(!RO) d.addEventListener("contextmenu",e=>{e.preventDefault();e.stopPropagation();if(p.tent)delete p.tent;else p.tent=true;save();render();toast(`${p.name}: ${p.tent?"marked tentative":"confirmed"}`);});
   if(p.family){
     d.addEventListener("mouseenter",()=>{document.querySelectorAll(`.chip[data-fam="${CSS.escape(p.family)}"]`).forEach(c=>c.classList.add("famhl"));
@@ -726,7 +767,7 @@ function seatEl(id){
     nm.innerHTML=`<div class="br"><small>Bedroom 1</small></div><div class="mid"><span>🛋️<b>Hall</b></span><span>🍽️<b>Dining</b></span><span>🏊<b>Shared pool</b></span></div><div class="br"><small>Bedroom 2</small></div>`;
     const [b1,b2]=nm.querySelectorAll(".br"); occ.forEach((p,i)=>(i<h?b1:b2).appendChild(chipEl(p,true))); }
   else occ.forEach(p=>nm.appendChild(chipEl(p,true)));
-  if(r.reserved){ el.classList.add("reserved"); if(r.skip) el.classList.add("skip"); el.querySelector(".beds").remove(); nm.innerHTML=`<div class="rsv">${r.reserved}</div>`; el.title=r.skip?`${LB(id)} — not given by the hotel`:`Kept for ${r.reserved}`; return el; }
+  if(r.reserved){ el.classList.add("reserved"); if(r.skip) el.classList.add("skip"); el.querySelector(".beds").remove(); nm.innerHTML=`<div class="rsv">${r.reserved}</div>`; el.title=r.skip?`${LB(id)}: not given by the hotel`:`Kept for ${r.reserved}`; return el; }
   dropZone(el,pid=>{S.assign[pid]=id;});
   el.addEventListener("mouseenter",()=>{inspect(id);if(r.pair)document.querySelector(`[data-room="${r.pair}"]`)?.classList.add("hl")});
   el.addEventListener("click",()=>{ if(picked){ movePicked(id); return; } if(isTouch()) inspect(id); });
@@ -744,7 +785,7 @@ function inspect(id){
   box.innerHTML=`<div class="t"><b>${LB(id)}</b><span>${catName(r.cat)}</span></div>
     <div class="w">${r.nick?r.nick+" · ":""}${r.wing==="K"?"Ginger, by Taj · "+FLOORNAME[r.floor]+" floor":WN[r.wing]+" · "+FLOORNAME[r.floor]+" floor"} · ${cap} beds</div>
     <ul>${li||"<li>No extras noted</li>"}</ul>
-    <div class="occ">${ppl||"Empty — drop someone here"}<div style="text-align:right;font-size:11px;margin-top:3px">${loadOf(id)}/${cap} beds</div></div>`;
+    <div class="occ">${ppl||"Empty"}<div style="text-align:right;font-size:11px;margin-top:3px">${loadOf(id)}/${cap} beds</div></div>`;
   if(dragging) return;
   placeInsp(box,document.querySelector(`[data-room="${id}"]`));
   box.classList.add("show");
@@ -779,8 +820,8 @@ function render(){
     h.innerHTML=`${f?esc(f):"No family"} <span>· ${list.length}</span>`; pool.appendChild(h);
     list.forEach(p=>pool.appendChild(chipEl(p,false)));
   });
-  if(!S.people.length) pool.innerHTML=`<div class="empty">No people yet — paste your list above</div>`;
-  else if(!un.length) pool.innerHTML=`<div class="empty">${sideF==="?"&&!q?(S.people.some(p=>p.tent)?"Tentative guests are highlighted in their rooms":"Nobody is tentative — right-click a guest to mark one"):q||sideF?(q&&S.people.some(p=>S.assign[p.id]&&[p.name,p.family].join(" ").toLowerCase().includes(q))?"Already in a room:":"No match"):"Everyone has a room 🎉"}</div>`;
+  if(!S.people.length) pool.innerHTML=`<div class="empty">No people yet</div>`;
+  else if(!un.length) pool.innerHTML=`<div class="empty">${sideF==="?"&&!q?(S.people.some(p=>p.tent)?"Tentative guests are highlighted in their rooms":"Nobody is tentative"):q||sideF?(q&&S.people.some(p=>S.assign[p.id]&&[p.name,p.family].join(" ").toLowerCase().includes(q))?"Already in a room:":"No match"):"Everyone has a room 🎉"}</div>`;
   const total=S.people.length, done=S.people.filter(p=>S.assign[p.id]).length;
   const g=S.people.filter(p=>S.assign[p.id]&&p.side==="Groom").length, b=S.people.filter(p=>S.assign[p.id]&&p.side==="Bride").length;
   $("#publishBtn").classList.toggle("pending",!!S.unpub); $("#publishBtn").title=S.unpub?"You have changes not published yet":"Everything is published";
@@ -844,7 +885,7 @@ $("#resetAssign").onclick=()=>{if(confirm("Unassign everyone (including hand-pla
 $("#autoBtn").onclick=autoAllot;
 if(!CAN_SAVE&&!RO) $("#nosave").hidden=false;
 document.body.classList.toggle("ro",RO); document.body.classList.toggle("local",!ONLINE);
-$("#modeTag").textContent=RO?"👀 View only":ONLINE?"✎ Editing — click 🚀 Publish to update the view link":"";
+$("#modeTag").textContent=RO?"👀 View only":ONLINE?"✎ Editing":"";
 $("#modeTag").classList.toggle("ed",!RO); if(!RO&&!ONLINE) $("#modeTag").hidden=true;
 $("#saveFile").onclick=()=>{const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"}));
   a.download=`rooms-backup-${new Date().toISOString().slice(0,16).replace(/[:T]/g,"-")}.json`; a.click(); dirty=false; toast("Backup downloaded");};
@@ -891,7 +932,7 @@ async function fetchPublished(headers){
 function usePublished(pub){ S=Object.assign(planState(),norm(pub.s)); migrate(S); S.baseSha=pub.sha; S.unpub=false; if(!RO) persist(); }
 async function loadPublished(force){
   if(!ONLINE) return;
-  const pub=await fetchPublished(); if(!pub){ if(force) toast("Couldn't reach GitHub — try again"); return; }
+  const pub=await fetchPublished(); if(!pub){ if(force) toast("Couldn't reach GitHub. Try again."); return; }
   if(RO||force||!HAD_DRAFT) usePublished(pub);
   else if(S.baseSha==null){ S.baseSha=pub.sha; S.unpub=true; persist(); }            // edits made before Publish existed: keep them, ready to publish
   else if(pub.sha&&S.baseSha!==pub.sha){
@@ -918,9 +959,9 @@ async function publish(){
     if(!r.ok){ let m=r.status; try{m=(await r.json()).message||m;}catch(e){} throw new Error(m); }
     const rj=await r.json(); S.baseSha=rj.content.sha; S.unpub=false; persist();
     try{localStorage.setItem("tanaysim.ghToken",tok);}catch(e){}
-    toast("Published ✓ — everyone on the view link sees it now (refresh)");
+    toast("Published ✓");
   }catch(e){
-    if(e.message==="token"){ try{localStorage.removeItem("tanaysim.ghToken");}catch(_){} toast("GitHub didn't accept that token — check it and click Publish again"); }
+    if(e.message==="token"){ try{localStorage.removeItem("tanaysim.ghToken");}catch(_){} toast("GitHub didn't accept that token. Check it and try again."); }
     else toast("Publish failed: "+e.message);
   }finally{ btn.disabled=false; btn.textContent="🚀 Publish"; render(); }
 }
