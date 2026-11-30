@@ -837,7 +837,7 @@ function render(){
   wrap.querySelectorAll("section.hall").forEach(sec=>{const sc=sec.querySelector(".scroller"); if(sc) keep.x[sec.dataset.wing]=sc.scrollLeft;});
   wrap.innerHTML="";
   HALLS.filter(h=>wingF==="all"||h.wing===wingF).forEach(h=>{
-    const ids=h.floors.flatMap(f=>f.items.filter(i=>typeof i[0]==="string").map(i=>i[0]));
+    const ids=h.floors.flatMap(f=>f.items.filter(i=>typeof i[0]==="string").map(i=>i[0])).filter(id=>!R[id].skip);   // rooms the hotel didn't give don't count
     const used=ids.filter(id=>occOf(id).length).length, beds=ids.reduce((a,id)=>a+capOf(id),0), ppl=ids.reduce((a,id)=>a+occOf(id).length,0);
     const sec=document.createElement("section"); sec.className="hall"; sec.dataset.wing=h.wing;
     sec.innerHTML=`<div class="hall-h"><h2>${h.name}</h2><span class="meta">${ids.length} rooms · ${used} occupied · ${ppl} people / ${beds} beds</span></div><div class="screen">${h.screen}</div>`;
@@ -868,10 +868,10 @@ function render(){
   wrap.classList.toggle("d3",$("#view3d").checked);
 
   // legend
-  const counts={}; Object.values(R).forEach(r=>{counts[r.cat]=counts[r.cat]||[0,0];counts[r.cat][0]++;if(loadOf(r.id)<capOf(r.id))counts[r.cat][1]++;});
+  const counts={}; Object.values(R).filter(r=>!r.skip).forEach(r=>{counts[r.cat]=counts[r.cat]||[0,0];counts[r.cat][0]++;if(loadOf(r.id)<capOf(r.id))counts[r.cat][1]++;});
   $("#legend").innerHTML=Object.entries(CAT).map(([k,v])=>`<span class="tier ${catF.has(k)?"on":""}" data-cat="${k}" style="--cc:${v.c}"><i class="sw"></i>${catName(k)} <small>${counts[k]?.[1]??0}/${counts[k]?.[0]??0} free</small></span>`).join("")
     +`<span class="keys"><span><i class="k g"></i>Groom side</span><span><i class="k b"></i>Bride side</span><span><i class="k"></i>Empty bed</span><span><i class="k pair"></i>Give together</span><span>♂ ♀ · 🧒 kid · 🧓 elder · 👴 old</span></span>`;
-  const all=Object.keys(R), occR=all.filter(id=>occOf(id).length).length, bedsAll=all.reduce((a,id)=>a+capOf(id),0);
+  const all=Object.keys(R).filter(id=>!R[id].skip), occR=all.filter(id=>occOf(id).length).length, bedsAll=all.reduce((a,id)=>a+capOf(id),0);
   const trip=tripleRooms(); $("#stats").innerHTML=`<b>${occR}</b>/${all.length} rooms · <b>${done}</b>/${bedsAll} beds · <span class="trip ${trip.length>TRIPLE_MAX?"over":""}" title="Juna Mahal rooms with a 3rd person (quads & the 2BHK don't count): ${trip.join(", ")||"none"}">Triples <b>${trip.length}</b>/${TRIPLE_MAX}</span>`;
 }
 
