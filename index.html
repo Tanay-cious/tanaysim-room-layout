@@ -42,11 +42,9 @@ header{position:sticky;top:0;z-index:5;margin:0 -12px;padding:12px 12px 10px;bac
 .bar i{display:block;height:100%}
 .search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:16px;outline:none;box-shadow:var(--shadow)}
 .search:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.filters{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.seg{display:inline-flex;background:var(--surface-2);border-radius:12px;padding:3px;flex:none;box-shadow:inset 0 0 0 1px var(--line)}
-.seg button{border:0;background:none;padding:7px 11px;border-radius:9px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
-.seg button.on{background:var(--ink);color:var(--surface)}
-.seg button small{font-weight:500;opacity:.7}
+.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.dd{appearance:none;-webkit-appearance:none;width:100%;min-width:0;border:1px solid var(--line);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23889' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;border-radius:12px;padding:9px 24px 9px 10px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);box-shadow:var(--shadow);text-overflow:ellipsis}
+.dd.set{border-color:var(--accent);background-color:var(--accent-soft)}
 .list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .room{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
 .rh{display:flex;align-items:baseline;gap:8px;padding:10px 12px 6px}
@@ -85,6 +83,8 @@ header{position:sticky;top:0;z-index:5;margin:0 -12px;padding:12px 12px 10px;bac
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:14px;font-size:13px;opacity:0;transition:.25s;z-index:30;max-width:calc(100% - 24px);text-align:center;box-shadow:0 16px 40px -8px rgba(16,24,40,.45)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .note{font-size:12px;color:var(--muted);margin-top:8px}
+.kb{display:flex;align-items:center;gap:6px}
+.kb input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--surface);font-size:14px}
 .note button{border:0;background:none;color:var(--accent);font-weight:700;padding:0;cursor:pointer}
 </style>
 </head>
@@ -100,9 +100,9 @@ header{position:sticky;top:0;z-index:5;margin:0 -12px;padding:12px 12px 10px;bac
     <div class="bar" id="bar"></div>
     <input class="search" id="q" type="search" placeholder="🔍 Room no. or name" autocomplete="off">
     <div class="filters">
-      <div class="seg" id="stSeg"><button data-s="" class="on">All</button><button data-s="not">⏳ Not in</button><button data-s="in">✅ In</button><button data-s="out">👋 Out</button></div>
-      <div class="seg" id="hSeg"><button data-h="" class="on">🏨 Both</button><button data-h="J">🏰 Juna</button><button data-h="K">🌿 Ginger</button></div>
-      <div class="seg" id="pSeg"><button data-p="" class="on">Any</button><button data-p="key">🔑 pending</button><button data-p="aad">🪪 pending</button></div>
+      <select class="dd" id="stSel"><option value="">👥 All guests</option><option value="not">⏳ Not in</option><option value="in">✅ Checked in</option><option value="out">👋 Checked out</option></select>
+      <select class="dd" id="hSel"><option value="">🏨 Both hotels</option><option value="J">🏰 Juna Mahal</option><option value="K">🌿 Ginger by Taj</option></select>
+      <select class="dd" id="pSel"><option value="">📋 Any</option><option value="key">🔑 Key pending</option><option value="aad">🪪 Aadhaar pending</option></select>
     </div>
     <div class="note" id="note"></div>
   </header>
@@ -152,7 +152,7 @@ async function loadAll(){
 // save one guest's change: re-read latest file, apply, write; retry if someone else saved in between
 async function setStatus(name,change,msg){
   const tok=getTok();
-  if(!tok){ const t=(prompt("Paste the team's GitHub key to start ticking guests.\nIt stays on this phone only.")||"").trim(); if(!t) return; try{localStorage.setItem("tanaysim.ghToken",t);}catch(e){} }
+  if(!tok){ toast("🔐 Paste the key at the top first"); const k=$("#keyIn"); if(k){ window.scrollTo({top:0,behavior:"smooth"}); k.focus(); } return false; }
   busy.add(name); render();
   try{
     for(let attempt=0;attempt<4;attempt++){
@@ -200,8 +200,8 @@ function render(){
   $("#bar").innerHTML=`<i style="width:${cnt.in/T*100}%;background:var(--ok)"></i><i style="width:${cnt.out/T*100}%;background:var(--out)"></i>`;
   const al=$("#aadLink"), ad=getAad(); al.hidden=!ad; if(ad) al.href=/^https?:/.test(ad)?ad:"https://drive.google.com/drive/folders/"+ad;
   $("#mode").textContent=getTok()?"✏️ Can tick":"👀 View"; $("#mode").classList.toggle("on",!!getTok());
-  $("#note").innerHTML=getTok()?"":"👀 View only · <button id='addKey'>🔐 Add key</button>";
-  $("#addKey")&&($("#addKey").onclick=()=>{const t=(prompt("Paste the team's GitHub key")||"").trim(); if(t){try{localStorage.setItem("tanaysim.ghToken",t);}catch(e){} render();}});
+  if(getTok()||!$("#keyIn")) $("#note").innerHTML=getTok()?"":`<span class="kb">🔐 <input id="keyIn" type="password" placeholder="Paste key to tick" autocomplete="off"><button id="addKey">Save</button></span>`;
+  $("#addKey")&&($("#addKey").onclick=()=>{const t=$("#keyIn").value.trim(); if(t){try{localStorage.setItem("tanaysim.ghToken",t);}catch(e){} toast("✏️ Key saved on this phone"); render();}});
 
   const qq=q.toLowerCase().replace(/^(room|rm|ginger|juna|k)\s*/,"").trim();
   const match=p=>{ if(!qq) return true; const r=label(ASSIGN[p.id]); return r===qq||r.startsWith(qq)&&/^\d+$/.test(qq)||p.name.toLowerCase().includes(qq)||(p.family||"").toLowerCase().includes(qq); };
@@ -229,9 +229,7 @@ $("#list").addEventListener("click",e=>{const t=e.target.closest("button[data-t]
   if((a==="undoIn"||a==="undoOut")&&!confirm(`Undo for ${n}?`)) return;
   act(n,a);});
 $("#q").oninput=e=>{q=e.target.value.trim();render();};
-$("#stSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;stF=b.dataset.s;[...b.parentNode.children].forEach(x=>x.classList.toggle("on",x===b));render();};
-$("#pSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;pF=b.dataset.p;[...b.parentNode.children].forEach(x=>x.classList.toggle("on",x===b));render();};
-$("#hSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;hF=b.dataset.h;[...b.parentNode.children].forEach(x=>x.classList.toggle("on",x===b));render();};
+[["#stSel",v=>stF=v],["#hSel",v=>hF=v],["#pSel",v=>pF=v]].forEach(([id,set])=>{const el=$(id); el.onchange=()=>{set(el.value); el.classList.toggle("set",!!el.value); render();};});
 loadAll();
 setInterval(()=>{ if(!busy.size&&!document.hidden) loadAll(); },15000);   // pick up other phones' ticks
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden) loadAll(); });
