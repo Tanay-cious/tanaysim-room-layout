@@ -93,7 +93,7 @@ header{position:sticky;top:0;z-index:5;margin:0 -12px;padding:12px 12px 10px;bac
     <input class="search" id="q" type="search" placeholder="Search room no. or guest name…" autocomplete="off">
     <div class="filters">
       <div class="seg" id="stSeg"><button data-s="" class="on">All</button><button data-s="not">Not checked in</button><button data-s="in">Checked in</button><button data-s="out">Checked out</button></div>
-      <div class="seg" id="hSeg"><button data-h="" class="on">Both hotels</button><button data-h="J">Juna Mahal</button><button data-h="K">Ginger, by Taj</button></div>
+      <div class="seg" id="hSeg"><button data-h="" class="on">Both hotels</button><button data-h="J">Juna Mahal</button><button data-h="K">Ginger by Taj</button></div>
     </div>
     <div class="note" id="note"></div>
   </header>
@@ -116,7 +116,7 @@ const hdr=()=>{const t=getTok(); return {Accept:"application/vnd.github+json",..
 
 let PEOPLE=[], ASSIGN={}, CHK={}, CHK_SHA=null, stF="", hF="", q="", busy=new Set();
 const hotelOf=r=>r&&r.startsWith("K")?"K":"J";
-const hotelName=r=>hotelOf(r)==="K"?"Ginger, by Taj":(+r>=401?"Juna · Contemporary":"Juna · Heritage");
+const hotelName=r=>hotelOf(r)==="K"?"Ginger by Taj":(+r>=401?"Juna · Contemporary":"Juna · Heritage");
 const label=r=>r?(r.startsWith("K")?r.slice(1):r):"";
 const statusOf=n=>{const c=CHK[n]; return c&&c.out?"out":c&&c.in?"in":"not";};
 const fmt=iso=>{try{return new Date(iso).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});}catch(e){return "";}};

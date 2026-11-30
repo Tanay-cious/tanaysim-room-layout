@@ -346,7 +346,7 @@ body.picking #pool{outline:1.5px dashed var(--accent);outline-offset:-4px}
   <main id="main">
     <div class="top">
       <div class="toprow">
-        <div class="seg" id="wingSeg"><button data-w="all" class="on">All</button><button data-w="H">Heritage</button><button data-w="C">Contemporary</button><button data-w="K">Ginger, by Taj</button></div>
+        <div class="seg" id="wingSeg"><button data-w="all" class="on">All</button><button data-w="H">Heritage</button><button data-w="C">Contemporary</button><button data-w="K">Ginger by Taj</button></div>
         <label class="toggle"><input type="checkbox" id="view3d"> 3D</label>
         <label class="toggle"><input type="checkbox" id="showNames" checked> Names</label>
         <label class="toggle"><input type="checkbox" id="onlyFree"> Only free</label>
@@ -478,7 +478,7 @@ const CLARKS_ITEMS=[
 ];
 
 const LB=id=>R[id].label||id;
-const WN={H:"Heritage",C:"Contemporary",K:"Ginger, by Taj"};
+const WN={H:"Heritage",C:"Contemporary",K:"Ginger by Taj"};
 const isHotel=w=>w==="K";
 
 // Heritage: rooms on four sides of the Haldi courtyard. Contemporary: rooms on two sides of pool · circle · passage.
@@ -513,7 +513,7 @@ const HALLS = [
       ["805",10,5],["806",11,5],[{l:"↑ 1st floor (above 803)",cls:"upnote"},12,5]
     ]},
   ]},
-  {wing:"K", name:"Ginger, by Taj", tpl:CLARKS_TPL, screen:"1st floor on top, ground below · 100s next to the gate", floors:[
+  {wing:"K", name:"Ginger by Taj", tpl:CLARKS_TPL, screen:"1st floor on top, ground below · 100s next to the gate", floors:[
     {f:0, label:"GNG", sub:"G + 1F", mixed:true, items:CLARKS_ITEMS},
   ]},
 ];
@@ -784,7 +784,7 @@ function inspect(id){
     +roomWarnings(id).map(w=>`<li class="wr">⚠ ${w}</li>`).join("");
   const ppl=occ.map(p=>`<div class="pp" style="--sc:${sideColor(p.side)}"><i></i>${p.gender==="M"?"♂":p.gender==="F"?"♀":""} ${esc(p.name)}${p.yrs?" · "+p.yrs+"y":""} ${AGEI[p.age]||""}${p.tent?` <span class="tq">?</span>`:""}<small>${esc([p.side,p.family].filter(Boolean).join(" · "))}</small></div>`).join("");
   box.innerHTML=`<div class="t"><b>${LB(id)}</b><span>${catName(r.cat)}</span></div>
-    <div class="w">${r.nick?r.nick+" · ":""}${r.wing==="K"?"Ginger, by Taj · "+FLOORNAME[r.floor]+" floor":WN[r.wing]+" · "+FLOORNAME[r.floor]+" floor"} · ${cap} beds</div>
+    <div class="w">${r.nick?r.nick+" · ":""}${r.wing==="K"?"Ginger by Taj · "+FLOORNAME[r.floor]+" floor":WN[r.wing]+" · "+FLOORNAME[r.floor]+" floor"} · ${cap} beds</div>
     <ul>${li||"<li>No extras noted</li>"}</ul>
     <div class="occ">${ppl||"Empty"}<div style="text-align:right;font-size:11px;margin-top:3px">${loadOf(id)}/${cap} beds</div></div>`;
   if(dragging) return;
