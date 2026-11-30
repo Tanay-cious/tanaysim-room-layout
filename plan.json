@@ -368,8 +368,7 @@
    "family": "Jhunjhunwala (Goldy didi)",
    "id": "f40",
    "name": "Arpan Jhunjhunwala",
-   "yrs": 34,
-   "tent": true
+   "yrs": 34
   },
   {
    "side": "Bride",
@@ -378,8 +377,7 @@
    "family": "Jhunjhunwala (Goldy didi)",
    "id": "f41",
    "name": "Priya Jhunjhunwala (Goldy didi)",
-   "yrs": 32,
-   "tent": true
+   "yrs": 32
   },
   {
    "side": "Groom",
@@ -906,7 +904,8 @@
    "family": "Khandelwal (Anurag)",
    "id": "f105",
    "name": "Himanshu Khandelwal",
-   "yrs": 29
+   "yrs": 29,
+   "tent": true
   },
   {
    "side": "Bride",
@@ -995,8 +994,7 @@
    "family": "Khandelwal (Anurag)",
    "id": "f118",
    "name": "Megha Khandelwal",
-   "yrs": 32,
-   "tent": true
+   "yrs": 32
   },
   {
    "side": "Bride",
@@ -1063,8 +1061,7 @@
    "age": "Adult",
    "family": "Tanay's friends",
    "id": "f126",
-   "name": "Suyash Jain",
-   "tent": true
+   "name": "Suyash Jain"
   },
   {
    "side": "Groom",
@@ -1072,8 +1069,7 @@
    "age": "Adult",
    "family": "Tanay's friends",
    "id": "f127",
-   "name": "Shreyansh Jain",
-   "tent": true
+   "name": "Shreyansh Jain"
   },
   {
    "side": "Bride",
@@ -1178,12 +1174,12 @@
   "f96": "K201",
   "f97": "K202",
   "f98": "K202",
-  "f100": "K101",
+  "f100": "K607",
   "f102": "K204",
   "f105": "K206",
   "f106": "K206",
   "f107": "K207",
-  "f108": "K101",
+  "f108": "K607",
   "f112": "K301",
   "f113": "K301",
   "f115": "K303",
@@ -1196,9 +1192,9 @@
   "f125": "K405",
   "f126": "K406",
   "f127": "K406",
-  "f40": "K205",
-  "f41": "K205",
-  "f118": "K204",
+  "f40": "K608",
+  "f41": "K608",
+  "f118": "K101",
   "f114": "305",
   "f104": "305",
   "f103": "305",
@@ -1207,9 +1203,9 @@
   "f30": "K302",
   "f85": "K504",
   "f86": "K504",
-  "f101": "K607",
-  "f117": "K608",
-  "f120": "K608"
+  "f101": "K204",
+  "f117": "K205",
+  "f120": "K205"
  },
  "auto": {},
  "caps": {},
