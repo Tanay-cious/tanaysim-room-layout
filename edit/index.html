@@ -122,6 +122,24 @@ main{overflow:auto;min-width:0;position:relative}
 .keys .kf{border-color:var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:11.5px}
 .keys .kf.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .lsep{width:1px;height:18px;background:var(--line);margin:0 4px}
+#genSeg,label.toggle:has(#onlyTent),label.toggle:has(#onlyFree){display:none!important}
+.fdd{position:relative}
+.fddb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 10px 6px 12px;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.fddb:hover{border-color:var(--faint)}
+.fddb i{font-style:normal;font-size:10px;color:var(--muted);transition:transform .15s}
+.fdd.open .fddb i{transform:rotate(180deg)}
+.fdd.act .fddb{border-color:var(--ink);background:var(--ink);color:var(--surface)}
+.fdd.act .fddb i{color:inherit}
+.fddb b.n{display:inline-grid;place-items:center;min-width:17px;height:17px;border-radius:99px;background:#e0522f;color:#fff;font-size:10.5px;padding:0 4px}
+.fddm{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:25;min-width:190px;flex-direction:column;gap:2px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px -8px rgba(16,24,40,.25)}
+.fdd.open .fddm{display:flex}
+.fddm .kf,.fddm .tier{width:100%;white-space:nowrap;justify-content:flex-start;border:0;border-radius:8px;padding:7px 10px;font-size:12.5px;font-weight:500;color:var(--ink);background:none;box-shadow:none}
+.fddm .kf::before,.fddm .tier::before{content:"";width:14px;height:14px;border-radius:4px;border:1.5px solid var(--faint);flex:none;display:grid;place-items:center;font-size:10px;color:#fff}
+.fddm .kf.on::before,.fddm .tier.on::before{content:"✓";background:var(--ink);border-color:var(--ink)}
+.fddm .kf:hover,.fddm .tier:hover{background:var(--surface-2)}
+.fddm .kf.on,.fddm .tier.on{background:none;color:var(--ink)}
+.fddm .tier.on .sw{background:var(--cc)}
+.fddm .tier small{margin-left:auto;padding-left:10px}
 .fbtn{display:none}
 .fbtn b{display:inline-grid;place-items:center;min-width:17px;height:17px;border-radius:99px;background:var(--accent,#e0522f);color:#fff;font-size:10.5px;margin-left:2px;padding:0 4px}
 .fsheet{display:none}
@@ -745,7 +763,7 @@ function roomWarnings(id){
 
 /* ================= VIEW ================= */
 const $=s=>document.querySelector(s);
-let keyF=new Set(), wingF="all", catF=new Set(), onlyFree=false, onlyTent=false, genF="", q="", sideF="";
+let openDD=null, keyF=new Set(), wingF="all", catF=new Set(), onlyFree=false, onlyTent=false, genF="", q="", sideF="";
 
 // legend key filters: a room must match every selected key
 const keyHit=(k,id,occ,load,cap)=>k==="Groom"||k==="Bride"?occ.some(p=>p.side===k):k==="empty"?load<cap:k==="pair"?!!R[id].pair:occ.some(p=>p.age===k);
@@ -911,8 +929,16 @@ function render(){
   const ROOM_KEYS=[["empty",'<i class="k"></i>Empty bed'],["pair",'<i class="k pair"></i>Give together']];
   const tierB=([k,v])=>`<span class="tier ${catF.has(k)?"on":""}" data-cat="${k}" style="--cc:${v.c}"><i class="sw"></i>${catName(k)} <small>${counts[k]?.[1]??0}/${counts[k]?.[0]??0} free</small></span>`;
   const nAct=keyF.size+(genF?1:0)+catF.size+(onlyTent?1:0);
-  $("#legend").innerHTML=`<span class="keys">${[...GUEST_KEYS,...ROOM_KEYS].map(kfB).join("")}</span><i class="lsep"></i>`+Object.entries(CAT).map(tierB).join("")
-    +(nAct?'<button class="kf clr" data-k="clr">✕ Clear</button>':"");
+  const onK=k=>k==="tent"?onlyTent:k[0]==="g"&&k.length===2?genF===k[1]:keyF.has(k);
+  const KD=Object.fromEntries([...GUEST_KEYS,...ROOM_KEYS,["tent","Tentative"]]);
+  const plain=h=>h.replace(/<[^>]+>/g,"").trim();
+  const DDS=[["side","Side",["Groom","Bride"]],["gen","Gender",["gM","gF"]],["age","Age",["Kid","Elder","Old"]],["show","Show",["tent","empty","pair"]],["cat","Room type",Object.keys(CAT)]];
+  $("#legend").innerHTML=DDS.map(([id,name,ks])=>{
+    const isCat=id==="cat", sel=ks.filter(k=>isCat?catF.has(k):onK(k));
+    const lbl=sel.length===1?`${name}: <b>${plain(isCat?catName(sel[0]):KD[sel[0]])}</b>`:sel.length?`${name} <b class="n">${sel.length}</b>`:name;
+    const items=isCat?Object.entries(CAT).map(tierB).join(""):ks.map(k=>kfB([k,KD[k]])).join("");
+    return `<div class="fdd ${openDD===id?"open":""} ${sel.length?"act":""}" data-dd="${id}"><button class="fddb">${lbl}<i>▾</i></button><div class="fddm">${items}</div></div>`;
+  }).join("")+(nAct?'<button class="kf clr" data-k="clr">✕ Clear</button>':"");
   const nShow=[...document.querySelectorAll(".seat:not(.dim):not(.reserved)")].length;
   $("#fBtn").innerHTML=`⚙︎ Filters${nAct?` <b>${nAct}</b>`:""}`; $("#fBtn").classList.toggle("on",!!nAct);
   $("#fsBody").innerHTML=`<h4>Guests</h4><div class="fsg">${[...GUEST_KEYS,["tent",'<span class="tq">?</span> Tentative']].map(kfB).join("")}</div>
@@ -954,7 +980,8 @@ const filterClick=e=>{const f=e.target.closest(".kf"); if(f){ const k=f.dataset.
     else if(k==="tent"){ onlyTent=!onlyTent; $("#onlyTent").checked=onlyTent; } else if(k==="gM"||k==="gF"){ genF=genF===k[1]?"":k[1]; } else keyF.has(k)?keyF.delete(k):keyF.add(k);
     document.querySelectorAll("#genSeg button").forEach(x=>x.classList.toggle("on",x.dataset.g===genF)); render(); return; }
   const t=e.target.closest(".tier");if(!t)return;const k=t.dataset.cat;catF.has(k)?catF.delete(k):catF.add(k);render();};
-$("#legend").onclick=filterClick; $("#fsBody").onclick=filterClick;
+$("#legend").onclick=e=>{ const b=e.target.closest(".fddb"); if(b){ const id=b.parentNode.dataset.dd; openDD=openDD===id?null:id; document.querySelectorAll(".fdd").forEach(d=>d.classList.toggle("open",d.dataset.dd===openDD)); return; } filterClick(e); };
+document.addEventListener("click",e=>{ if(openDD&&!e.target.closest(".fdd")){ openDD=null; document.querySelectorAll(".fdd.open").forEach(d=>d.classList.remove("open")); } }); $("#fsBody").onclick=filterClick;
 const fsOpen=o=>{$("#fSheet").classList.toggle("open",o); document.body.classList.toggle("fsopen",o);};
 $("#fBtn").onclick=()=>fsOpen(true); $("#fsShow").onclick=()=>fsOpen(false); $("#fSheet").onclick=e=>{ if(e.target.id==="fSheet") fsOpen(false); };
 $("#fsClear").onclick=()=>{ keyF.clear(); genF=""; catF.clear(); onlyTent=false; $("#onlyTent").checked=false; document.querySelectorAll("#genSeg button").forEach(x=>x.classList.toggle("on",x.dataset.g==="")); render(); };
