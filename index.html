@@ -73,9 +73,10 @@ header{position:sticky;top:0;z-index:5;margin:0 -12px;padding:12px 12px 10px;bac
 .pill.out{background:var(--out-soft);color:var(--out)}
 .chk{display:flex;gap:6px;flex-basis:100%;padding-left:14px}
 .tick{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;min-height:32px}
-.tick i{font-style:normal;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:5px;border:1.5px solid var(--faint);font-size:11px;line-height:1}
+.tick i{font-style:normal;display:none;font-size:11px}
+.tick.on i{display:inline}
 .tick.on{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
-.tick.on i{background:var(--ok);border-color:var(--ok);color:#fff}
+.tick:not(.on){opacity:.8}
 .tick:disabled{opacity:.5;cursor:default}
 .ttl a.aad{margin-left:6px}
 .g.isin{background:color-mix(in srgb,var(--ok) 5%,transparent)}
@@ -90,18 +91,18 @@ header{position:sticky;top:0;z-index:5;margin:0 -12px;padding:12px 12px 10px;bac
 <body>
 <div class="wrap">
   <header>
-    <div class="ttl"><h1>Tanaysim <span>Desk</span></h1><span class="mode" id="mode">View only</span><a class="aad" id="aadLink" target="_blank" rel="noopener" hidden>Aadhaar folder ↗</a></div>
+    <div class="ttl"><h1>Tanaysim <span>Desk</span></h1><span class="mode" id="mode">View only</span><a class="aad" id="aadLink" target="_blank" rel="noopener" hidden>🪪 Folder ↗</a></div>
     <div class="stats">
-      <div class="st not"><b id="nNot">–</b><small>Not checked in</small></div>
-      <div class="st in"><b id="nIn">–</b><small>Checked in</small></div>
-      <div class="st out"><b id="nOut">–</b><small>Checked out</small></div>
+      <div class="st not"><b id="nNot">–</b><small>⏳ Not in</small></div>
+      <div class="st in"><b id="nIn">–</b><small>✅ In</small></div>
+      <div class="st out"><b id="nOut">–</b><small>👋 Out</small></div>
     </div>
     <div class="bar" id="bar"></div>
-    <input class="search" id="q" type="search" placeholder="Search room no. or guest name…" autocomplete="off">
+    <input class="search" id="q" type="search" placeholder="🔍 Room no. or name" autocomplete="off">
     <div class="filters">
-      <div class="seg" id="stSeg"><button data-s="" class="on">All</button><button data-s="not">Not checked in</button><button data-s="in">Checked in</button><button data-s="out">Checked out</button></div>
-      <div class="seg" id="hSeg"><button data-h="" class="on">Both hotels</button><button data-h="J">Juna Mahal</button><button data-h="K">Ginger by Taj</button></div>
-      <div class="seg" id="pSeg"><button data-p="" class="on">Any</button><button data-p="key">Key not ready</button><button data-p="aad">Aadhaar pending</button></div>
+      <div class="seg" id="stSeg"><button data-s="" class="on">All</button><button data-s="not">⏳ Not in</button><button data-s="in">✅ In</button><button data-s="out">👋 Out</button></div>
+      <div class="seg" id="hSeg"><button data-h="" class="on">🏨 Both</button><button data-h="J">🏰 Juna</button><button data-h="K">🌿 Ginger</button></div>
+      <div class="seg" id="pSeg"><button data-p="" class="on">Any</button><button data-p="key">🔑 pending</button><button data-p="aad">🪪 pending</button></div>
     </div>
     <div class="note" id="note"></div>
   </header>
@@ -198,8 +199,8 @@ function render(){
   const T=placed.length||1;
   $("#bar").innerHTML=`<i style="width:${cnt.in/T*100}%;background:var(--ok)"></i><i style="width:${cnt.out/T*100}%;background:var(--out)"></i>`;
   const al=$("#aadLink"), ad=getAad(); al.hidden=!ad; if(ad) al.href=/^https?:/.test(ad)?ad:"https://drive.google.com/drive/folders/"+ad;
-  $("#mode").textContent=getTok()?"✓ Can tick":"View only"; $("#mode").classList.toggle("on",!!getTok());
-  $("#note").innerHTML=getTok()?"":"Viewing only. To tick guests, open the link with the team key, or <button id='addKey'>add the key</button>.";
+  $("#mode").textContent=getTok()?"✏️ Can tick":"👀 View"; $("#mode").classList.toggle("on",!!getTok());
+  $("#note").innerHTML=getTok()?"":"👀 View only · <button id='addKey'>🔐 Add key</button>";
   $("#addKey")&&($("#addKey").onclick=()=>{const t=(prompt("Paste the team's GitHub key")||"").trim(); if(t){try{localStorage.setItem("tanaysim.ghToken",t);}catch(e){} render();}});
 
   const qq=q.toLowerCase().replace(/^(room|rm|ginger|juna|k)\s*/,"").trim();
@@ -213,13 +214,13 @@ function render(){
     const all=PEOPLE.filter(p=>ASSIGN[p.id]===r), nin=all.filter(p=>statusOf(p.name)!=="not").length;
     return `<div class="room"><div class="rh"><b>${esc(label(r))}</b><span class="h">${hotelName(r)}</span><span class="c ${nin===all.length?"all":""}">${nin}/${all.length} in</span></div>`+
     rooms[r].map(p=>{const s=statusOf(p.name), c=CHK[p.name]||{}, b=busy.has(p.name), n=esc(p.name).replace(/'/g,"&#39;");
-      const btns= s==="not"?`<button class="btn in" data-a="in" data-n="${n}" ${b?"disabled":""}>${b?"Saving…":"Check in"}</button>`
-        : s==="in"?`<span class="pill in">✓ ${fmt(c.in)}</span><button class="btn out" data-a="out" data-n="${n}" ${b?"disabled":""}>${b?"…":"Check out"}</button><button class="btn undo" title="Undo check-in" data-a="undoIn" data-n="${n}" ${b?"disabled":""}>↺</button>`
+      const btns= s==="not"?`<button class="btn in" data-a="in" data-n="${n}" ${b?"disabled":""}>${b?"⏳":"✓ Check in"}</button>`
+        : s==="in"?`<span class="pill in">✓ ${fmt(c.in)}</span><button class="btn out" data-a="out" data-n="${n}" ${b?"disabled":""}>${b?"⏳":"👋 Out"}</button><button class="btn undo" title="Undo check-in" data-a="undoIn" data-n="${n}" ${b?"disabled":""}>↺</button>`
         : `<span class="pill out">Out ${fmt(c.out)}</span><button class="btn undo" title="Undo check-out" data-a="undoOut" data-n="${n}" ${b?"disabled":""}>↺</button>`;
       return `<div class="g ${s==="in"?"isin":s==="out"?"isout":""}"><i class="sd" style="background:${p.side==="Groom"?"var(--groom)":p.side==="Bride"?"var(--bride)":"var(--faint)"}"></i>
-        <div class="nm"><div>${esc(p.name)}${p.tent?'<span class="tq">?</span>':""}</div><small>${esc([p.side&&p.side+" side",p.family].filter(Boolean).join(" · "))}</small></div>
+        <div class="nm"><div>${esc(p.name)}${p.tent?'<span class="tq">?</span>':""}</div><small>${(p.side==="Bride"?"👰 ":p.side==="Groom"?"🤵 ":"")+esc(p.family||"")}</small></div>
         <div class="act">${btns}</div>
-        <div class="chk">${[["key","Key card ready"],["aad","Aadhaar verified"]].map(([f,t])=>`<button class="tick ${c[f]?"on":""}" data-t="${f}" data-n="${n}" ${b?"disabled":""} title="${c[f]?esc(fmt(c[f])):""}"><i>${c[f]?"✓":""}</i>${t}</button>`).join("")}</div></div>`;}).join("")+`</div>`;
+        <div class="chk">${[["key","🔑 Key"],["aad","🪪 Aadhaar"]].map(([f,t])=>`<button class="tick ${c[f]?"on":""}" data-t="${f}" data-n="${n}" ${b?"disabled":""} title="${c[f]?esc(fmt(c[f])):""}"><i>${c[f]?"✓":""}</i>${t}</button>`).join("")}</div></div>`;}).join("")+`</div>`;
   }).join("");
 }
 $("#list").addEventListener("click",e=>{const t=e.target.closest("button[data-t]"); if(t&&!t.disabled){ tick(t.dataset.n,t.dataset.t); return; }
