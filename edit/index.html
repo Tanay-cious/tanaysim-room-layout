@@ -870,7 +870,10 @@ function seatEl(id){
   else occ.forEach(p=>nm.appendChild(chipEl(p,true)));
   if(r.reserved){ el.classList.add("reserved"); if(r.skip) el.classList.add("skip"); el.querySelector(".beds").remove(); nm.innerHTML=`<div class="rsv">${r.reserved}</div>`; el.title=r.skip?`${LB(id)}: not given by the hotel`:`Kept for ${r.reserved}`; return el; }
   const sideAt=e=>{ const b=el.getBoundingClientRect(); return e.clientX<b.left+b.width/2?"L":"R"; };
-  dropZone(el,(pid,e)=>{ S.assign[pid]=id; const p=S.people.find(x=>x.id===pid); if(r.bedGrid&&p&&e) p.half=sideAt(e); else if(p) delete p.half; });
+  dropZone(el,(pid,e)=>{ S.assign[pid]=id; const p=S.people.find(x=>x.id===pid); if(!p) return; if(r.bedGrid&&e) p.half=sideAt(e); else delete p.half;
+    // order inside a room = order in the list: drop on a name to go above it, anywhere else to go last
+    const tgt=e&&e.target.closest(".chip[data-pid]"); S.people=S.people.filter(x=>x!==p);
+    const ti=tgt&&tgt.dataset.pid!==pid?S.people.findIndex(x=>x.id===tgt.dataset.pid):-1; if(ti>=0) S.people.splice(ti,0,p); else S.people.push(p); });
   el.addEventListener("mouseenter",()=>{inspect(id);if(r.pair)document.querySelector(`[data-room="${r.pair}"]`)?.classList.add("hl")});
   el.addEventListener("click",e=>{ if(picked){ movePicked(id,r.bedGrid?sideAt(e):null); return; } if(isTouch()) inspect(id); });
   el.addEventListener("mouseleave",()=>{if(isTouch())return; $("#insp").classList.remove("show");if(r.pair)document.querySelector(`[data-room="${r.pair}"]`)?.classList.remove("hl")});
@@ -907,7 +910,7 @@ let picked=null;
 function setPicked(id){ picked=id; document.querySelectorAll(".chip.picked").forEach(c=>c.classList.remove("picked")); if(id) document.querySelectorAll(`.chip[data-pid="${id}"]`).forEach(c=>c.classList.add("picked")); document.body.classList.toggle("picking",!!id); }
 function movePicked(to,half){ const p=S.people.find(x=>x.id===picked); if(!p) return setPicked(null);
   if(half) p.half=half; else delete p.half;
-  if(to) S.assign[p.id]=to; else delete S.assign[p.id]; delete S.auto[p.id]; setPicked(null); save(); render(); toast(to?`${p.name} → ${LB(to)}`:`${p.name} unassigned`); }
+  if(to){ S.assign[p.id]=to; S.people=S.people.filter(x=>x!==p); S.people.push(p); } else delete S.assign[p.id]; delete S.auto[p.id]; setPicked(null); save(); render(); toast(to?`${p.name} → ${LB(to)}`:`${p.name} unassigned`); }
 document.addEventListener("click",e=>{ if(isTouch()&&!e.target.closest(".seat,.insp")) $("#insp").classList.remove("show"); });
 document.addEventListener("dragstart",()=>{dragging=true;$("#insp").classList.remove("show");});
 document.addEventListener("dragend",()=>{dragging=false;});
