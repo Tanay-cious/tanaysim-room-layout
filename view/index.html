@@ -631,9 +631,9 @@ if(!RO) try{
   if(s&&s.people){ s.people=s.people.map(p=>({side:"",gender:"",age:"Adult",family:p.family??p.group??"",...p})); S=Object.assign(S,s); S.auto=S.auto||{}; migrate(S); HAD_DRAFT=true; }
 }catch(e){}
 let CAN_SAVE=true; try{localStorage.setItem(KEY+".probe","1"); localStorage.removeItem(KEY+".probe");}catch(e){CAN_SAVE=false;}
-let dirty=false;
+let dirty=false, touched=false;   // touched: edited since this page opened
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
-const save=()=>{if(RO)return; dirty=true; if(ONLINE) S.unpub=true; try{localStorage.setItem(KEY,JSON.stringify(S)); $("#saveState").textContent="Saved ✓ "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});}catch(e){}};
+const save=()=>{if(RO)return; dirty=true; touched=true; if(ONLINE) S.unpub=true; try{localStorage.setItem(KEY,JSON.stringify(S)); $("#saveState").textContent="Saved ✓ "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});}catch(e){}};
 // warn before closing/reloading when changes can't be kept by the browser
 window.addEventListener("beforeunload",e=>{ if(!CAN_SAVE&&dirty){ e.preventDefault(); e.returnValue=""; } });
 const capOf=id=>R[id].reserved?0:(S.caps[id]??R[id].cap);
@@ -953,7 +953,14 @@ function render(){
 dropZone($("#pool"),pid=>{delete S.assign[pid];});
 $("#pool").addEventListener("click",e=>{ if(picked&&!e.target.closest(".chip")) movePicked(null); });
 $("#addBtn").onclick=()=>{
-  const ppl=parseList($("#names").value); S.people.push(...ppl); $("#names").value=""; save(); render();
+  const ppl=parseList($("#names").value);
+  if(!ppl.length){ toast("Nothing added. Put one guest per line, name first"); return; }
+  S.people.push(...ppl); $("#names").value="";
+  // clear list filters that would hide the new people, so they show up straight away
+  if(sideF||genF||onlyTent||q){ sideF=""; genF=""; onlyTent=false; q=""; $("#q").value=""; $("#onlyTent").checked=false;
+    document.querySelectorAll("#sideSeg button,#genSeg button").forEach(x=>x.classList.toggle("on",!x.dataset.s&&!x.dataset.g)); }
+  save(); render();
+  const first=document.querySelector(`#pool .chip[data-pid="${ppl[0].id}"]`); if(first){ first.scrollIntoView({block:"nearest"}); first.classList.add("famhl"); setTimeout(()=>first.classList.remove("famhl"),1800); }
   if(ppl.length) toast(`Added ${ppl.length} ${ppl.length===1?"person":"people"} · ${ppl.filter(p=>p.side==="Groom").length} groom side · ${ppl.filter(p=>p.side==="Bride").length} bride side · ${new Set(ppl.map(p=>p.family).filter(Boolean)).size} families`);
 };
 $("#clearPeople").onclick=()=>{if(confirm("Remove all people and assignments?")){S.people=[];S.assign={};S.auto={};save();render();}};
@@ -1018,10 +1025,11 @@ function usePublished(pub){ S=Object.assign(planState(),norm(pub.s)); migrate(S)
 async function loadPublished(force){
   if(!ONLINE) return;
   const pub=await fetchPublished(); if(!pub){ if(force) toast("Couldn't reach GitHub. Try again."); return; }
-  if(RO||force||!HAD_DRAFT) usePublished(pub);
+  if(RO||force||(!HAD_DRAFT&&!touched)) usePublished(pub);
+  else if(!HAD_DRAFT&&touched){ S.baseSha=pub.sha; S.unpub=true; persist(); }
   else if(S.baseSha==null){ S.baseSha=pub.sha; S.unpub=true; persist(); }            // edits made before Publish existed: keep them, ready to publish
   else if(pub.sha&&S.baseSha!==pub.sha){
-    if(!S.unpub) usePublished(pub);
+    if(!S.unpub&&!touched) usePublished(pub);
     else if(confirm("Someone published a newer version since you last edited.\n\nOK = load the newer version (your unpublished changes are dropped)\nCancel = keep your changes")) usePublished(pub);
   }
   if(force) toast("Loaded the published version");
