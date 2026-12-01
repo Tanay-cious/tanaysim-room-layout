@@ -393,7 +393,8 @@
    "age": "Adult",
    "family": "Chaudhary",
    "id": "f43",
-   "name": "Raghav Chaudhary"
+   "name": "Raghav Chaudhary",
+   "half": "R"
   },
   {
    "side": "Groom",
@@ -485,7 +486,8 @@
    "age": "Adult",
    "family": "Chaudhary",
    "id": "f54",
-   "name": "Shreya Chaudhary"
+   "name": "Shreya Chaudhary",
+   "half": "R"
   },
   {
    "side": "Groom",
@@ -493,7 +495,8 @@
    "age": "Adult",
    "family": "Chaudhary",
    "id": "f55",
-   "name": "Khushi Chaudhary"
+   "name": "Khushi Chaudhary",
+   "half": "R"
   },
   {
    "side": "Groom",
@@ -501,7 +504,8 @@
    "age": "Elder",
    "family": "Chaudhary",
    "id": "f56",
-   "name": "Shashi Chaudhary (Gopi)"
+   "name": "Shashi Chaudhary (Gopi)",
+   "half": "L"
   },
   {
    "side": "Groom",
@@ -509,7 +513,8 @@
    "age": "Elder",
    "family": "Chaudhary",
    "id": "f57",
-   "name": "Seema Chaudhary"
+   "name": "Seema Chaudhary",
+   "half": "L"
   },
   {
    "side": "Groom",
@@ -1081,20 +1086,12 @@
    "name": "Girish Shah"
   },
   {
-   "side": "Groom",
+   "id": "pmx50pwg4krpc",
+   "name": "Mohit Khandelwal",
+   "side": "Bride",
    "gender": "M",
    "age": "Adult",
-   "family": "Mehta",
-   "id": "pmx4qs2aouqcn",
-   "name": "Rohan Mehta"
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Old",
-   "family": "Sharma",
-   "id": "pmx4qt93vmyyi",
-   "name": "Kamla Devi"
+   "family": "Khandelwal"
   }
  ],
  "assign": {
@@ -1134,8 +1131,6 @@
   "f37": "303",
   "f38": "304",
   "f39": "304",
-  "f42": "306",
-  "f43": "306",
   "f44": "401",
   "f45": "401",
   "f46": "402",
@@ -1221,7 +1216,9 @@
   "f86": "K608",
   "f85": "K608",
   "f29": "K301",
-  "f30": "K301"
+  "f30": "K301",
+  "f42": "401",
+  "f43": "505"
  },
  "auto": {},
  "caps": {},
