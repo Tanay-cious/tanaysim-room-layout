@@ -38,7 +38,19 @@ aside{background:var(--surface);border-right:1px solid var(--line);display:flex;
 .mode:empty,.mode[hidden]{display:none}
 body.ro .add,body.ro #autoBtn,body.ro #clearAuto,body.ro #saveFile,body.ro label:has(#loadFile),body.ro #saveState,body.ro #resetPlan,body.ro #resetAssign,body.ro .chip .x,body.ro .brand p{display:none!important}
 body.ro .chip{cursor:default}
-body.ro #publishBtn,body.local #publishBtn{display:none!important}
+body.ro #publishBtn,body.local #publishBtn,body.ro #versionsBtn,body.local #versionsBtn{display:none!important}
+.vmodal{position:fixed;inset:0;z-index:45;background:rgba(10,12,20,.45);display:none;align-items:center;justify-content:center;padding:16px}
+.vmodal.open{display:flex}
+.vbox{background:var(--surface);border-radius:16px;width:min(460px,100%);max-height:80vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.vhead{display:flex;align-items:center;padding:14px 16px 10px;font-size:15px;border-bottom:1px solid var(--line)}
+.vhead button{margin-left:auto;border:0;background:none;font-size:18px;cursor:pointer;color:var(--muted)}
+.vlist{overflow:auto;padding:6px}
+.vrow{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px}
+.vrow:hover{background:var(--surface-2)}
+.vrow div{flex:1;min-width:0}
+.vrow b{display:block;font-size:13px}
+.vrow small{color:var(--muted);font-size:11.5px}
+.vrow .live{font-size:10.5px;font-weight:700;color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);border-radius:99px;padding:2px 7px}
 body.ro #deskLink{display:none!important}
 #publishBtn{position:relative}
 #publishBtn.pending::after{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:#e8590c;border:2px solid var(--surface)}
@@ -430,6 +442,7 @@ body.picking #pool{outline:1.5px dashed var(--accent);outline-offset:-4px}
         <span class="spacer"></span>
         <button class="btn magic" id="autoBtn">✨ Auto-allot</button>
         <button class="btn ghost" id="clearAuto" title="Remove only the auto-placed people (hand-placed stay)">Undo auto</button>
+        <button class="btn ghost" id="versionsBtn" title="Every publish is kept. Open an older one to restore it">🕘 Versions</button>
         <button class="btn primary" id="publishBtn" title="Save this arrangement to GitHub so everyone on the view link sees it">🚀 Publish</button>
         <button class="btn ghost" id="saveFile" title="Download your whole arrangement as a file">⬇ Backup</button>
         <label class="btn ghost" title="Load an arrangement from a backup file">⬆ Load<input type="file" id="loadFile" accept=".json,application/json" hidden></label>
@@ -444,6 +457,7 @@ body.picking #pool{outline:1.5px dashed var(--accent);outline-offset:-4px}
 <div class="insp" id="insp"></div>
 <div class="nosave" id="nosave" hidden>⚠ This window can't save your changes. They'll be lost on reload. Open <b>index.html</b> in Chrome, or use <b>⬇ Backup</b> before closing.</div>
 <div class="fsheet" id="fSheet"><div class="fspanel"><div class="fshead"><b>Filters</b><button class="fsx" id="fsClear">Clear all</button></div><div class="fsbody" id="fsBody"></div><div class="fsfoot"><button class="btn primary" id="fsShow">Show rooms</button></div></div></div>
+<div class="vmodal" id="vModal"><div class="vbox"><div class="vhead"><b>🕘 Published versions</b><button id="vClose">✕</button></div><div class="vlist" id="vList"></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1090,6 +1104,33 @@ async function publish(){
   }finally{ btn.disabled=false; btn.textContent="🚀 Publish"; render(); }
 }
 $("#publishBtn").onclick=publish;
+// Versions: every publish is a git commit of plan.json, so any of them can be opened again
+async function openVersions(){
+  const box=$("#vList"); $("#vModal").classList.add("open"); box.innerHTML=`<div class="vrow"><small>Loading…</small></div>`;
+  let tok=""; try{tok=localStorage.getItem("tanaysim.ghToken")||"";}catch(e){}
+  const H={Accept:"application/vnd.github+json",...(tok?{Authorization:"Bearer "+tok}:{})};
+  try{
+    const r=await fetch(`https://api.github.com/repos/${REPO}/commits?path=${PLAN_FILE}&per_page=40&t=${Date.now()}`,{headers:H,cache:"no-store"});
+    if(!r.ok) throw new Error(r.status); const list=await r.json();
+    box.innerHTML=list.map((c,i)=>{ const d=new Date(c.commit.committer.date);
+      const when=d.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+      const by=(c.commit.message.match(/\(([^,]+),/)||[])[1]||"";
+      return `<div class="vrow"><div><b>${when}</b><small>${esc(by&&by!=="site"?by:"Published")} · ${c.sha.slice(0,7)}</small></div>${i===0?'<span class="live">LIVE NOW</span>':`<button class="btn" data-sha="${c.sha}" data-when="${esc(when)}">Open</button>`}</div>`; }).join("")||`<div class="vrow"><small>No versions yet</small></div>`;
+  }catch(e){ box.innerHTML=`<div class="vrow"><small>Couldn't reach GitHub. Try again in a minute.</small></div>`; }
+}
+$("#versionsBtn").onclick=openVersions; $("#vClose").onclick=()=>$("#vModal").classList.remove("open");
+$("#vModal").onclick=async e=>{ if(e.target.id==="vModal") return $("#vModal").classList.remove("open");
+  const b=e.target.closest("button[data-sha]"); if(!b) return;
+  if(S.unpub&&!confirm("You have changes that aren't published. Open this version anyway? Your unpublished changes will be replaced.")) return;
+  b.disabled=true; b.textContent="Opening…";
+  try{
+    let tok=""; try{tok=localStorage.getItem("tanaysim.ghToken")||"";}catch(_){}
+    const r=await fetch(`${API}?ref=${b.dataset.sha}`,{headers:{Accept:"application/vnd.github+json",...(tok?{Authorization:"Bearer "+tok}:{})},cache:"no-store"});
+    if(!r.ok) throw new Error(r.status); const j=await r.json();
+    const keep=S.baseSha; S=Object.assign(planState(),norm(JSON.parse(b64dec(j.content)))); migrate(S); S.baseSha=keep; save(); render();
+    $("#vModal").classList.remove("open"); toast(`Opened the ${b.dataset.when} version. Press 🚀 Publish to make it live again`);
+  }catch(err){ b.disabled=false; b.textContent="Open"; toast("Couldn't open that version. Try again"); }
+};
 loadPublished();
 </script>
 </body>
