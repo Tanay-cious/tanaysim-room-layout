@@ -210,6 +210,11 @@ main{overflow:auto;min-width:0;position:relative}
 .bed{width:11px;height:9px;border-radius:2px 2px 4px 4px;border:1.5px solid color-mix(in srgb,var(--cc) 55%,var(--line));background:transparent}
 .bed.on{background:var(--sc);border-color:var(--sc)}
 .bed.half{background:linear-gradient(90deg,var(--sc) 50%,transparent 50%);border-color:var(--sc)}
+.bed.xb{width:15px;border-style:dashed;margin-left:3px}
+.bed.xb.on,.bed.xb.half{border-style:solid}
+.seat.bedgrid .names{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px 7px;position:relative}
+.seat.bedgrid .names::after{content:"";position:absolute;top:2px;bottom:2px;left:50%;width:1.5px;border-radius:2px;background:color-mix(in srgb,var(--cc) 55%,transparent)}
+.seat.bedgrid .names .chip .nm{white-space:normal;overflow-wrap:anywhere}
 .bed.extra{border-color:var(--warn);background:var(--warn)}
 .names{display:flex;flex-direction:column;gap:2px}
 .names .chip{padding:2px 3px 2px 5px;font-size:10.5px;font-weight:500;border-radius:4px;border:0;border-left:2.5px solid var(--sc);gap:3px;background:color-mix(in srgb,var(--surface) 78%,transparent);box-shadow:none;align-items:flex-start}
@@ -451,7 +456,7 @@ const CAT = {
   "Luxury Tent":   {ab:"LUX T", c:"var(--c-tent)"},
 };
 const catName=k=>CAT[k]&&CAT[k].short?CAT[k].ab:k;
-const ICON = {"Balcony":"🪟","Pvt balcony":"🪟","Pvt garden":"🌿","Garden":"🌿","Pool":"🏊","Pvt pool":"🏊","Shared pool":"🏊","Queen bed":"👑","Bathtub":"🛁","Quad":"4️⃣","Inside balcony":"🪟","Hall":"🛋️","Dining":"🍽️"};
+const ICON = {"Balcony":"🪟","Pvt balcony":"🪟","Pvt garden":"🌿","Garden":"🌿","Pool":"🏊","Pvt pool":"🏊","Shared pool":"🏊","Queen bed":"👑","Bathtub":"🛁","Quad":"4️⃣","Extra bed":"🛏️","Inside balcony":"🪟","Hall":"🛋️","Dining":"🍽️"};
 const R = {};
 function room(id, wing, floor, cat, feats=[], extra={}){ R[id]={id,wing,floor,cat,feats,cap:2,...extra}; }
 // Heritage — Ground
@@ -486,7 +491,7 @@ room("403","C",0,"Garden Villa",["Garden"]);
 room("404","C",0,"Garden Villa",["Garden"]);
 room("505","C",0,"Pool Villa",["Shared pool"],{cap:4,bedGrid:true});   // 2 bedrooms × 2 beds
 room("601","C",0,"Garden Villa",["Garden"]);
-room("602","C",0,"Garden Villa",["Quad","Garden","Queen bed"],{cap:4});
+room("602","C",0,"Garden Villa",["Extra bed","Garden","Queen bed"],{cap:3,extraBed:true,note:"🛏️ Extra bed: 2 kids or 1 adult"});
 room("603","C",0,"Pool Villa",["Pool"]);
 room("701","C",0,"Pool Villa",["Pool"],{pair:"702",pairWhy:"attached pool"});
 room("702","C",0,"Pool Villa",["Pool"],{pair:"701",pairWhy:"attached pool"});
@@ -499,7 +504,7 @@ room("405","C",1,"Terrace Villa",[]);
 room("604","C",1,"Terrace Villa",["Balcony"]);
 room("605","C",1,"Terrace Villa",["Balcony","Bathtub"]);
 room("805","C",1,"Deluxe",["!Balcony"],{note:"Only a standing balcony"});
-room("806","C",1,"Terrace Villa",["Quad","Balcony"],{cap:4});
+room("806","C",1,"Terrace Villa",["Extra bed","Balcony"],{cap:3,extraBed:true,note:"🛏️ Extra bed: 2 kids or 1 adult"});
 // Ginger hotel (was called Clarks) — hotel's booking list, 30 rooms (Nov 30). D-Luxe is better than Luxe.
 // Series 1–4 in one line (1st floor on top, ground below); garden below them; 500s run down the right side
 // of the garden after the pool, past the 400s, tents down the left side (beside the 100s).
@@ -761,7 +766,8 @@ function roomWarnings(id){
   if(fams.size>1 && gens.size>1) w.push("Mixed men & women from different families");
   const sides=new Set(occ.map(p=>p.side).filter(Boolean)); if(sides.size>1) w.push("Groom & bride side in one room");
   if(!isHotel(R[id].wing)&&R[id].cap===2&&loadOf(id)>2&&tripleRooms().length>TRIPLE_MAX) w.push(`More than ${TRIPLE_MAX} triple-sharing rooms in Juna Mahal`);
-  if(loadOf(id)>capOf(id)+.5) w.push("More people than beds");
+  if(R[id].extraBed&&loadOf(id)>capOf(id)) w.push("Extra bed takes only 2 kids or 1 adult");
+  else if(loadOf(id)>capOf(id)+.5) w.push("More people than beds");
   return w;
 }
 
@@ -808,7 +814,8 @@ function dropZone(el,fn){
 function seatEl(id){
   const r=R[id], occ=occOf(id), cap=capOf(id), c=CAT[r.cat], load=loadOf(id);
   const el=document.createElement("div"); el.dataset.room=id; el.style.setProperty("--cc",c.c);
-  const state=load>cap+.5?"full overf":load>=cap?"full":occ.length?"part":"";
+  const over=r.extraBed?load>cap:load>cap+.5;
+  const state=over?"full overf":load>=cap?"full":occ.length?"part":"";
   el.className=`seat ${state} ${r.pair?"paired":""}`;
   if(r.pair && (occ.length>0)!==(occOf(r.pair).length>0)) el.classList.add("pairwarn");
   if(r.bedGrid) el.classList.add("bedgrid");
@@ -817,8 +824,8 @@ function seatEl(id){
   // bed icons: each person fills 1 (kid = half), coloured by side
   let beds=[], bi=0; const nb=Math.max(cap,Math.ceil(load));
   for(let i=0;i<nb;i++) beds.push({fill:0,sc:null});
-  occ.forEach(p=>{ let w=wt(p); while(w>0&&bi<nb){ const take=Math.min(w,1-beds[bi].fill); beds[bi].fill+=take; beds[bi].sc=beds[bi].sc||sideColor(p.side); w-=take; if(beds[bi].fill>=1-1e-9) bi++; } });
-  const bedsH=beds.map((b,i)=>`<i class="bed ${b.fill>=1?"on":b.fill>0?"half":""} ${i>=cap&&load>cap+.5?"extra":""}" ${b.sc?`style="--sc:${b.sc}"`:""}></i>`).join("");
+  [...occ].sort((a,b)=>wt(b)-wt(a)).forEach(p=>{ let w=wt(p); while(w>0&&bi<nb){ const take=Math.min(w,1-beds[bi].fill); beds[bi].fill+=take; beds[bi].sc=beds[bi].sc||sideColor(p.side); w-=take; if(beds[bi].fill>=1-1e-9) bi++; } });
+  const bedsH=beds.map((b,i)=>`<i class="bed ${b.fill>=1?"on":b.fill>0?"half":""} ${r.extraBed&&i===2?"xb":""} ${i>=cap&&over?"extra":""}" ${r.extraBed&&i===2?'title="Extra bed: 2 kids or 1 adult"':""} ${b.sc?`style="--sc:${b.sc}"`:""}></i>`).join("");
   const warns=roomWarnings(id);
   el.innerHTML=`<div class="hd"><span class="no">${LB(id)}</span><span class="ab">${c.ab}</span></div>
     <div class="icons">${icons}</div><div class="beds">${bedsH}</div><div class="names"></div>
