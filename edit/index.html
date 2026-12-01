@@ -214,7 +214,9 @@ main{overflow:auto;min-width:0;position:relative}
 .bed.half{background:linear-gradient(90deg,var(--sc) 50%,transparent 50%);border-color:var(--sc)}
 .bed.xb{width:15px;border-style:dashed;margin-left:3px}
 .bed.xb.on,.bed.xb.half{border-style:solid}
-.seat.bedgrid .names{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px 7px;position:relative}
+.seat.bedgrid .names{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:7px}
+.seat.bedgrid .names .col{display:flex;flex-direction:column;gap:3px;min-width:0}
+.bed.mat{border-style:dashed;border-color:var(--sc,var(--faint))}
 .seat.bedgrid::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:1.5px;border-radius:2px;background:color-mix(in srgb,var(--cc) 55%,transparent)}
 .seat.bedgrid .names .chip .nm{white-space:normal;overflow-wrap:anywhere}
 .bed.extra{border-color:var(--warn);background:var(--warn)}
@@ -758,6 +760,13 @@ function autoAllot(){
 
 /* ================= WARNINGS ================= */
 const TRIPLE_MAX=5;
+// Too many people for the room? Juna rooms can take one extra mattress (2-bed rooms only while triples stay within the limit);
+// 602/806 have a fixed extra bed; Ginger has no extras.
+const overOf=id=>{ const r=R[id], load=loadOf(id), cap=capOf(id);
+  if(r.extraBed) return load>cap;
+  if(isHotel(r.wing)) return load>cap+.5;
+  if(load>cap+1) return true;
+  return r.cap===2&&load>2&&tripleRooms().length>TRIPLE_MAX; };
 const tripleRooms=()=>Object.keys(R).filter(id=>!isHotel(R[id].wing)&&R[id].cap===2&&loadOf(id)>2);
 const AGE_GROUND=42;   // above this age → ground floor only
 function roomWarnings(id){
@@ -769,7 +778,7 @@ function roomWarnings(id){
   const sides=new Set(occ.map(p=>p.side).filter(Boolean)); if(sides.size>1) w.push("Groom & bride side in one room");
   if(!isHotel(R[id].wing)&&R[id].cap===2&&loadOf(id)>2&&tripleRooms().length>TRIPLE_MAX) w.push(`More than ${TRIPLE_MAX} triple-sharing rooms in Juna Mahal`);
   if(R[id].extraBed&&loadOf(id)>capOf(id)) w.push("Extra bed takes only 2 kids or 1 adult");
-  else if(loadOf(id)>capOf(id)+.5) w.push("More people than beds");
+  else if(overOf(id)&&!(R[id].cap===2&&loadOf(id)<=3&&!isHotel(R[id].wing))) w.push("More people than beds");
   return w;
 }
 
@@ -811,12 +820,12 @@ function dropZone(el,fn){
   if(RO) return;
   el.addEventListener("dragover",e=>{e.preventDefault();el.classList.add("over")});
   el.addEventListener("dragleave",e=>{if(!el.contains(e.relatedTarget))el.classList.remove("over")});
-  el.addEventListener("drop",e=>{e.preventDefault();el.classList.remove("over");const pid=e.dataTransfer.getData("text/plain");if(pid&&S.people.some(p=>p.id===pid)){fn(pid);delete S.auto[pid];save();render();}});
+  el.addEventListener("drop",e=>{e.preventDefault();el.classList.remove("over");const pid=e.dataTransfer.getData("text/plain");if(pid&&S.people.some(p=>p.id===pid)){fn(pid,e);delete S.auto[pid];save();render();}});
 }
 function seatEl(id){
   const r=R[id], occ=occOf(id), cap=capOf(id), c=CAT[r.cat], load=loadOf(id);
   const el=document.createElement("div"); el.dataset.room=id; el.style.setProperty("--cc",c.c);
-  const over=r.extraBed?load>cap:load>cap+.5;
+  const over=overOf(id);
   const state=over?"full overf":load>=cap?"full":occ.length?"part":"";
   el.className=`seat ${state} ${r.pair?"paired":""}`;
   if(r.pair && (occ.length>0)!==(occOf(r.pair).length>0)) el.classList.add("pairwarn");
@@ -824,23 +833,30 @@ function seatEl(id){
   if((catF.size&&!catF.has(r.cat))||(onlyFree&&load>=cap)||(onlyTent&&!occ.some(p=>p.tent))||(genF&&!occ.some(p=>p.gender===genF))||[...keyF].some(k=>!keyHit(k,id,occ,load,cap))) el.classList.add("dim");
   const icons=[...new Set(r.feats.filter(f=>!f.startsWith("!")).map(f=>ICON[f]).filter(Boolean))].join("");
   // bed icons: each person fills 1 (kid = half), coloured by side
+  const halves={L:[],R:[]};
+  if(r.bedGrid){ occ.filter(p=>!p.half).forEach((p,i)=>halves[i<2?"L":"R"].push(p)); occ.filter(p=>p.half).forEach(p=>halves[p.half].push(p)); }
+  const halfBeds=list=>{ const ld=list.reduce((a,p)=>a+wt(p),0), n=Math.max(2,Math.ceil(ld)), bb=Array.from({length:n},()=>({fill:0,sc:null})); let k=0;
+    [...list].sort((a,b)=>wt(b)-wt(a)).forEach(p=>{ let w=wt(p); while(w>0&&k<n){ const t=Math.min(w,1-bb[k].fill); bb[k].fill+=t; bb[k].sc=bb[k].sc||sideColor(p.side); w-=t; if(bb[k].fill>=1-1e-9) k++; } });
+    return bb.map((b,i)=>`<i class="bed ${b.fill>=1?"on":b.fill>0?"half":""} ${i>=2?(over?"extra":"mat"):""}" ${b.sc?`style="--sc:${b.sc}"`:""}></i>`).join(""); };
   let beds=[], bi=0; const nb=Math.max(cap,Math.ceil(load));
   for(let i=0;i<nb;i++) beds.push({fill:0,sc:null});
   [...occ].sort((a,b)=>wt(b)-wt(a)).forEach(p=>{ let w=wt(p); while(w>0&&bi<nb){ const take=Math.min(w,1-beds[bi].fill); beds[bi].fill+=take; beds[bi].sc=beds[bi].sc||sideColor(p.side); w-=take; if(beds[bi].fill>=1-1e-9) bi++; } });
-  const bedsH=beds.map((b,i)=>`<i class="bed ${b.fill>=1?"on":b.fill>0?"half":""} ${r.extraBed&&i===2?"xb":""} ${i>=cap&&over?"extra":""}" ${r.extraBed&&i===2?'title="Extra bed: 2 kids or 1 adult"':""} ${b.sc?`style="--sc:${b.sc}"`:""}></i>`).join("");
+  const bedsH=beds.map((b,i)=>`<i class="bed ${b.fill>=1?"on":b.fill>0?"half":""} ${r.extraBed&&i===2?"xb":""} ${i>=cap?(over?"extra":r.extraBed?"":"mat"):""}" ${i>=cap&&!over&&!r.extraBed?'title="Extra mattress"':""} ${r.extraBed&&i===2?'title="Extra bed: 2 kids or 1 adult"':""} ${b.sc?`style="--sc:${b.sc}"`:""}></i>`).join("");
   const warns=roomWarnings(id);
   el.innerHTML=`<div class="hd"><span class="no">${LB(id)}</span><span class="ab">${c.ab}</span></div>
-    <div class="icons">${icons}</div><div class="beds">${r.bedGrid?(h=>`<span>${h.slice(0,Math.ceil(h.length/2)).join("")}</span><span>${h.slice(Math.ceil(h.length/2)).join("")}</span>`)(bedsH.split(/(?=<i class="bed)/)):bedsH}</div><div class="names"></div>
+    <div class="icons">${icons}</div><div class="beds">${r.bedGrid?`<span>${halfBeds(halves.L)}</span><span>${halfBeds(halves.R)}</span>`:bedsH}</div><div class="names"></div>
     ${r.pair?`<span class="badge link">🔗 ${r.pair}</span>`:""}${r.q?`<span class="badge q">?</span>`:""}${warns.length?`<span class="badge w" title="${warns.join(" · ")}">⚠</span>`:""}`;
   const nm=el.querySelector(".names");
   if(r.bhk){ el.classList.add("bhk"); const h=Math.ceil(occ.length/2);
     nm.innerHTML=`<div class="br"><small>Bedroom 1</small></div><div class="mid"><span>🛋️<b>Hall</b></span><span>🍽️<b>Dining</b></span><span>🏊<b>Shared pool</b></span></div><div class="br"><small>Bedroom 2</small></div>`;
     const [b1,b2]=nm.querySelectorAll(".br"); occ.forEach((p,i)=>(i<h?b1:b2).appendChild(chipEl(p,true))); }
+  else if(r.bedGrid){ nm.innerHTML=`<div class="col"></div><div class="col"></div>`; const [c1,c2]=nm.children; halves.L.forEach(p=>c1.appendChild(chipEl(p,true))); halves.R.forEach(p=>c2.appendChild(chipEl(p,true))); }
   else occ.forEach(p=>nm.appendChild(chipEl(p,true)));
   if(r.reserved){ el.classList.add("reserved"); if(r.skip) el.classList.add("skip"); el.querySelector(".beds").remove(); nm.innerHTML=`<div class="rsv">${r.reserved}</div>`; el.title=r.skip?`${LB(id)}: not given by the hotel`:`Kept for ${r.reserved}`; return el; }
-  dropZone(el,pid=>{S.assign[pid]=id;});
+  const sideAt=e=>{ const b=el.getBoundingClientRect(); return e.clientX<b.left+b.width/2?"L":"R"; };
+  dropZone(el,(pid,e)=>{ S.assign[pid]=id; const p=S.people.find(x=>x.id===pid); if(r.bedGrid&&p&&e) p.half=sideAt(e); else if(p) delete p.half; });
   el.addEventListener("mouseenter",()=>{inspect(id);if(r.pair)document.querySelector(`[data-room="${r.pair}"]`)?.classList.add("hl")});
-  el.addEventListener("click",()=>{ if(picked){ movePicked(id); return; } if(isTouch()) inspect(id); });
+  el.addEventListener("click",e=>{ if(picked){ movePicked(id,r.bedGrid?sideAt(e):null); return; } if(isTouch()) inspect(id); });
   el.addEventListener("mouseleave",()=>{if(isTouch())return; $("#insp").classList.remove("show");if(r.pair)document.querySelector(`[data-room="${r.pair}"]`)?.classList.remove("hl")});
   el.addEventListener("dblclick",e=>{if(RO||e.target.closest(".chip"))return;const v=prompt(`Beds / capacity for room ${id}`,cap);if(v!==null&&+v>0){S.caps[id]=+v;save();render();}});
   return el;
@@ -873,7 +889,8 @@ let dragging=false;
 const isTouch=()=>matchMedia("(hover: none)").matches;   // phones/tablets: tap instead of hover & drag
 let picked=null;
 function setPicked(id){ picked=id; document.querySelectorAll(".chip.picked").forEach(c=>c.classList.remove("picked")); if(id) document.querySelectorAll(`.chip[data-pid="${id}"]`).forEach(c=>c.classList.add("picked")); document.body.classList.toggle("picking",!!id); }
-function movePicked(to){ const p=S.people.find(x=>x.id===picked); if(!p) return setPicked(null);
+function movePicked(to,half){ const p=S.people.find(x=>x.id===picked); if(!p) return setPicked(null);
+  if(half) p.half=half; else delete p.half;
   if(to) S.assign[p.id]=to; else delete S.assign[p.id]; delete S.auto[p.id]; setPicked(null); save(); render(); toast(to?`${p.name} → ${LB(to)}`:`${p.name} unassigned`); }
 document.addEventListener("click",e=>{ if(isTouch()&&!e.target.closest(".seat,.insp")) $("#insp").classList.remove("show"); });
 document.addEventListener("dragstart",()=>{dragging=true;$("#insp").classList.remove("show");});
