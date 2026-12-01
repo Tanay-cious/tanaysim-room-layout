@@ -347,7 +347,11 @@ body.picking #pool{outline:1.5px dashed var(--accent);outline-offset:-4px}
   aside{border-right:0;border-bottom:1px solid var(--line)}
   .brand{padding:14px 14px 6px}
   .brand h1{font-size:19px}
-  .brand p,.add{display:none}
+  .brand p{display:none}
+  .add{padding:0 14px 8px}
+  .add .fmt{display:none}
+  .add textarea{height:46px;min-height:46px;font-size:15px;font-family:inherit;transition:height .2s}
+  .add textarea:focus{height:120px}
   .rfilter{padding:0 14px}
   .progress{margin:8px 14px 2px}
   #pool{flex:none;max-height:34vh;padding:6px 14px 12px}
@@ -952,6 +956,7 @@ function render(){
 /* ================= CONTROLS ================= */
 dropZone($("#pool"),pid=>{delete S.assign[pid];});
 $("#pool").addEventListener("click",e=>{ if(picked&&!e.target.closest(".chip")) movePicked(null); });
+if(matchMedia("(max-width:760px)").matches) $("#names").placeholder="➕ Rohan Mehta | Groom | M | Adult | Mehta";
 $("#addBtn").onclick=()=>{
   const ppl=parseList($("#names").value);
   if(!ppl.length){ toast("Nothing added. Put one guest per line, name first"); return; }
