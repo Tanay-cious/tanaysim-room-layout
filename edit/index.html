@@ -206,14 +206,16 @@ main{overflow:auto;min-width:0;position:relative}
 .seat .ab{font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--cc);margin-left:auto}
 .seat .icons{display:flex;gap:3px;font-size:11px;line-height:1;min-height:11px;color:var(--muted)}
 .beds{display:flex;gap:3px;flex-wrap:wrap}
-.seat.bedgrid .beds{display:grid;grid-template-columns:repeat(2,max-content);gap:3px}
+.seat.bedgrid .beds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:7px}
+.seat.bedgrid .beds span{display:flex;gap:3px}
+.seat.bedgrid .beds span+span{padding-left:3px}
 .bed{width:11px;height:9px;border-radius:2px 2px 4px 4px;border:1.5px solid color-mix(in srgb,var(--cc) 55%,var(--line));background:transparent}
 .bed.on{background:var(--sc);border-color:var(--sc)}
 .bed.half{background:linear-gradient(90deg,var(--sc) 50%,transparent 50%);border-color:var(--sc)}
 .bed.xb{width:15px;border-style:dashed;margin-left:3px}
 .bed.xb.on,.bed.xb.half{border-style:solid}
 .seat.bedgrid .names{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px 7px;position:relative}
-.seat.bedgrid .names::after{content:"";position:absolute;top:2px;bottom:2px;left:50%;width:1.5px;border-radius:2px;background:color-mix(in srgb,var(--cc) 55%,transparent)}
+.seat.bedgrid::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:1.5px;border-radius:2px;background:color-mix(in srgb,var(--cc) 55%,transparent)}
 .seat.bedgrid .names .chip .nm{white-space:normal;overflow-wrap:anywhere}
 .bed.extra{border-color:var(--warn);background:var(--warn)}
 .names{display:flex;flex-direction:column;gap:2px}
@@ -828,7 +830,7 @@ function seatEl(id){
   const bedsH=beds.map((b,i)=>`<i class="bed ${b.fill>=1?"on":b.fill>0?"half":""} ${r.extraBed&&i===2?"xb":""} ${i>=cap&&over?"extra":""}" ${r.extraBed&&i===2?'title="Extra bed: 2 kids or 1 adult"':""} ${b.sc?`style="--sc:${b.sc}"`:""}></i>`).join("");
   const warns=roomWarnings(id);
   el.innerHTML=`<div class="hd"><span class="no">${LB(id)}</span><span class="ab">${c.ab}</span></div>
-    <div class="icons">${icons}</div><div class="beds">${bedsH}</div><div class="names"></div>
+    <div class="icons">${icons}</div><div class="beds">${r.bedGrid?(h=>`<span>${h.slice(0,Math.ceil(h.length/2)).join("")}</span><span>${h.slice(Math.ceil(h.length/2)).join("")}</span>`)(bedsH.split(/(?=<i class="bed)/)):bedsH}</div><div class="names"></div>
     ${r.pair?`<span class="badge link">🔗 ${r.pair}</span>`:""}${r.q?`<span class="badge q">?</span>`:""}${warns.length?`<span class="badge w" title="${warns.join(" · ")}">⚠</span>`:""}`;
   const nm=el.querySelector(".names");
   if(r.bhk){ el.classList.add("bhk"); const h=Math.ceil(occ.length/2);
