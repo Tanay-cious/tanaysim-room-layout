@@ -778,12 +778,11 @@ function autoAllot(){
 /* ================= WARNINGS ================= */
 const TRIPLE_MAX=5;
 // Too many people for the room? Juna rooms can take one extra mattress (2-bed rooms only while triples stay within the limit);
-// 602/806 have a fixed extra bed; Ginger has no extras.
+// 602/806 have a fixed extra bed; every Ginger room can take one extra mattress (no limit on how many).
 const overOf=id=>{ const r=R[id], load=loadOf(id), cap=capOf(id);
   if(r.extraBed) return load>cap;
-  if(isHotel(r.wing)) return load>cap+.5;
   if(load>cap+1) return true;
-  return r.cap===2&&load>2&&tripleRooms().length>TRIPLE_MAX; };
+  return !isHotel(r.wing)&&r.cap===2&&load>2&&tripleRooms().length>TRIPLE_MAX; };
 const tripleRooms=()=>Object.keys(R).filter(id=>!isHotel(R[id].wing)&&R[id].cap===2&&loadOf(id)>2);
 const AGE_GROUND=42;   // above this age → ground floor only
 function roomWarnings(id){
