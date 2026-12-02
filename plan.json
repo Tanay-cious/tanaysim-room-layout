@@ -527,22 +527,6 @@
    "gender": "M",
    "age": "Adult",
    "family": "Tanay's friends",
-   "id": "f89",
-   "name": "Yagnesh Salian"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Tanay's friends",
-   "id": "f90",
-   "name": "Abhishek Shukla"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Tanay's friends",
    "id": "f91",
    "name": "Advait Shirvaikar"
   },
@@ -814,7 +798,8 @@
    "family": "Khandelwal (Anurag)",
    "id": "f112",
    "name": "Vedansh Khandelwal",
-   "yrs": 22
+   "yrs": 22,
+   "tent": true
   },
   {
    "side": "Bride",
@@ -824,6 +809,15 @@
    "id": "f102",
    "name": "Shrutika Shah",
    "yrs": 28
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Simran's friends",
+   "id": "f117",
+   "name": "V Nivesha",
+   "yrs": 25
   },
   {
    "side": "Bride",
@@ -906,15 +900,6 @@
    "id": "f95",
    "name": "Kanchan Singh",
    "yrs": 35
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Simran's friends",
-   "id": "f117",
-   "name": "V Nivesha",
-   "yrs": 25
   },
   {
    "side": "Bride",
@@ -1085,6 +1070,24 @@
    "id": "f17",
    "name": "Alka Srivastava",
    "yrs": 54
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Tanay's friends",
+   "id": "f89",
+   "name": "Yagnesh Salian",
+   "tent": true
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Tanay's friends",
+   "id": "f90",
+   "name": "Abhishek Shukla",
+   "tent": true
   }
  ],
  "assign": {
