@@ -1062,24 +1062,6 @@
   },
   {
    "side": "Bride",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Khandelwal (Kajal)",
-   "id": "f99",
-   "name": "Kajal Khandelwal",
-   "yrs": 33
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Khandelwal (Kajal)",
-   "id": "f100",
-   "name": "Rounak Khandelwal",
-   "yrs": 36
-  },
-  {
-   "side": "Bride",
    "gender": "M",
    "age": "Adult",
    "family": "Jhunjhunwala (Goldy didi)",
@@ -1095,6 +1077,24 @@
    "id": "f41",
    "name": "Priya Jhunjhunwala (Goldy didi)",
    "yrs": 32
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Khandelwal (Kajal)",
+   "id": "f99",
+   "name": "Kajal Khandelwal",
+   "yrs": 33
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Khandelwal (Kajal)",
+   "id": "f100",
+   "name": "Rounak Khandelwal",
+   "yrs": 36
   }
  ],
  "assign": {
@@ -1206,10 +1206,10 @@
   "f125": "K105",
   "f126": "K106",
   "f127": "K106",
-  "f40": "K207",
-  "f41": "K207",
-  "f99": "K206",
-  "f100": "K206",
+  "f40": "K206",
+  "f41": "K206",
+  "f99": "K207",
+  "f100": "K207",
   "f35": "K204",
   "f36": "K204",
   "f95": "306",
