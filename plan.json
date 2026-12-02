@@ -121,42 +121,6 @@
    "side": "Bride",
    "gender": "M",
    "age": "Elder",
-   "family": "Bhatnagar",
-   "id": "f23",
-   "name": "Amitabh Bhatnagar",
-   "yrs": 55
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Elder",
-   "family": "Bhatnagar",
-   "id": "f24",
-   "name": "Rahul Bhatnagar",
-   "yrs": 55
-  },
-  {
-   "side": "Bride",
-   "gender": "",
-   "age": "Elder",
-   "family": "Jaipur",
-   "id": "f27",
-   "name": "Jaipur guest 1",
-   "yrs": 55
-  },
-  {
-   "side": "Bride",
-   "gender": "",
-   "age": "Elder",
-   "family": "Jaipur",
-   "id": "f28",
-   "name": "Jaipur guest 2",
-   "yrs": 60
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Elder",
    "family": "Khandelwal (Sunita)",
    "id": "f31",
    "name": "Rajkumar Khandelwal",
@@ -891,101 +855,12 @@
   },
   {
    "side": "Bride",
-   "gender": "M",
-   "age": "Elder",
-   "family": "Khandelwal (Rajni)",
-   "id": "f98",
-   "name": "Shyam Khandelwal",
-   "yrs": 57
-  },
-  {
-   "side": "Bride",
    "gender": "F",
    "age": "Elder",
    "family": "Khandelwal (Rajni)",
    "id": "f97",
    "name": "Rajni Khandelwal",
    "yrs": 55
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Shah",
-   "id": "f101",
-   "name": "Shalini Shah",
-   "yrs": 55
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Elder",
-   "family": "",
-   "id": "pmx256070pevc",
-   "name": "Girish Shah"
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Srivastava (Delhi)",
-   "id": "f18",
-   "name": "Neeta Agarwal",
-   "yrs": 58
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Srivastava (Delhi)",
-   "id": "f17",
-   "name": "Alka Srivastava",
-   "yrs": 54
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Elder",
-   "family": "Bhatnagar",
-   "id": "f21",
-   "name": "Rachit Bhatnagar",
-   "yrs": 55
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Elder",
-   "family": "Bhatnagar",
-   "id": "f22",
-   "name": "Anurag Bhatnagar",
-   "yrs": 55
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Khandelwal (Atul)",
-   "id": "f103",
-   "name": "Atul Khandelwal",
-   "yrs": 39
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Khandelwal (Atul)",
-   "id": "f104",
-   "name": "Ritu Khandelwal",
-   "yrs": 38
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Kid",
-   "family": "Khandelwal (Aarti)",
-   "id": "f114",
-   "name": "Atharv Khandelwal",
-   "yrs": 15
   },
   {
    "side": "Bride",
@@ -1034,42 +909,6 @@
   },
   {
    "side": "Bride",
-   "gender": "",
-   "age": "Elder",
-   "family": "Jaipur",
-   "id": "f25",
-   "name": "Jaipur guest 3",
-   "yrs": 60
-  },
-  {
-   "side": "Bride",
-   "gender": "",
-   "age": "Elder",
-   "family": "Jaipur",
-   "id": "f26",
-   "name": "Jaipur guest 4",
-   "yrs": 60
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Khandelwal (Mahesh)",
-   "id": "f9",
-   "name": "Mahesh Khandelwal",
-   "yrs": 33
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Khandelwal (Mahesh)",
-   "id": "f10",
-   "name": "Nishi Khandelwal",
-   "yrs": 32
-  },
-  {
-   "side": "Bride",
    "gender": "F",
    "age": "Adult",
    "family": "Simran's friends",
@@ -1085,6 +924,167 @@
    "id": "f121",
    "name": "Shiva Dantare",
    "yrs": 26
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Elder",
+   "family": "",
+   "id": "pmx256070pevc",
+   "name": "Girish Shah"
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Shah",
+   "id": "f101",
+   "name": "Shalini Shah",
+   "yrs": 55
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Khandelwal (Atul)",
+   "id": "f103",
+   "name": "Atul Khandelwal",
+   "yrs": 39
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Kid",
+   "family": "Khandelwal (Aarti)",
+   "id": "f114",
+   "name": "Atharv Khandelwal",
+   "yrs": 15
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Khandelwal (Atul)",
+   "id": "f104",
+   "name": "Ritu Khandelwal",
+   "yrs": 38
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Elder",
+   "family": "Bhatnagar",
+   "id": "f21",
+   "name": "Rachit Bhatnagar",
+   "yrs": 55
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Elder",
+   "family": "Bhatnagar",
+   "id": "f22",
+   "name": "Anurag Bhatnagar",
+   "yrs": 55
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Elder",
+   "family": "Bhatnagar",
+   "id": "f23",
+   "name": "Amitabh Bhatnagar",
+   "yrs": 55
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Elder",
+   "family": "Bhatnagar",
+   "id": "f24",
+   "name": "Rahul Bhatnagar",
+   "yrs": 55
+  },
+  {
+   "side": "Bride",
+   "gender": "",
+   "age": "Elder",
+   "family": "Jaipur",
+   "id": "f26",
+   "name": "Jaipur guest 4",
+   "yrs": 60
+  },
+  {
+   "side": "Bride",
+   "gender": "",
+   "age": "Elder",
+   "family": "Jaipur",
+   "id": "f25",
+   "name": "Jaipur guest 3",
+   "yrs": 60
+  },
+  {
+   "side": "Bride",
+   "gender": "",
+   "age": "Elder",
+   "family": "Jaipur",
+   "id": "f27",
+   "name": "Jaipur guest 1",
+   "yrs": 55
+  },
+  {
+   "side": "Bride",
+   "gender": "",
+   "age": "Elder",
+   "family": "Jaipur",
+   "id": "f28",
+   "name": "Jaipur guest 2",
+   "yrs": 60
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Khandelwal (Mahesh)",
+   "id": "f10",
+   "name": "Nishi Khandelwal",
+   "yrs": 32
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Khandelwal (Mahesh)",
+   "id": "f9",
+   "name": "Mahesh Khandelwal",
+   "yrs": 33
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Elder",
+   "family": "Khandelwal (Rajni)",
+   "id": "f98",
+   "name": "Shyam Khandelwal",
+   "yrs": 57
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Srivastava (Delhi)",
+   "id": "f18",
+   "name": "Neeta Agarwal",
+   "yrs": 58
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Srivastava (Delhi)",
+   "id": "f17",
+   "name": "Alka Srivastava",
+   "yrs": 54
   }
  ],
  "assign": {
@@ -1095,25 +1095,25 @@
   "f6": "102",
   "f7": "103",
   "f8": "103",
-  "f9": "205",
-  "f10": "205",
+  "f9": "206",
+  "f10": "206",
   "f11": "106",
   "f12": "106",
   "f13": "107",
   "f14": "107",
   "f15": "108",
   "f16": "108",
-  "f18": "207",
+  "f18": "104",
   "f19": "208",
   "f20": "208",
   "f21": "203",
   "f22": "203",
-  "f23": "204",
-  "f24": "204",
-  "f25": "304",
-  "f26": "304",
-  "f27": "206",
-  "f28": "206",
+  "f23": "202",
+  "f24": "202",
+  "f25": "204",
+  "f26": "204",
+  "f27": "205",
+  "f28": "205",
   "f31": "105",
   "f32": "105",
   "f33": "301",
@@ -1173,9 +1173,9 @@
   "f119": "K201",
   "f121": "K201",
   "f118": "K202",
-  "f114": "202",
-  "f104": "202",
-  "f103": "202",
+  "f114": "201",
+  "f104": "201",
+  "f103": "201",
   "f117": "K202",
   "f120": "K201",
   "f0": "404",
@@ -1204,12 +1204,12 @@
   "f96": "303",
   "f51": "305",
   "f50": "305",
-  "f97": "104",
-  "f98": "104",
-  "f101": "201",
-  "pmx256070pevc": "201",
+  "f97": "207",
+  "f98": "207",
+  "f101": "304",
+  "pmx256070pevc": "304",
   "pmx50pwg4krpc": "K607",
-  "f17": "207"
+  "f17": "104"
  },
  "auto": {},
  "caps": {},
