@@ -680,15 +680,6 @@
   },
   {
    "side": "Bride",
-   "gender": "",
-   "age": "Adult",
-   "family": "Shah",
-   "id": "f102",
-   "name": "Shrutika Shah",
-   "yrs": 28
-  },
-  {
-   "side": "Bride",
    "gender": "M",
    "age": "Adult",
    "family": "Khandelwal (Anurag)",
@@ -898,24 +889,6 @@
   },
   {
    "side": "Bride",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Shiva & Sanskriti",
-   "id": "f119",
-   "name": "Sanskriti Agarwal",
-   "yrs": 26
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Shiva & Sanskriti",
-   "id": "f121",
-   "name": "Shiva Dantare",
-   "yrs": 26
-  },
-  {
-   "side": "Bride",
    "gender": "M",
    "age": "Adult",
    "family": "Jhunjhunwala (Goldy didi)",
@@ -949,25 +922,6 @@
    "id": "f100",
    "name": "Rounak Khandelwal",
    "yrs": 36
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Khandelwal (Anurag)",
-   "id": "f112",
-   "name": "Vedansh Khandelwal",
-   "yrs": 22
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Khandelwal (Anurag)",
-   "id": "f118",
-   "name": "Megha Khandelwal",
-   "yrs": 32,
-   "tent": true
   },
   {
    "side": "Bride",
@@ -1085,6 +1039,52 @@
    "id": "f114",
    "name": "Atharv Khandelwal",
    "yrs": 15
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Shiva & Sanskriti",
+   "id": "f121",
+   "name": "Shiva Dantare",
+   "yrs": 26
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Shiva & Sanskriti",
+   "id": "f119",
+   "name": "Sanskriti Agarwal",
+   "yrs": 26
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Khandelwal (Anurag)",
+   "id": "f112",
+   "name": "Vedansh Khandelwal",
+   "yrs": 22
+  },
+  {
+   "side": "Bride",
+   "gender": "",
+   "age": "Adult",
+   "family": "Shah",
+   "id": "f102",
+   "name": "Shrutika Shah",
+   "yrs": 28
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Khandelwal (Anurag)",
+   "id": "f118",
+   "name": "Megha Khandelwal",
+   "yrs": 32,
+   "tent": true
   }
  ],
  "assign": {
@@ -1166,14 +1166,14 @@
   "f91": "K107",
   "f92": "K107",
   "f93": "605",
-  "f102": "K306",
+  "f102": "K202",
   "f105": "K607",
   "f106": "K607",
-  "f112": "K306",
+  "f112": "K305",
   "f113": "K305",
-  "f119": "K202",
+  "f119": "K201",
   "f121": "K202",
-  "f118": "K306",
+  "f118": "K202",
   "f114": "202",
   "f104": "202",
   "f103": "202",
