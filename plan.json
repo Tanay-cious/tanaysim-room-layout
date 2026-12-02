@@ -854,47 +854,11 @@
    "side": "Bride",
    "gender": "F",
    "age": "Adult",
-   "family": "Simran's friends",
-   "id": "f117",
-   "name": "V Nivesha",
-   "yrs": 25
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Adult",
    "family": "Khandelwal (Anurag)",
    "id": "f118",
    "name": "Megha Khandelwal",
    "yrs": 32,
    "tent": true
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Shiva & Sanskriti",
-   "id": "f119",
-   "name": "Sanskriti Agarwal",
-   "yrs": 26
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Simran's friends",
-   "id": "f120",
-   "name": "Shubhi Gupta",
-   "yrs": 26
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Shiva & Sanskriti",
-   "id": "f121",
-   "name": "Shiva Dantare",
-   "yrs": 26
   },
   {
    "side": "Groom",
@@ -943,42 +907,6 @@
    "family": "Tanay's friends",
    "id": "f127",
    "name": "Shreyansh Jain"
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Jhunjhunwala (Goldy didi)",
-   "id": "f40",
-   "name": "Arpan Jhunjhunwala",
-   "yrs": 34
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Jhunjhunwala (Goldy didi)",
-   "id": "f41",
-   "name": "Priya Jhunjhunwala (Goldy didi)",
-   "yrs": 32
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Khandelwal (Kajal)",
-   "id": "f99",
-   "name": "Kajal Khandelwal",
-   "yrs": 33
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Khandelwal (Kajal)",
-   "id": "f100",
-   "name": "Rounak Khandelwal",
-   "yrs": 36
   },
   {
    "side": "Bride",
@@ -1095,6 +1023,78 @@
    "id": "pmx50pwg4krpc",
    "name": "Mohit Khandelwal",
    "tent": true
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Simran's friends",
+   "id": "f120",
+   "name": "Shubhi Gupta",
+   "yrs": 26
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Simran's friends",
+   "id": "f117",
+   "name": "V Nivesha",
+   "yrs": 25
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Shiva & Sanskriti",
+   "id": "f119",
+   "name": "Sanskriti Agarwal",
+   "yrs": 26
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Shiva & Sanskriti",
+   "id": "f121",
+   "name": "Shiva Dantare",
+   "yrs": 26
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Khandelwal (Kajal)",
+   "id": "f99",
+   "name": "Kajal Khandelwal",
+   "yrs": 33
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Khandelwal (Kajal)",
+   "id": "f100",
+   "name": "Rounak Khandelwal",
+   "yrs": 36
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Jhunjhunwala (Goldy didi)",
+   "id": "f40",
+   "name": "Arpan Jhunjhunwala",
+   "yrs": 34
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Jhunjhunwala (Goldy didi)",
+   "id": "f41",
+   "name": "Priya Jhunjhunwala (Goldy didi)",
+   "yrs": 32
   }
  ],
  "assign": {
@@ -1181,14 +1181,14 @@
   "f106": "K607",
   "f112": "K305",
   "f113": "K305",
-  "f119": "K207",
-  "f121": "K207",
+  "f119": "K202",
+  "f121": "K202",
   "f118": "K306",
   "f114": "305",
   "f104": "305",
   "f103": "305",
-  "f117": "K206",
-  "f120": "K206",
+  "f117": "K201",
+  "f120": "K201",
   "f0": "404",
   "f1": "404",
   "f108": "K205",
@@ -1206,10 +1206,10 @@
   "f125": "K105",
   "f126": "K106",
   "f127": "K106",
-  "f40": "K201",
-  "f41": "K201",
-  "f99": "K202",
-  "f100": "K202",
+  "f40": "K207",
+  "f41": "K207",
+  "f99": "K206",
+  "f100": "K206",
   "f35": "K204",
   "f36": "K204",
   "f95": "306",
