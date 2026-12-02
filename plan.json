@@ -274,15 +274,6 @@
   {
    "side": "Bride",
    "gender": "M",
-   "age": "Adult",
-   "family": "Khandelwal (Anurag)",
-   "id": "f30",
-   "name": "Rajat Khandelwal",
-   "yrs": 26
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
    "age": "Elder",
    "family": "Khandelwal (Sunita)",
    "id": "f31",
@@ -810,9 +801,9 @@
    "gender": "M",
    "age": "Adult",
    "family": "Khandelwal (Anurag)",
-   "id": "f112",
-   "name": "Vedansh Khandelwal",
-   "yrs": 22
+   "id": "f30",
+   "name": "Rajat Khandelwal",
+   "yrs": 26
   },
   {
    "side": "Bride",
@@ -848,16 +839,6 @@
    "family": "Kamal & Anisha",
    "id": "f116",
    "name": "Anisha Bilala",
-   "tent": true
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Khandelwal (Anurag)",
-   "id": "f118",
-   "name": "Megha Khandelwal",
-   "yrs": 32,
    "tent": true
   },
   {
@@ -1017,15 +998,6 @@
   },
   {
    "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Khandelwal",
-   "id": "pmx50pwg4krpc",
-   "name": "Mohit Khandelwal",
-   "tent": true
-  },
-  {
-   "side": "Bride",
    "gender": "F",
    "age": "Adult",
    "family": "Simran's friends",
@@ -1095,6 +1067,34 @@
    "id": "f100",
    "name": "Rounak Khandelwal",
    "yrs": 36
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Khandelwal (Anurag)",
+   "id": "f112",
+   "name": "Vedansh Khandelwal",
+   "yrs": 22
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Khandelwal (Anurag)",
+   "id": "f118",
+   "name": "Megha Khandelwal",
+   "yrs": 32,
+   "tent": true
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Khandelwal",
+   "id": "pmx50pwg4krpc",
+   "name": "Mohit Khandelwal",
+   "tent": true
   }
  ],
  "assign": {
@@ -1179,7 +1179,7 @@
   "f102": "K306",
   "f105": "K607",
   "f106": "K607",
-  "f112": "K305",
+  "f112": "K306",
   "f113": "K305",
   "f119": "K202",
   "f121": "K202",
@@ -1197,8 +1197,7 @@
   "f123": "K101",
   "f86": "K608",
   "f85": "K608",
-  "f29": "K301",
-  "f30": "K301",
+  "f30": "K305",
   "f42": "401",
   "f43": "505",
   "f94": "605",
@@ -1220,7 +1219,7 @@
   "f98": "208",
   "f101": "207",
   "pmx256070pevc": "207",
-  "pmx50pwg4krpc": "K305"
+  "pmx50pwg4krpc": "K607"
  },
  "auto": {},
  "caps": {},
