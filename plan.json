@@ -755,15 +755,6 @@
   },
   {
    "side": "Bride",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Simran's friends",
-   "id": "f117",
-   "name": "V Nivesha",
-   "yrs": 25
-  },
-  {
-   "side": "Bride",
    "gender": "M",
    "age": "Adult",
    "family": "Jhunjhunwala (Goldy didi)",
@@ -842,15 +833,6 @@
    "id": "f20",
    "name": "Rachna Srivastava",
    "yrs": 51
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Shiva & Sanskriti",
-   "id": "f121",
-   "name": "Shiva Dantare",
-   "yrs": 26
   },
   {
    "side": "Bride",
@@ -1085,6 +1067,24 @@
    "id": "f10",
    "name": "Nishi Khandelwal",
    "yrs": 32
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Simran's friends",
+   "id": "f117",
+   "name": "V Nivesha",
+   "yrs": 25
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Shiva & Sanskriti",
+   "id": "f121",
+   "name": "Shiva Dantare",
+   "yrs": 26
   }
  ],
  "assign": {
@@ -1171,12 +1171,12 @@
   "f112": "K305",
   "f113": "K305",
   "f119": "K201",
-  "f121": "K202",
+  "f121": "K201",
   "f118": "K202",
   "f114": "202",
   "f104": "202",
   "f103": "202",
-  "f117": "K201",
+  "f117": "K202",
   "f120": "K201",
   "f0": "404",
   "f1": "404",
