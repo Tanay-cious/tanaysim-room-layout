@@ -126,43 +126,11 @@
   },
   {
    "side": "Groom",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Kedia",
-   "id": "f45",
-   "name": "Rashi Kedia"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Elder",
-   "family": "Kedia",
-   "id": "f46",
-   "name": "Pankaj Kedia"
-  },
-  {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Kedia",
-   "id": "f47",
-   "name": "Shobha Kedia"
-  },
-  {
-   "side": "Groom",
    "gender": "M",
    "age": "Adult",
    "family": "Kedia",
    "id": "f48",
    "name": "Niraj Kedia"
-  },
-  {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Kedia",
-   "id": "f49",
-   "name": "Priya Kedia"
   },
   {
    "side": "Bride",
@@ -208,62 +176,6 @@
    "id": "f57",
    "name": "Seema Chaudhary",
    "half": "L"
-  },
-  {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Old",
-   "family": "Binjrajka",
-   "id": "f58",
-   "name": "Pushpa Devi Binjrajka"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Elder",
-   "family": "Binjrajka",
-   "id": "f59",
-   "name": "Sanjay Binjrajka"
-  },
-  {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Binjrajka",
-   "id": "f60",
-   "name": "Jyoti Binjrajka"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Binjrajka",
-   "id": "f61",
-   "name": "Harsh Binjrajka (Kanhaiya)"
-  },
-  {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Binjrajka",
-   "id": "f62",
-   "name": "Sakshi Binjrajka"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Binjrajka",
-   "id": "f63",
-   "name": "Sachin Binjrajka (Laddoo)"
-  },
-  {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Binjrajka",
-   "id": "f64",
-   "name": "Ranjeeta Binjrajka (Neha)"
   },
   {
    "side": "Groom",
@@ -355,14 +267,6 @@
   },
   {
    "side": "Groom",
-   "gender": "F",
-   "age": "Old",
-   "family": "Binjrajka",
-   "id": "f78",
-   "name": "Sulochana Misrani ji"
-  },
-  {
-   "side": "Groom",
    "gender": "M",
    "age": "Adult",
    "family": "Kedia (Binod)",
@@ -400,14 +304,6 @@
    "family": "Goenka",
    "id": "f83",
    "name": "Parul (Pappu mama)"
-  },
-  {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Goenka",
-   "id": "f84",
-   "name": "Nandini Goenka"
   },
   {
    "side": "Groom",
@@ -958,24 +854,6 @@
    "yrs": 33
   },
   {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Old",
-   "family": "Khandelwal (Anurag)",
-   "id": "f15",
-   "name": "Padma Khandelwal",
-   "yrs": 70
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Khandelwal (Anurag)",
-   "id": "f16",
-   "name": "Meena Khandelwal",
-   "yrs": 55
-  },
-  {
    "side": "Groom",
    "gender": "M",
    "age": "Adult",
@@ -1016,6 +894,128 @@
    "id": "f117",
    "name": "V Nivesha",
    "yrs": 25
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Binjrajka",
+   "id": "f60",
+   "name": "Jyoti Binjrajka"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Binjrajka",
+   "id": "f61",
+   "name": "Harsh Binjrajka (Kanhaiya)"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Binjrajka",
+   "id": "f63",
+   "name": "Sachin Binjrajka (Laddoo)"
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Binjrajka",
+   "id": "f64",
+   "name": "Ranjeeta Binjrajka (Neha)"
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Old",
+   "family": "Binjrajka",
+   "id": "f58",
+   "name": "Pushpa Devi Binjrajka"
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Binjrajka",
+   "id": "f62",
+   "name": "Sakshi Binjrajka"
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Goenka",
+   "id": "f84",
+   "name": "Nandini Goenka"
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Old",
+   "family": "Khandelwal (Anurag)",
+   "id": "f15",
+   "name": "Padma Khandelwal",
+   "yrs": 70
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Khandelwal (Anurag)",
+   "id": "f16",
+   "name": "Meena Khandelwal",
+   "yrs": 55
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Elder",
+   "family": "Binjrajka",
+   "id": "f59",
+   "name": "Sanjay Binjrajka"
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Kedia",
+   "id": "f45",
+   "name": "Rashi Kedia"
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Old",
+   "family": "Binjrajka",
+   "id": "f78",
+   "name": "Sulochana Misrani ji"
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Kedia",
+   "id": "f49",
+   "name": "Priya Kedia"
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Kedia",
+   "id": "f47",
+   "name": "Shobha Kedia"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Elder",
+   "family": "Kedia",
+   "id": "f46",
+   "name": "Pankaj Kedia"
   }
  ],
  "assign": {
@@ -1028,8 +1028,8 @@
   "f12": "106",
   "f13": "107",
   "f14": "107",
-  "f15": "605",
-  "f16": "605",
+  "f15": "601",
+  "f16": "601",
   "f18": "104",
   "f19": "208",
   "f20": "208",
@@ -1049,23 +1049,22 @@
   "f38": "302",
   "f39": "302",
   "f44": "401",
-  "f45": "401",
-  "f46": "402",
+  "f45": "702",
+  "f46": "403",
   "f47": "402",
   "f48": "403",
-  "f49": "403",
+  "f49": "402",
   "f52": "405",
   "f53": "405",
   "f54": "505",
   "f56": "505",
   "f57": "505",
-  "f58": "601",
-  "f59": "602",
-  "f60": "602",
-  "f61": "602",
-  "f62": "601",
-  "f63": "603",
-  "f64": "603",
+  "f58": "602",
+  "f60": "603",
+  "f61": "603",
+  "f62": "605",
+  "f63": "602",
+  "f64": "602",
   "f65": "604",
   "f66": "604",
   "f69": "701",
@@ -1077,13 +1076,13 @@
   "f75": "803",
   "f76": "803",
   "f77": "804",
-  "f78": "702",
+  "f78": "402",
   "f79": "805",
   "f80": "805",
   "f81": "806",
   "f82": "806",
   "f83": "806",
-  "f84": "601",
+  "f84": "605",
   "f87": "702",
   "f89": "K107",
   "f91": "K107",
@@ -1136,7 +1135,8 @@
   "f5": "101",
   "f6": "101",
   "f86": "K301",
-  "f85": "K301"
+  "f85": "K301",
+  "f59": "603"
  },
  "auto": {},
  "caps": {},
