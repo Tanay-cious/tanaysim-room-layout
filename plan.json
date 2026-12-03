@@ -65,24 +65,6 @@
   },
   {
    "side": "Bride",
-   "gender": "F",
-   "age": "Old",
-   "family": "Khandelwal (Anurag)",
-   "id": "f15",
-   "name": "Padma Khandelwal",
-   "yrs": 70
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Khandelwal (Anurag)",
-   "id": "f16",
-   "name": "Meena Khandelwal",
-   "yrs": 55
-  },
-  {
-   "side": "Bride",
    "gender": "M",
    "age": "Elder",
    "family": "Khandelwal (Sunita)",
@@ -207,15 +189,6 @@
    "family": "Chaudhary",
    "id": "f54",
    "name": "Shreya Chaudhary",
-   "half": "R"
-  },
-  {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Chaudhary",
-   "id": "f55",
-   "name": "Khushi Chaudhary",
    "half": "R"
   },
   {
@@ -924,22 +897,6 @@
   },
   {
    "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Tanay's friends",
-   "id": "f85",
-   "name": "Piyush Panchal"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Binjrajka",
-   "id": "f86",
-   "name": "Madhav Nathani"
-  },
-  {
-   "side": "Groom",
    "gender": "F",
    "age": "Adult",
    "family": "Naresh & Vanshika",
@@ -1041,6 +998,40 @@
    "id": "f6",
    "name": "Shashi Srivastava",
    "yrs": 33
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Old",
+   "family": "Khandelwal (Anurag)",
+   "id": "f15",
+   "name": "Padma Khandelwal",
+   "yrs": 70
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Khandelwal (Anurag)",
+   "id": "f16",
+   "name": "Meena Khandelwal",
+   "yrs": 55
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Binjrajka",
+   "id": "f86",
+   "name": "Madhav Nathani"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Tanay's friends",
+   "id": "f85",
+   "name": "Piyush Panchal"
   }
  ],
  "assign": {
@@ -1053,8 +1044,8 @@
   "f12": "106",
   "f13": "107",
   "f14": "107",
-  "f15": "108",
-  "f16": "108",
+  "f15": "605",
+  "f16": "605",
   "f18": "104",
   "f19": "208",
   "f20": "208",
@@ -1082,7 +1073,6 @@
   "f52": "405",
   "f53": "405",
   "f54": "505",
-  "f55": "505",
   "f56": "505",
   "f57": "505",
   "f58": "601",
@@ -1156,15 +1146,15 @@
   "f101": "304",
   "pmx256070pevc": "304",
   "f17": "104",
-  "f85": "605",
-  "f86": "605",
   "f93": "K101",
   "f94": "K101",
   "f112": "107",
   "f7": "102",
   "f8": "102",
   "f5": "101",
-  "f6": "101"
+  "f6": "101",
+  "f86": "K301",
+  "f85": "K301"
  },
  "auto": {},
  "caps": {},
