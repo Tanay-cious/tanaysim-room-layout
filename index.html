@@ -42,7 +42,8 @@ header{position:sticky;top:0;z-index:5;margin:0 -12px;padding:12px 12px 10px;bac
 .bar i{display:block;height:100%}
 .search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:16px;outline:none;box-shadow:var(--shadow)}
 .search:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+@media (max-width:520px){.filters{grid-template-columns:repeat(2,1fr)}}
 .dd{appearance:none;-webkit-appearance:none;width:100%;min-width:0;border:1px solid var(--line);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23889' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;border-radius:12px;padding:9px 24px 9px 10px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);box-shadow:var(--shadow);text-overflow:ellipsis}
 .dd.set{border-color:var(--accent);background-color:var(--accent-soft)}
 .list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
@@ -104,6 +105,7 @@ header{position:sticky;top:0;z-index:5;margin:0 -12px;padding:12px 12px 10px;bac
     <div class="filters">
       <select class="dd" id="stSel"><option value="">👥 All</option><option value="not">⏳ Not in</option><option value="in">✅ In</option><option value="out">👋 Out</option></select>
       <select class="dd" id="hSel"><option value="">🏨 Both</option><option value="J">🏰 Juna</option><option value="K">🌿 Ginger</option></select>
+      <select class="dd" id="sdSel"><option value="">💍 Both sides</option><option value="Groom">🤵 Groom</option><option value="Bride">👰 Bride</option></select>
       <select class="dd" id="pSel"><option value="">📋 Any</option><option value="key">🔑 Pending</option><option value="aad">🪪 Pending</option></select>
     </div>
     <div class="note" id="note"></div>
@@ -132,7 +134,7 @@ const getAad=()=>{try{return localStorage.getItem("tanaysim.aadhaar")||"";}catch
 const getTok=()=>{try{return localStorage.getItem("tanaysim.deskToken")||"";}catch(e){return "";}};
 const hdr=()=>{const t=getTok(); return {Accept:"application/vnd.github+json",...(t?{Authorization:"Bearer "+t}:{})};};
 
-let PEOPLE=[], ASSIGN={}, CHK={}, CHK_SHA=null, stF="", hF="", pF="", q="", busy=new Set();
+let PEOPLE=[], ASSIGN={}, CHK={}, CHK_SHA=null, stF="", hF="", pF="", sdF="", q="", busy=new Set();
 const hotelOf=r=>r&&r.startsWith("K")?"K":"J";
 const hotelName=r=>hotelOf(r)==="K"?"Ginger by Taj":(+r>=401?"Juna · Contemporary":"Juna · Heritage");
 const label=r=>r?(r.startsWith("K")?r.slice(1):r):"";
@@ -197,7 +199,7 @@ async function tick(name,f){
 }
 
 function render(){
-  const placed=PEOPLE.filter(p=>ASSIGN[p.id]&&(!hF||hotelOf(ASSIGN[p.id])===hF));
+  const placed=PEOPLE.filter(p=>ASSIGN[p.id]&&(!hF||hotelOf(ASSIGN[p.id])===hF)&&(!sdF||p.side===sdF));
   const cnt={not:0,in:0,out:0}; placed.forEach(p=>cnt[statusOf(p.name)]++);
   $("#nNot").textContent=cnt.not; $("#nIn").textContent=cnt.in; $("#nOut").textContent=cnt.out;
   const T=placed.length||1;
@@ -213,7 +215,7 @@ function render(){
   placed.filter(p=>match(p)&&(!stF||statusOf(p.name)===stF)&&(!pF||!(CHK[p.name]||{})[pF])).forEach(p=>(rooms[ASSIGN[p.id]]=rooms[ASSIGN[p.id]]||[]).push(p));
   const ids=Object.keys(rooms).sort((a,b)=>hotelOf(a).localeCompare(hotelOf(b))||(+label(a))-(+label(b)));
   if(!PEOPLE.length) return;
-  if(!ids.length){ $("#list").innerHTML=`<div class="empty">${q||stF||pF?"No guests match":"Nobody here"}</div>`; return; }
+  if(!ids.length){ $("#list").innerHTML=`<div class="empty">${q||stF||pF||sdF?"No guests match":"Nobody here"}</div>`; return; }
   $("#list").innerHTML=ids.map(r=>{
     const all=PEOPLE.filter(p=>ASSIGN[p.id]===r), nin=all.filter(p=>statusOf(p.name)!=="not").length;
     return `<div class="room"><div class="rh"><b>${esc(label(r))}</b><span class="h">${hotelName(r)}</span><span class="c ${nin===all.length?"all":""}">${nin}/${all.length} in</span></div>`+
@@ -233,7 +235,7 @@ $("#list").addEventListener("click",e=>{const t=e.target.closest("button[data-t]
   if((a==="undoIn"||a==="undoOut")&&!confirm(`Undo for ${n}?`)) return;
   act(n,a);});
 $("#q").oninput=e=>{q=e.target.value.trim();render();};
-[["#stSel",v=>stF=v],["#hSel",v=>hF=v],["#pSel",v=>pF=v]].forEach(([id,set])=>{const el=$(id); el.onchange=()=>{set(el.value); el.classList.toggle("set",!!el.value); render();};});
+[["#stSel",v=>stF=v],["#sdSel",v=>sdF=v],["#hSel",v=>hF=v],["#pSel",v=>pF=v]].forEach(([id,set])=>{const el=$(id); el.onchange=()=>{set(el.value); el.classList.toggle("set",!!el.value); render();};});
 loadAll();
 setInterval(()=>{ if(!busy.size&&!document.hidden) loadAll(); },15000);   // pick up other phones' ticks
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden) loadAll(); });
