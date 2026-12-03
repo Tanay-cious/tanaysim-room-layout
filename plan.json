@@ -20,51 +20,6 @@
   },
   {
    "side": "Bride",
-   "gender": "M",
-   "age": "Elder",
-   "family": "Srivastava (Gwalior)",
-   "id": "f2",
-   "name": "Sanjeev Srivastava",
-   "yrs": 55
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Srivastava (Gwalior)",
-   "id": "f3",
-   "name": "Nandita Srivastava",
-   "yrs": 55
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Srivastava (Gwalior)",
-   "id": "f4",
-   "name": "Vansh Srivastava",
-   "yrs": 22
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Elder",
-   "family": "Srivastava (Delhi)",
-   "id": "f7",
-   "name": "Ajay Srivastava",
-   "yrs": 65
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Srivastava (Delhi)",
-   "id": "f8",
-   "name": "Manju Srivastava (Delhi)",
-   "yrs": 57
-  },
-  {
-   "side": "Bride",
    "gender": "F",
    "age": "Elder",
    "family": "Khandelwal (Mahesh)",
@@ -765,24 +720,6 @@
    "side": "Bride",
    "gender": "F",
    "age": "Elder",
-   "family": "Srivastava (Gwalior)",
-   "id": "f5",
-   "name": "Meena Srivastava",
-   "yrs": 67
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Srivastava (Gwalior)",
-   "id": "f6",
-   "name": "Shashi Srivastava",
-   "yrs": 33
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Elder",
    "family": "Khandelwal (Rajni)",
    "id": "f97",
    "name": "Rajni Khandelwal",
@@ -1068,16 +1005,75 @@
    "id": "f89",
    "name": "Yagnesh Salian",
    "tent": true
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Elder",
+   "family": "Srivastava (Gwalior)",
+   "id": "f2",
+   "name": "Sanjeev Srivastava",
+   "yrs": 55
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Srivastava (Gwalior)",
+   "id": "f4",
+   "name": "Vansh Srivastava",
+   "yrs": 22
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Srivastava (Gwalior)",
+   "id": "f3",
+   "name": "Nandita Srivastava",
+   "yrs": 55
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Elder",
+   "family": "Srivastava (Delhi)",
+   "id": "f7",
+   "name": "Ajay Srivastava",
+   "yrs": 65
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Srivastava (Delhi)",
+   "id": "f8",
+   "name": "Manju Srivastava (Delhi)",
+   "yrs": 57
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Srivastava (Gwalior)",
+   "id": "f5",
+   "name": "Meena Srivastava",
+   "yrs": 67
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Srivastava (Gwalior)",
+   "id": "f6",
+   "name": "Shashi Srivastava",
+   "yrs": 33
   }
  ],
  "assign": {
-  "f2": "101",
-  "f3": "101",
-  "f4": "101",
-  "f5": "102",
-  "f6": "102",
-  "f7": "103",
-  "f8": "103",
+  "f2": "103",
+  "f3": "103",
+  "f4": "103",
   "f9": "206",
   "f10": "206",
   "f11": "106",
@@ -1192,7 +1188,11 @@
   "f86": "605",
   "f93": "K101",
   "f94": "K101",
-  "f112": "107"
+  "f112": "107",
+  "f7": "102",
+  "f8": "102",
+  "f5": "101",
+  "f6": "101"
  },
  "auto": {},
  "caps": {},
