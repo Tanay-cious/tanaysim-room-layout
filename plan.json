@@ -411,14 +411,6 @@
   },
   {
    "side": "Groom",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Tanay's friends",
-   "id": "f88",
-   "name": "Mink Panjwani"
-  },
-  {
-   "side": "Groom",
    "gender": "M",
    "age": "Adult",
    "family": "Tanay's friends",
@@ -1000,14 +992,6 @@
    "name": "Piyush Panchal"
   },
   {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Tanay's friends",
-   "id": "f90",
-   "name": "Abhishek Shukla"
-  },
-  {
    "side": "Bride",
    "gender": "F",
    "age": "Adult",
@@ -1102,7 +1086,6 @@
   "f84": "601",
   "f87": "702",
   "f89": "K107",
-  "f90": "K302",
   "f91": "K107",
   "f92": "K107",
   "f102": "K202",
