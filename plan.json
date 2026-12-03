@@ -627,15 +627,6 @@
   },
   {
    "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Khandelwal",
-   "id": "pmx50pwg4krpc",
-   "name": "Mohit Khandelwal",
-   "tent": true
-  },
-  {
-   "side": "Bride",
    "gender": "F",
    "age": "Elder",
    "family": "Khandelwal (Anurag)",
@@ -1164,7 +1155,6 @@
   "f98": "207",
   "f101": "304",
   "pmx256070pevc": "304",
-  "pmx50pwg4krpc": "K607",
   "f17": "104",
   "f85": "605",
   "f86": "605",
