@@ -492,22 +492,6 @@
   },
   {
    "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Tanay's friends",
-   "id": "f85",
-   "name": "Piyush Panchal"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Binjrajka",
-   "id": "f86",
-   "name": "Madhav Nathani"
-  },
-  {
-   "side": "Groom",
    "gender": "F",
    "age": "Adult",
    "family": "Tanay's friends",
@@ -527,24 +511,8 @@
    "gender": "M",
    "age": "Adult",
    "family": "Tanay's friends",
-   "id": "f89",
-   "name": "Yagnesh Salian"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Tanay's friends",
    "id": "f90",
    "name": "Abhishek Shukla"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Tanay's friends",
-   "id": "f91",
-   "name": "Advait Shirvaikar"
   },
   {
    "side": "Groom",
@@ -559,16 +527,8 @@
    "gender": "M",
    "age": "Adult",
    "family": "Tanay's friends",
-   "id": "f93",
-   "name": "Anuj Singhal"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Tanay's friends",
-   "id": "f94",
-   "name": "Amol Agrawal"
+   "id": "f91",
+   "name": "Advait Shirvaikar"
   },
   {
    "side": "Bride",
@@ -623,40 +583,6 @@
    "id": "f113",
    "name": "Ujwal Khandelwal",
    "yrs": 22
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Kamal & Anisha",
-   "id": "f115",
-   "name": "Kamal Sajnani",
-   "tent": true
-  },
-  {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Kamal & Anisha",
-   "id": "f116",
-   "name": "Anisha Bilala",
-   "tent": true
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Naresh & Vanshika",
-   "id": "f122",
-   "name": "Naresh Patel"
-  },
-  {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Naresh & Vanshika",
-   "id": "f123",
-   "name": "Vanshika Patel"
   },
   {
    "side": "Groom",
@@ -1085,6 +1011,63 @@
    "id": "f17",
    "name": "Alka Srivastava",
    "yrs": 54
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Tanay's friends",
+   "id": "f85",
+   "name": "Piyush Panchal"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Binjrajka",
+   "id": "f86",
+   "name": "Madhav Nathani"
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Naresh & Vanshika",
+   "id": "f123",
+   "name": "Vanshika Patel"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Naresh & Vanshika",
+   "id": "f122",
+   "name": "Naresh Patel"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Tanay's friends",
+   "id": "f93",
+   "name": "Anuj Singhal"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Tanay's friends",
+   "id": "f94",
+   "name": "Amol Agrawal"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Tanay's friends",
+   "id": "f89",
+   "name": "Yagnesh Salian",
+   "tent": true
   }
  ],
  "assign": {
@@ -1164,7 +1147,6 @@
   "f90": "K106",
   "f91": "K107",
   "f92": "K107",
-  "f93": "605",
   "f102": "K202",
   "f105": "K607",
   "f106": "K607",
@@ -1182,14 +1164,11 @@
   "f1": "404",
   "f108": "K205",
   "f107": "K205",
-  "f122": "K101",
-  "f123": "K101",
-  "f86": "K608",
-  "f85": "K608",
+  "f122": "K608",
+  "f123": "K608",
   "f30": "K305",
   "f42": "401",
   "f43": "505",
-  "f94": "605",
   "f124": "K105",
   "f125": "K105",
   "f126": "K106",
@@ -1209,7 +1188,11 @@
   "f101": "304",
   "pmx256070pevc": "304",
   "pmx50pwg4krpc": "K607",
-  "f17": "104"
+  "f17": "104",
+  "f85": "605",
+  "f86": "605",
+  "f93": "K101",
+  "f94": "K101"
  },
  "auto": {},
  "caps": {},
