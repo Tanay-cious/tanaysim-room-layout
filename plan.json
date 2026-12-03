@@ -311,24 +311,6 @@
   {
    "side": "Groom",
    "gender": "M",
-   "age": "Elder",
-   "family": "Binjrajka (Shyam)",
-   "id": "f67",
-   "name": "Shyam Binjrajka",
-   "tent": true
-  },
-  {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Binjrajka (Shyam)",
-   "id": "f68",
-   "name": "Kanchan Binjrajka",
-   "tent": true
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
    "age": "Old",
    "family": "Kedia",
    "id": "f69",
