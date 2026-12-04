@@ -845,14 +845,6 @@
    "yrs": 26
   },
   {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Tanay's friends",
-   "id": "f87",
-   "name": "Liza Patel"
-  },
-  {
    "side": "Bride",
    "gender": "F",
    "age": "Adult",
@@ -905,35 +897,9 @@
    "side": "Groom",
    "gender": "F",
    "age": "Adult",
-   "family": "Binjrajka",
-   "id": "f62",
-   "name": "Sakshi Binjrajka"
-  },
-  {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Goenka",
-   "id": "f84",
-   "name": "Nandini Goenka"
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Old",
-   "family": "Khandelwal (Anurag)",
-   "id": "f15",
-   "name": "Padma Khandelwal",
-   "yrs": 70
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Khandelwal (Anurag)",
-   "id": "f16",
-   "name": "Meena Khandelwal",
-   "yrs": 55
+   "family": "Kedia",
+   "id": "f45",
+   "name": "Rashi Kedia"
   },
   {
    "side": "Groom",
@@ -942,14 +908,6 @@
    "family": "Binjrajka",
    "id": "f59",
    "name": "Sanjay Binjrajka"
-  },
-  {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Kedia",
-   "id": "f45",
-   "name": "Rashi Kedia"
   },
   {
    "side": "Groom",
@@ -1016,6 +974,48 @@
    "id": "f113",
    "name": "Ujwal Khandelwal",
    "yrs": 22
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Tanay's friends",
+   "id": "f87",
+   "name": "Liza Patel"
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Goenka",
+   "id": "f84",
+   "name": "Nandini Goenka"
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Binjrajka",
+   "id": "f62",
+   "name": "Sakshi Binjrajka"
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Old",
+   "family": "Khandelwal (Anurag)",
+   "id": "f15",
+   "name": "Padma Khandelwal",
+   "yrs": 70
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Khandelwal (Anurag)",
+   "id": "f16",
+   "name": "Meena Khandelwal",
+   "yrs": 55
   }
  ],
  "assign": {
@@ -1028,8 +1028,8 @@
   "f12": "106",
   "f13": "107",
   "f14": "107",
-  "f15": "601",
-  "f16": "601",
+  "f15": "702",
+  "f16": "702",
   "f18": "104",
   "f19": "208",
   "f20": "208",
@@ -1049,7 +1049,7 @@
   "f38": "302",
   "f39": "302",
   "f44": "401",
-  "f45": "702",
+  "f45": "605",
   "f46": "403",
   "f47": "402",
   "f48": "403",
@@ -1062,7 +1062,7 @@
   "f58": "602",
   "f60": "603",
   "f61": "603",
-  "f62": "605",
+  "f62": "601",
   "f63": "602",
   "f64": "602",
   "f65": "604",
@@ -1082,8 +1082,8 @@
   "f81": "806",
   "f82": "806",
   "f83": "806",
-  "f84": "605",
-  "f87": "702",
+  "f84": "601",
+  "f87": "605",
   "f89": "K107",
   "f91": "K107",
   "f92": "K107",
