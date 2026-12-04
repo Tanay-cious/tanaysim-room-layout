@@ -358,24 +358,6 @@
    "yrs": 32
   },
   {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Khandelwal (Anurag)",
-   "id": "f30",
-   "name": "Rajat Khandelwal",
-   "yrs": 26
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Khandelwal (Aarti)",
-   "id": "f113",
-   "name": "Ujwal Khandelwal",
-   "yrs": 22
-  },
-  {
    "side": "Groom",
    "gender": "M",
    "age": "Adult",
@@ -854,22 +836,6 @@
    "yrs": 33
   },
   {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Binjrajka",
-   "id": "f86",
-   "name": "Madhav Nathani"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Tanay's friends",
-   "id": "f85",
-   "name": "Piyush Panchal"
-  },
-  {
    "side": "Bride",
    "gender": "F",
    "age": "Adult",
@@ -1016,6 +982,40 @@
    "family": "Kedia",
    "id": "f46",
    "name": "Pankaj Kedia"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Tanay's friends",
+   "id": "f85",
+   "name": "Piyush Panchal"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Binjrajka",
+   "id": "f86",
+   "name": "Madhav Nathani"
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Khandelwal (Anurag)",
+   "id": "f30",
+   "name": "Rajat Khandelwal",
+   "yrs": 26
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Khandelwal (Aarti)",
+   "id": "f113",
+   "name": "Ujwal Khandelwal",
+   "yrs": 22
   }
  ],
  "assign": {
@@ -1090,7 +1090,7 @@
   "f102": "K202",
   "f105": "K607",
   "f106": "K607",
-  "f113": "K305",
+  "f113": "K301",
   "f119": "K201",
   "f121": "K201",
   "f118": "K202",
@@ -1103,9 +1103,7 @@
   "f1": "404",
   "f108": "K205",
   "f107": "K205",
-  "f122": "K608",
-  "f123": "K608",
-  "f30": "K305",
+  "f30": "K301",
   "f42": "401",
   "f43": "505",
   "f124": "K105",
@@ -1134,8 +1132,8 @@
   "f8": "102",
   "f5": "101",
   "f6": "101",
-  "f86": "K301",
-  "f85": "K301",
+  "f86": "K608",
+  "f85": "K608",
   "f59": "603"
  },
  "auto": {},
