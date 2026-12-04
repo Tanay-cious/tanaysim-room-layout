@@ -805,10 +805,13 @@ const $=s=>document.querySelector(s);
 let openDD=null, keyF=new Set(), wingF="all", catF=new Set(), onlyFree=false, onlyTent=false, genF="", q="", sideF="";
 
 // legend key filters: a room must match every selected key
-const keyHit=(k,id,occ,load,cap)=>k==="Groom"||k==="Bride"?occ.some(p=>p.side===k):k==="empty"?load<cap:k==="pair"?!!R[id].pair:occ.some(p=>p.age===k);
+// Young (18-40, the afterparty crowd): by age in years when we have it, otherwise anyone marked Adult
+const isYoung=p=>p.yrs!=null?p.yrs>=18&&p.yrs<=40:p.age==="Adult";
+const ageHit=(k,p)=>k==="Young"?isYoung(p):p.age===k;
+const keyHit=(k,id,occ,load,cap)=>k==="Groom"||k==="Bride"?occ.some(p=>p.side===k):k==="empty"?load<cap:k==="pair"?!!R[id].pair:occ.some(p=>ageHit(k,p));
 const srch=p=>[p.name,p.family,p.side,p.tent?"tentative":""].join(" ").toLowerCase();
 function chipEl(p,inRoom){
-  const d=document.createElement("div"); d.className="chip"+(S.auto[p.id]?" auto":"")+(p.tent?" tent":"")+(p.id===picked?" picked":"")+(inRoom&&((genF&&p.gender!==genF)||[...keyF].some(k=>(k==="Groom"||k==="Bride")?p.side!==k:AGEI[k]!==undefined&&p.age!==k))?" gdim":""); d.draggable=!RO; d.dataset.pid=p.id; d.dataset.fam=p.family||"";
+  const d=document.createElement("div"); d.className="chip"+(S.auto[p.id]?" auto":"")+(p.tent?" tent":"")+(p.id===picked?" picked":"")+(inRoom&&((genF&&p.gender!==genF)||[...keyF].some(k=>(k==="Groom"||k==="Bride")?p.side!==k:(AGEI[k]!==undefined||k==="Young")&&!ageHit(k,p)))?" gdim":""); d.draggable=!RO; d.dataset.pid=p.id; d.dataset.fam=p.family||"";
   d.style.setProperty("--sc",sideColor(p.side));
   const gx=`<span class="gx ${p.gender||"U"}" title="${p.gender==="M"?"Male":p.gender==="F"?"Female":"Gender not set"}">${p.gender==="M"?"♂":p.gender==="F"?"♀":"?"}</span>`;
   const ag=(AGEI[p.age]?`<span class="ag" title="${p.age}">${AGEI[p.age]}</span>`:"")+(p.tent?`<span class="tq" title="Tentative">?</span>`:"");
@@ -976,7 +979,7 @@ function render(){
   // legend
   const counts={}; Object.values(R).filter(r=>!r.skip).forEach(r=>{counts[r.cat]=counts[r.cat]||[0,0];counts[r.cat][0]++;if(loadOf(r.id)<capOf(r.id))counts[r.cat][1]++;});
   const kfB=([k,h])=>`<button class="kf ${k[0]==="w"&&k.length===2?(wingF===k[1]?"on":""):k==="tent"?(onlyTent?"on":""):k[0]==="g"&&k.length===2?(genF===k[1]?"on":""):keyF.has(k)?"on":""}" data-k="${k}">${h}</button>`;
-  const GUEST_KEYS=[["Groom",'<i class="k g"></i>Groom side'],["Bride",'<i class="k b"></i>Bride side'],["gM","♂ Male"],["gF","♀ Female"],["Kid","🧒 Kid"],["Elder","🧓 Elder"],["Old","👴 Old"]];
+  const GUEST_KEYS=[["Groom",'<i class="k g"></i>Groom side'],["Bride",'<i class="k b"></i>Bride side'],["gM","♂ Male"],["gF","♀ Female"],["Kid","🧒 Kid"],["Young","🕺 Young 18–40"],["Elder","🧓 Elder"],["Old","👴 Old"]];
   const ROOM_KEYS=[["empty",'<i class="k"></i>Empty bed'],["pair",'<i class="k pair"></i>Give together']];
   const tierB=([k,v])=>`<span class="tier ${catF.has(k)?"on":""}" data-cat="${k}" style="--cc:${v.c}"><i class="sw"></i>${catName(k)} <small>${counts[k]?.[1]??0}/${counts[k]?.[0]??0} free</small></span>`;
   const HOTEL_KEYS=[["wJ","🏰 Juna Mahal"],["wH","Juna · Heritage"],["wC","Juna · Contemporary"],["wK","🌿 Ginger by Taj"]];
@@ -984,7 +987,7 @@ function render(){
   const onK=k=>k[0]==="w"&&k.length===2?wingF===k[1]:k==="tent"?onlyTent:k[0]==="g"&&k.length===2?genF===k[1]:keyF.has(k);
   const KD=Object.fromEntries([...HOTEL_KEYS,...GUEST_KEYS,...ROOM_KEYS,["tent","Tentative"]]);
   const plain=h=>h.replace(/<[^>]+>/g,"").trim();
-  const DDS=[["hotel","Hotel",HOTEL_KEYS.map(x=>x[0])],["side","Side",["Groom","Bride"]],["gen","Gender",["gM","gF"]],["age","Age",["Kid","Elder","Old"]],["show","Rooms",["empty","pair"]],["cat","Room type",Object.keys(CAT)]];
+  const DDS=[["hotel","Hotel",HOTEL_KEYS.map(x=>x[0])],["side","Side",["Groom","Bride"]],["gen","Gender",["gM","gF"]],["age","Age",["Kid","Young","Elder","Old"]],["show","Rooms",["empty","pair"]],["cat","Room type",Object.keys(CAT)]];
   const mRooms=[...document.querySelectorAll(".halls .seat:not(.dim):not(.reserved)")], mPpl=mRooms.reduce((n,el)=>n+el.querySelectorAll(".names .chip:not(.gdim)").length,0);
   const resTxt=`<span class="fres"><b>${mRooms.length}</b> room${mRooms.length===1?"":"s"} · <b>${mPpl}</b> guest${mPpl===1?"":"s"}</span>`;
   $("#legend").innerHTML=DDS.map(([id,name,ks])=>{
