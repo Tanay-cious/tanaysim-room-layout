@@ -228,22 +228,6 @@
   {
    "side": "Groom",
    "gender": "M",
-   "age": "Elder",
-   "family": "Kedia (Binod)",
-   "id": "f73",
-   "name": "Binod Kedia"
-  },
-  {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Kedia (Binod)",
-   "id": "f74",
-   "name": "Binod Kedia's wife"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
    "age": "Old",
    "family": "Modi",
    "id": "f75",
@@ -264,14 +248,6 @@
    "family": "Dhanuka",
    "id": "f77",
    "name": "Purushottam Dhanuka"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Kedia (Binod)",
-   "id": "f79",
-   "name": "Dhiraj Kedia (Gullu)"
   },
   {
    "side": "Groom",
@@ -714,31 +690,6 @@
    "yrs": 54
   },
   {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Naresh & Vanshika",
-   "id": "f123",
-   "name": "Vanshika Patel"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Naresh & Vanshika",
-   "id": "f122",
-   "name": "Naresh Patel"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Tanay's friends",
-   "id": "f89",
-   "name": "Yagnesh Salian",
-   "tent": true
-  },
-  {
    "side": "Bride",
    "gender": "M",
    "age": "Elder",
@@ -1016,6 +967,22 @@
    "family": "Tanay's friends",
    "id": "f93",
    "name": "Anuj Singhal"
+  },
+  {
+   "id": "pmx8x220sdj7a",
+   "name": "Mangtu chacha's wife",
+   "side": "Groom",
+   "gender": "",
+   "age": "Adult",
+   "family": "65 Mangtu"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Kedia (Binod)",
+   "id": "f79",
+   "name": "Dhiraj Kedia (Gullu)"
   }
  ],
  "assign": {
@@ -1071,13 +1038,10 @@
   "f70": "701",
   "f71": "802",
   "f72": "802",
-  "f73": "801",
-  "f74": "801",
   "f75": "803",
   "f76": "803",
   "f77": "804",
   "f78": "402",
-  "f79": "805",
   "f80": "805",
   "f81": "806",
   "f82": "806",
@@ -1133,7 +1097,9 @@
   "f6": "101",
   "f86": "K608",
   "f85": "K608",
-  "f59": "603"
+  "f59": "603",
+  "pmx8x220sdj7a": "805",
+  "f79": "801"
  },
  "auto": {},
  "caps": {},
