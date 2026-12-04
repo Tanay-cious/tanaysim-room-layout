@@ -326,24 +326,6 @@
    "gender": "M",
    "age": "Adult",
    "family": "Khandelwal (Anurag)",
-   "id": "f105",
-   "name": "Himanshu Khandelwal",
-   "yrs": 29
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Khandelwal (Anurag)",
-   "id": "f106",
-   "name": "Abhinav Khandelwal",
-   "yrs": 30
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Khandelwal (Anurag)",
    "id": "f107",
    "name": "Anurag Khandelwal",
    "yrs": 34
@@ -752,22 +734,6 @@
    "gender": "M",
    "age": "Adult",
    "family": "Tanay's friends",
-   "id": "f93",
-   "name": "Anuj Singhal"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Tanay's friends",
-   "id": "f94",
-   "name": "Amol Agrawal"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Tanay's friends",
    "id": "f89",
    "name": "Yagnesh Salian",
    "tent": true
@@ -1016,6 +982,40 @@
    "id": "f16",
    "name": "Meena Khandelwal",
    "yrs": 55
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Khandelwal (Anurag)",
+   "id": "f105",
+   "name": "Himanshu Khandelwal",
+   "yrs": 29
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Khandelwal (Anurag)",
+   "id": "f106",
+   "name": "Abhinav Khandelwal",
+   "yrs": 30
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Tanay's friends",
+   "id": "f94",
+   "name": "Amol Agrawal"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Tanay's friends",
+   "id": "f93",
+   "name": "Anuj Singhal"
   }
  ],
  "assign": {
@@ -1084,12 +1084,11 @@
   "f83": "806",
   "f84": "601",
   "f87": "605",
-  "f89": "K107",
   "f91": "K107",
   "f92": "K107",
   "f102": "K202",
-  "f105": "K607",
-  "f106": "K607",
+  "f105": "K101",
+  "f106": "K101",
   "f113": "K301",
   "f119": "K201",
   "f121": "K201",
@@ -1125,8 +1124,8 @@
   "f101": "304",
   "pmx256070pevc": "304",
   "f17": "104",
-  "f93": "K101",
-  "f94": "K101",
+  "f93": "K607",
+  "f94": "K607",
   "f112": "107",
   "f7": "102",
   "f8": "102",
