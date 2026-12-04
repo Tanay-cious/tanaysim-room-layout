@@ -130,6 +130,8 @@ main{overflow:auto;min-width:0;position:relative}
 .kf.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .kf.on .k{border-color:var(--surface)}
 .kf.clr{color:var(--warn)}
+.fres{font-size:12.5px;color:var(--muted);padding:0 4px 0 8px;white-space:nowrap}
+.fres b{color:var(--ink)}
 .kf.tentf{border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:12.5px;padding:6px 11px;border-radius:10px}
 .kf.tentf.on{background:var(--tent,#d97706);border-color:var(--tent,#d97706);color:#fff}
 .kf.tentf small{opacity:.7}
@@ -983,18 +985,20 @@ function render(){
   const KD=Object.fromEntries([...HOTEL_KEYS,...GUEST_KEYS,...ROOM_KEYS,["tent","Tentative"]]);
   const plain=h=>h.replace(/<[^>]+>/g,"").trim();
   const DDS=[["hotel","Hotel",HOTEL_KEYS.map(x=>x[0])],["side","Side",["Groom","Bride"]],["gen","Gender",["gM","gF"]],["age","Age",["Kid","Elder","Old"]],["show","Rooms",["empty","pair"]],["cat","Room type",Object.keys(CAT)]];
+  const mRooms=[...document.querySelectorAll(".halls .seat:not(.dim):not(.reserved)")], mPpl=mRooms.reduce((n,el)=>n+el.querySelectorAll(".names .chip:not(.gdim)").length,0);
+  const resTxt=`<span class="fres"><b>${mRooms.length}</b> room${mRooms.length===1?"":"s"} · <b>${mPpl}</b> guest${mPpl===1?"":"s"}</span>`;
   $("#legend").innerHTML=DDS.map(([id,name,ks])=>{
     const isCat=id==="cat", sel=ks.filter(k=>isCat?catF.has(k):onK(k));
     const lbl=sel.length===1?`${name}: <b>${plain(isCat?catName(sel[0]):KD[sel[0]])}</b>`:sel.length?`${name} <b class="n">${sel.length}</b>`:name;
     const items=isCat?Object.entries(CAT).map(tierB).join(""):ks.map(k=>kfB([k,KD[k]])).join("");
     return `<div class="fdd ${openDD===id?"open":""} ${sel.length?"act":""}" data-dd="${id}"><button class="fddb">${lbl}<i>▾</i></button><div class="fddm">${items}</div></div>`;
-  }).join("")+`<button class="kf tentf ${onlyTent?"on":""}" data-k="tent"><span class="tq">?</span> Tentative <small>${S.people.filter(p=>p.tent).length}</small></button>`+(nAct?'<button class="kf clr" data-k="clr">✕ Clear</button>':"");
+  }).join("")+`<button class="kf tentf ${onlyTent?"on":""}" data-k="tent"><span class="tq">?</span> Tentative <small>${S.people.filter(p=>p.tent).length}</small></button>`+(nAct?resTxt+'<button class="kf clr" data-k="clr">✕ Clear</button>':"");
   const nShow=[...document.querySelectorAll(".seat:not(.dim):not(.reserved)")].length;
   $("#fBtn").innerHTML=`⚙︎ Filters${nAct?` <b>${nAct}</b>`:""}`; $("#fBtn").classList.toggle("on",!!nAct);
   $("#fsBody").innerHTML=`<h4>Hotel</h4><div class="fsg">${HOTEL_KEYS.map(kfB).join("")}</div><h4>Guests</h4><div class="fsg">${[...GUEST_KEYS,["tent",'<span class="tq">?</span> Tentative']].map(kfB).join("")}</div>
     <h4>Rooms</h4><div class="fsg">${ROOM_KEYS.map(kfB).join("")}</div>
     <h4>Room type</h4><div class="fsg">${Object.entries(CAT).map(tierB).join("")}</div>`;
-  $("#fsShow").textContent=`Show ${nShow} room${nShow===1?"":"s"}`;
+  $("#fsShow").textContent=`Show ${mRooms.length} room${mRooms.length===1?"":"s"} · ${mPpl} guest${mPpl===1?"":"s"}`;
   const all=Object.keys(R).filter(id=>!R[id].skip), occR=all.filter(id=>occOf(id).length).length, bedsAll=all.reduce((a,id)=>a+capOf(id),0);
   const trip=tripleRooms(); $("#stats").innerHTML=`<b>${occR}</b>/${all.length} rooms · <b>${done}</b>/${bedsAll} beds · <span class="trip ${trip.length>TRIPLE_MAX?"over":""}" title="Juna Mahal rooms with a 3rd person (quads & the 2BHK don't count): ${trip.join(", ")||"none"}">Triples <b>${trip.length}</b>/${TRIPLE_MAX}</span>`;
 }
