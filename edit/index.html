@@ -545,7 +545,7 @@ Object.entries(CLARKS_ROOMS).forEach(([n,[t,f,pax]])=>room("K"+n,"K",f,KT[t][0],
   note:(+n<200?"Near the gate · ":"")+"Twin sharing"}));
 Object.entries(CLARKS_SKIP).forEach(([n,f])=>room("K"+n,"K",f,"Luxe",[],{label:n,skip:true,reserved:"✕ Not available"}));
 // kept aside for vendors: greyed out, can't drop guests here
-const RESERVED={K502:"Events",K503:"Events",K303:"Photographer",K501:"Photographer",K504:"Photographer",K505:"MUA",K506:"MUA"};
+const RESERVED={K501:"Events",K502:"Events",K503:"Events",K402:"Photographer",K403:"Photographer",K504:"Photographer",K505:"MUA",K506:"MUA"};
 Object.entries(RESERVED).forEach(([id,w])=>R[id].reserved=w);
 // layout grid: s1 cols 1-4 | gap | s2 6-9 | gap | s3 11-13 | gap | s4 15-17 ; rows 1=1F, 2=G, 3-5 = garden band
 const CLARKS_TPL="repeat(4,108px) 26px repeat(4,108px) 26px repeat(3,108px) 26px repeat(3,108px) repeat(2,108px)";   // last 2 cols = 500s, past the 400s
