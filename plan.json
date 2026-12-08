@@ -104,23 +104,6 @@
    "gender": "M",
    "age": "Adult",
    "family": "Kedia",
-   "id": "f42",
-   "name": "Chinmay Kedia"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Chaudhary",
-   "id": "f43",
-   "name": "Raghav Chaudhary",
-   "half": "R"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Kedia",
    "id": "f44",
    "name": "Tanay Kedia"
   },
@@ -196,22 +179,6 @@
   {
    "side": "Groom",
    "gender": "M",
-   "age": "Old",
-   "family": "Kedia",
-   "id": "f69",
-   "name": "Jawaharlal Kedia"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Elder",
-   "family": "Amit mama",
-   "id": "f70",
-   "name": "Amit Poddar"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
    "age": "Elder",
    "family": "Poddar",
    "id": "f71",
@@ -272,14 +239,6 @@
    "family": "Goenka",
    "id": "f82",
    "name": "Archana Goenka (Dolly)"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Elder",
-   "family": "Goenka",
-   "id": "f83",
-   "name": "Parul (Pappu mama)"
   },
   {
    "side": "Groom",
@@ -403,24 +362,6 @@
   },
   {
    "side": "Bride",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Khandelwal (Anurag)",
-   "id": "f51",
-   "name": "Poonam Khandelwal",
-   "yrs": 47
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Khandelwal (Aarti)",
-   "id": "f50",
-   "name": "Aarti Khandelwal",
-   "yrs": 50
-  },
-  {
-   "side": "Bride",
    "gender": "M",
    "age": "Elder",
    "family": "Srivastava (Gwalior)",
@@ -473,24 +414,6 @@
    "id": "f97",
    "name": "Rajni Khandelwal",
    "yrs": 55
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Jain",
-   "id": "f38",
-   "name": "Mansi Jain",
-   "yrs": 25
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Jain",
-   "id": "f39",
-   "name": "Mayank Jain",
-   "yrs": 26
   },
   {
    "side": "Bride",
@@ -812,27 +735,11 @@
   },
   {
    "side": "Groom",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Kedia",
-   "id": "f45",
-   "name": "Rashi Kedia"
-  },
-  {
-   "side": "Groom",
    "gender": "M",
    "age": "Elder",
    "family": "Binjrajka",
    "id": "f59",
    "name": "Sanjay Binjrajka"
-  },
-  {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Old",
-   "family": "Binjrajka",
-   "id": "f78",
-   "name": "Sulochana Misrani ji"
   },
   {
    "side": "Groom",
@@ -893,48 +800,6 @@
    "yrs": 22
   },
   {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Tanay's friends",
-   "id": "f87",
-   "name": "Liza Patel"
-  },
-  {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Goenka",
-   "id": "f84",
-   "name": "Nandini Goenka"
-  },
-  {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Binjrajka",
-   "id": "f62",
-   "name": "Sakshi Binjrajka"
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Old",
-   "family": "Khandelwal (Anurag)",
-   "id": "f15",
-   "name": "Padma Khandelwal",
-   "yrs": 70
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Khandelwal (Anurag)",
-   "id": "f16",
-   "name": "Meena Khandelwal",
-   "yrs": 55
-  },
-  {
    "side": "Bride",
    "gender": "M",
    "age": "Adult",
@@ -969,12 +834,12 @@
    "name": "Anuj Singhal"
   },
   {
-   "id": "pmx8x220sdj7a",
-   "name": "Mangtu chacha's wife",
    "side": "Groom",
    "gender": "",
    "age": "Adult",
-   "family": "65 Mangtu"
+   "family": "65 Mangtu",
+   "id": "pmx8x220sdj7a",
+   "name": "Mangtu chacha's wife"
   },
   {
    "side": "Groom",
@@ -983,6 +848,189 @@
    "family": "Kedia (Binod)",
    "id": "f79",
    "name": "Dhiraj Kedia (Gullu)"
+  },
+  {
+   "id": "pmxeas1gesdv7",
+   "name": "Yagnesh Salian",
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "26"
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Kedia",
+   "id": "f45",
+   "name": "Rashi Kedia"
+  },
+  {
+   "id": "pmxebhhyu5t6o",
+   "name": "Khushi Chaudhary",
+   "side": "Groom",
+   "gender": "",
+   "age": "Adult",
+   "family": "26 Chaudhary",
+   "half": "R"
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Old",
+   "family": "Khandelwal (Anurag)",
+   "id": "f15",
+   "name": "Padma Khandelwal",
+   "yrs": 70
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Khandelwal (Anurag)",
+   "id": "f16",
+   "name": "Meena Khandelwal",
+   "yrs": 55
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Jain",
+   "id": "f38",
+   "name": "Mansi Jain",
+   "yrs": 25
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Jain",
+   "id": "f39",
+   "name": "Mayank Jain",
+   "yrs": 26
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Tanay's friends",
+   "id": "f87",
+   "name": "Liza Patel"
+  },
+  {
+   "id": "pmxebkai2goc9",
+   "name": "Mohit Khandelwal",
+   "side": "Bride",
+   "gender": "",
+   "age": "Adult",
+   "family": "32 Khandelwal"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Old",
+   "family": "Kedia",
+   "id": "f69",
+   "name": "Jawaharlal Kedia"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Elder",
+   "family": "Amit mama",
+   "id": "f70",
+   "name": "Amit Poddar"
+  },
+  {
+   "id": "pmxebl5lifxhr",
+   "name": "Seema Goenka",
+   "side": "",
+   "gender": "F",
+   "age": "Old",
+   "family": "63"
+  },
+  {
+   "id": "pmxebl5lisxb2",
+   "name": "Raju Goenka",
+   "side": "",
+   "gender": "M",
+   "age": "Old",
+   "family": "65"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Chaudhary",
+   "id": "f43",
+   "name": "Raghav Chaudhary"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Kedia",
+   "id": "f42",
+   "name": "Chinmay Kedia"
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Khandelwal (Aarti)",
+   "id": "f50",
+   "name": "Aarti Khandelwal",
+   "yrs": 50
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Khandelwal (Anurag)",
+   "id": "f51",
+   "name": "Poonam Khandelwal",
+   "yrs": 47
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Elder",
+   "family": "Goenka",
+   "id": "f83",
+   "name": "Parul (Pappu mama)"
+  },
+  {
+   "id": "pmxebnhhbf0uf",
+   "name": "Mayra Hisariya",
+   "side": "",
+   "gender": "F",
+   "age": "Kid",
+   "family": "13"
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Binjrajka",
+   "id": "f62",
+   "name": "Sakshi Binjrajka"
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Old",
+   "family": "Binjrajka",
+   "id": "f78",
+   "name": "Sulochana Misrani ji"
+  },
+  {
+   "id": "pmxebrg71ai1m",
+   "name": "Ashutosh Gupta",
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "32"
   }
  ],
  "assign": {
@@ -995,8 +1043,6 @@
   "f12": "106",
   "f13": "107",
   "f14": "107",
-  "f15": "702",
-  "f16": "702",
   "f18": "104",
   "f19": "208",
   "f20": "208",
@@ -1013,10 +1059,8 @@
   "f33": "301",
   "f34": "301",
   "f37": "306",
-  "f38": "302",
-  "f39": "302",
   "f44": "401",
-  "f45": "605",
+  "f45": "401",
   "f46": "403",
   "f47": "402",
   "f48": "403",
@@ -1029,25 +1073,23 @@
   "f58": "602",
   "f60": "603",
   "f61": "603",
-  "f62": "601",
+  "f62": "806",
   "f63": "602",
   "f64": "602",
   "f65": "604",
   "f66": "604",
-  "f69": "701",
-  "f70": "701",
+  "f69": "702",
+  "f70": "702",
   "f71": "802",
   "f72": "802",
-  "f75": "803",
   "f76": "803",
   "f77": "804",
-  "f78": "402",
+  "f78": "601",
   "f80": "805",
   "f81": "806",
   "f82": "806",
-  "f83": "806",
-  "f84": "601",
-  "f87": "605",
+  "f83": "605",
+  "f87": "K202",
   "f91": "K107",
   "f92": "K107",
   "f102": "K202",
@@ -1056,7 +1098,6 @@
   "f113": "K301",
   "f119": "K201",
   "f121": "K201",
-  "f118": "K202",
   "f114": "201",
   "f104": "201",
   "f103": "201",
@@ -1067,8 +1108,6 @@
   "f108": "K205",
   "f107": "K205",
   "f30": "K301",
-  "f42": "401",
-  "f43": "505",
   "f124": "K105",
   "f125": "K105",
   "f126": "K106",
@@ -1081,8 +1120,6 @@
   "f36": "K204",
   "f95": "303",
   "f96": "303",
-  "f51": "305",
-  "f50": "305",
   "f97": "207",
   "f98": "207",
   "f101": "304",
@@ -1099,7 +1136,21 @@
   "f85": "K608",
   "f59": "603",
   "pmx8x220sdj7a": "805",
-  "f79": "801"
+  "f79": "801",
+  "pmxeas1gesdv7": "K107",
+  "pmxebhhyu5t6o": "505",
+  "f15": "302",
+  "f16": "302",
+  "f38": "K305",
+  "f39": "K305",
+  "pmxebkai2goc9": "K302",
+  "pmxebl5lifxhr": "701",
+  "pmxebl5lisxb2": "701",
+  "f42": "305",
+  "f43": "305",
+  "f50": "K306",
+  "f51": "K306",
+  "pmxebnhhbf0uf": "605"
  },
  "auto": {},
  "caps": {},
