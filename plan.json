@@ -157,33 +157,6 @@
   },
   {
    "side": "Groom",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Kedia",
-   "id": "f49",
-   "name": "Priya Kedia",
-   "half": "R"
-  },
-  {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Kedia",
-   "id": "f47",
-   "name": "Shobha Kedia",
-   "half": "L"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Kedia",
-   "id": "f48",
-   "name": "Niraj Kedia",
-   "half": "R"
-  },
-  {
-   "side": "Groom",
    "gender": "M",
    "age": "Elder",
    "family": "Chaudhary",
@@ -272,47 +245,6 @@
   },
   {
    "side": "Groom",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Chaudhary",
-   "id": "f54",
-   "name": "Shreya Chaudhary"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "32",
-   "id": "pmxebrg71ai1m",
-   "name": "Ashutosh Gupta"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Elder",
-   "family": "Kedia",
-   "id": "f46",
-   "name": "Pankaj Kedia",
-   "half": "L"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Chaudhary",
-   "id": "f43",
-   "name": "Raghav Chaudhary"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Kedia",
-   "id": "f42",
-   "name": "Chinmay Kedia"
-  },
-  {
-   "side": "Groom",
    "gender": "M",
    "age": "Elder",
    "family": "Amit mama",
@@ -326,22 +258,6 @@
    "family": "Kedia",
    "id": "f69",
    "name": "Jawaharlal Kedia"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Elder",
-   "family": "Binjrajka",
-   "id": "f59",
-   "name": "Sanjay Binjrajka"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Binjrajka",
-   "id": "f61",
-   "name": "Harsh Binjrajka (Kanhaiya)"
   },
   {
    "side": "Groom",
@@ -692,14 +608,6 @@
   },
   {
    "side": "Groom",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Binjrajka",
-   "id": "f60",
-   "name": "Jyoti Binjrajka"
-  },
-  {
-   "side": "Groom",
    "gender": "M",
    "age": "Adult",
    "family": "Kedia",
@@ -716,35 +624,11 @@
   },
   {
    "side": "Groom",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Binjrajka",
-   "id": "f62",
-   "name": "Sakshi Binjrajka"
-  },
-  {
-   "side": "Groom",
    "gender": "",
    "age": "Kid",
    "family": "12",
    "id": "pmxg8b2fu2rfg",
    "name": "Mayra Hisariya"
-  },
-  {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Old",
-   "family": "60",
-   "id": "pmxg8gsgz7tmu",
-   "name": "Seema Goenka"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Old",
-   "family": "60",
-   "id": "pmxg8gsgzw4qa",
-   "name": "Raju Goenka"
   },
   {
    "side": "Bride",
@@ -983,6 +867,118 @@
    "id": "f99",
    "name": "Kajal Khandelwal",
    "yrs": 33
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Old",
+   "family": "60",
+   "id": "pmxg8gsgz7tmu",
+   "name": "Seema Goenka"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Old",
+   "family": "60",
+   "id": "pmxg8gsgzw4qa",
+   "name": "Raju Goenka"
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Binjrajka",
+   "id": "f60",
+   "name": "Jyoti Binjrajka"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Elder",
+   "family": "Binjrajka",
+   "id": "f59",
+   "name": "Sanjay Binjrajka"
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Chaudhary",
+   "id": "f54",
+   "name": "Shreya Chaudhary"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "32",
+   "id": "pmxebrg71ai1m",
+   "name": "Ashutosh Gupta"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Elder",
+   "family": "Kedia",
+   "id": "f46",
+   "name": "Pankaj Kedia"
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Kedia",
+   "id": "f47",
+   "name": "Shobha Kedia"
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Kedia",
+   "id": "f49",
+   "name": "Priya Kedia"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Kedia",
+   "id": "f48",
+   "name": "Niraj Kedia"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Kedia",
+   "id": "f42",
+   "name": "Chinmay Kedia"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Chaudhary",
+   "id": "f43",
+   "name": "Raghav Chaudhary"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Binjrajka",
+   "id": "f61",
+   "name": "Harsh Binjrajka (Kanhaiya)"
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Binjrajka",
+   "id": "f62",
+   "name": "Sakshi Binjrajka"
   }
  ],
  "assign": {
@@ -1004,24 +1000,22 @@
   "f37": "306",
   "f44": "806",
   "f45": "806",
-  "f47": "505",
-  "f48": "505",
-  "f49": "505",
+  "f47": "701",
+  "f48": "702",
+  "f49": "702",
   "f52": "405",
   "f53": "405",
-  "f54": "603",
+  "f54": "601",
   "f56": "602",
   "f57": "602",
   "f58": "802",
-  "f60": "601",
-  "f61": "601",
-  "f62": "806",
+  "f60": "603",
+  "f61": "806",
+  "f62": "603",
   "f63": "805",
   "f64": "805",
   "f65": "801",
   "f66": "801",
-  "f69": "701",
-  "f70": "701",
   "f76": "803",
   "f77": "804",
   "f78": "802",
@@ -1064,13 +1058,11 @@
   "f6": "103",
   "f86": "K201",
   "f85": "K101",
-  "f59": "601",
+  "f59": "603",
   "pmxeas1gesdv7": "K101",
   "pmxebhhyu5t6o": "602",
-  "f42": "401",
-  "f43": "401",
-  "pmxebrg71ai1m": "603",
-  "f46": "505",
+  "pmxebrg71ai1m": "601",
+  "f46": "701",
   "f38": "302",
   "f39": "302",
   "pmxg5ox2a2emk": "305",
@@ -1097,10 +1089,12 @@
   "f120": "K301",
   "f117": "K301",
   "pmxg8b2fu2rfg": "605",
-  "pmxg8gsgz7tmu": "702",
-  "pmxg8gsgzw4qa": "702",
+  "pmxg8gsgz7tmu": "401",
   "f100": "K303",
-  "f99": "K303"
+  "f99": "K303",
+  "pmxg8gsgzw4qa": "401",
+  "f42": "K305",
+  "f43": "K305"
  },
  "auto": {},
  "caps": {},
