@@ -2,15 +2,6 @@
  "people": [
   {
    "side": "Bride",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Khandelwal (Anurag)",
-   "id": "f14",
-   "name": "Nisha Khandelwal",
-   "yrs": 65
-  },
-  {
-   "side": "Bride",
    "gender": "M",
    "age": "Adult",
    "family": "Srivastava (Gwalior)",
@@ -113,30 +104,12 @@
   },
   {
    "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Khandelwal (Atul)",
-   "id": "f103",
-   "name": "Atul Khandelwal",
-   "yrs": 39
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Kid",
-   "family": "Khandelwal (Aarti)",
-   "id": "f114",
-   "name": "Atharv Khandelwal",
-   "yrs": 15
-  },
-  {
-   "side": "Bride",
    "gender": "F",
-   "age": "Adult",
-   "family": "Khandelwal (Atul)",
-   "id": "f104",
-   "name": "Ritu Khandelwal",
-   "yrs": 38
+   "age": "Elder",
+   "family": "Srivastava (Delhi)",
+   "id": "f17",
+   "name": "Alka Srivastava",
+   "yrs": 54
   },
   {
    "side": "Bride",
@@ -193,24 +166,6 @@
    "yrs": 33
   },
   {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Srivastava (Gwalior)",
-   "id": "f5",
-   "name": "Meena Srivastava",
-   "yrs": 67
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Srivastava (Gwalior)",
-   "id": "f6",
-   "name": "Shashi Srivastava",
-   "yrs": 33
-  },
-  {
    "side": "Groom",
    "gender": "M",
    "age": "Adult",
@@ -235,14 +190,6 @@
    "name": "Parul (Pappu mama)"
   },
   {
-   "side": "",
-   "gender": "F",
-   "age": "Kid",
-   "family": "13",
-   "id": "pmxebnhhbf0uf",
-   "name": "Mayra Hisariya"
-  },
-  {
    "side": "Groom",
    "gender": "F",
    "age": "Adult",
@@ -259,22 +206,6 @@
    "id": "f47",
    "name": "Shobha Kedia",
    "half": "L"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Kedia",
-   "id": "f44",
-   "name": "Tanay Kedia"
-  },
-  {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Kedia",
-   "id": "f45",
-   "name": "Rashi Kedia"
   },
   {
    "side": "Groom",
@@ -340,30 +271,6 @@
    "family": "Goenka",
    "id": "f82",
    "name": "Archana Goenka (Dolly)"
-  },
-  {
-   "side": "Groom",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Binjrajka",
-   "id": "f60",
-   "name": "Jyoti Binjrajka"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Binjrajka",
-   "id": "f61",
-   "name": "Harsh Binjrajka (Kanhaiya)"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Elder",
-   "family": "Binjrajka",
-   "id": "f59",
-   "name": "Sanjay Binjrajka"
   },
   {
    "side": "Groom",
@@ -455,28 +362,20 @@
    "name": "Jawaharlal Kedia"
   },
   {
-   "side": "",
-   "gender": "F",
-   "age": "Old",
-   "family": "63",
-   "id": "pmxebl5lifxhr",
-   "name": "Seema Goenka"
-  },
-  {
-   "side": "",
+   "side": "Groom",
    "gender": "M",
-   "age": "Old",
-   "family": "65",
-   "id": "pmxebl5lisxb2",
-   "name": "Raju Goenka"
+   "age": "Elder",
+   "family": "Binjrajka",
+   "id": "f59",
+   "name": "Sanjay Binjrajka"
   },
   {
    "side": "Groom",
-   "gender": "F",
+   "gender": "M",
    "age": "Adult",
    "family": "Binjrajka",
-   "id": "f62",
-   "name": "Sakshi Binjrajka"
+   "id": "f61",
+   "name": "Harsh Binjrajka (Kanhaiya)"
   },
   {
    "side": "Groom",
@@ -495,20 +394,13 @@
    "name": "Advait Shirvaikar"
   },
   {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Tanay's friends",
-   "id": "f85",
-   "name": "Piyush Panchal"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Binjrajka",
-   "id": "f86",
-   "name": "Madhav Nathani"
+   "side": "Bride",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Shah",
+   "id": "f101",
+   "name": "Shalini Shah",
+   "yrs": 55
   },
   {
    "side": "Groom",
@@ -564,44 +456,44 @@
    "yrs": 36
   },
   {
+   "side": "Bride",
+   "gender": "",
+   "age": "Adult",
+   "family": "41",
    "id": "pmxg5ox2a2emk",
-   "name": "Anil Tambi",
+   "name": "Anil Tambi"
+  },
+  {
    "side": "Bride",
    "gender": "",
    "age": "Adult",
-   "family": "41"
-  },
-  {
+   "family": "30",
    "id": "pmxg5ox2b1afl",
-   "name": "Reena Tambi",
+   "name": "Reena Tambi"
+  },
+  {
    "side": "Bride",
    "gender": "",
    "age": "Adult",
-   "family": "30"
-  },
-  {
+   "family": "25",
    "id": "pmxg5ox2besq5",
-   "name": "Nikhil Tambi",
-   "side": "Bride",
-   "gender": "",
-   "age": "Adult",
-   "family": "25"
+   "name": "Nikhil Tambi"
   },
   {
+   "side": "Bride",
+   "gender": "",
+   "age": "Kid",
+   "family": "12",
    "id": "pmxg5ox2barf4",
-   "name": "Aarvi Tambi",
-   "side": "Bride",
-   "gender": "",
-   "age": "Kid",
-   "family": "12"
+   "name": "Aarvi Tambi"
   },
   {
-   "id": "pmxg5ox2bqn0b",
-   "name": "Shivansh Tambi",
    "side": "Bride",
    "gender": "",
    "age": "Kid",
-   "family": "9"
+   "family": "9",
+   "id": "pmxg5ox2bqn0b",
+   "name": "Shivansh Tambi"
   },
   {
    "side": "Bride",
@@ -625,37 +517,10 @@
    "side": "Bride",
    "gender": "F",
    "age": "Elder",
-   "family": "Srivastava (Delhi)",
-   "id": "f18",
-   "name": "Neeta Agarwal",
-   "yrs": 58
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Srivastava (Delhi)",
-   "id": "f17",
-   "name": "Alka Srivastava",
-   "yrs": 54
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Elder",
    "family": "Khandelwal (Sunita)",
    "id": "f32",
    "name": "Sunita Khandelwal",
    "yrs": 60
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Khandelwal (Anurag)",
-   "id": "f16",
-   "name": "Meena Khandelwal",
-   "yrs": 55
   },
   {
    "side": "Bride",
@@ -665,15 +530,6 @@
    "id": "f13",
    "name": "Virendra Khandelwal (Veenu)",
    "yrs": 65
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Old",
-   "family": "Khandelwal (Anurag)",
-   "id": "f15",
-   "name": "Padma Khandelwal",
-   "yrs": 70
   },
   {
    "side": "Groom",
@@ -738,24 +594,6 @@
   },
   {
    "side": "Bride",
-   "gender": "M",
-   "age": "Elder",
-   "family": "Srivastava (Delhi)",
-   "id": "f7",
-   "name": "Ajay Srivastava",
-   "yrs": 65
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Srivastava (Delhi)",
-   "id": "f8",
-   "name": "Manju Srivastava (Delhi)",
-   "yrs": 57
-  },
-  {
-   "side": "Bride",
    "gender": "F",
    "age": "Elder",
    "family": "Khandelwal (Mahesh)",
@@ -771,24 +609,6 @@
    "id": "f12",
    "name": "Shobha Khandelwal",
    "yrs": 64
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Elder",
-   "family": "Srivastava (Gwalior)",
-   "id": "f19",
-   "name": "Brijesh Srivastava",
-   "yrs": 54
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Srivastava (Gwalior)",
-   "id": "f20",
-   "name": "Rachna Srivastava",
-   "yrs": 51
   },
   {
    "side": "Bride",
@@ -841,15 +661,6 @@
    "id": "f121",
    "name": "Shiva Dantare",
    "yrs": 26
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Jhunjhunwala (Goldy didi)",
-   "id": "f40",
-   "name": "Arpan Jhunjhunwala",
-   "yrs": 34
   },
   {
    "side": "Bride",
@@ -941,30 +752,12 @@
    "yrs": 29
   },
   {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Shah",
-   "id": "f101",
-   "name": "Shalini Shah",
-   "yrs": 55
-  },
-  {
-   "side": "Bride",
+   "side": "Groom",
    "gender": "M",
-   "age": "Elder",
-   "family": "",
-   "id": "pmx256070pevc",
-   "name": "Girish Shah"
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
    "age": "Adult",
-   "family": "Jhunjhunwala (Goldy didi)",
-   "id": "f41",
-   "name": "Priya Jhunjhunwala (Goldy didi)",
-   "yrs": 32
+   "family": "Binjrajka",
+   "id": "f86",
+   "name": "Madhav Nathani"
   },
   {
    "side": "Bride",
@@ -983,14 +776,221 @@
    "id": "f107",
    "name": "Anurag Khandelwal",
    "yrs": 34
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Binjrajka",
+   "id": "f60",
+   "name": "Jyoti Binjrajka"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Kedia",
+   "id": "f44",
+   "name": "Tanay Kedia"
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Kedia",
+   "id": "f45",
+   "name": "Rashi Kedia"
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Binjrajka",
+   "id": "f62",
+   "name": "Sakshi Binjrajka"
+  },
+  {
+   "side": "Groom",
+   "gender": "",
+   "age": "Kid",
+   "family": "12",
+   "id": "pmxg8b2fu2rfg",
+   "name": "Mayra Hisariya"
+  },
+  {
+   "side": "Groom",
+   "gender": "F",
+   "age": "Old",
+   "family": "60",
+   "id": "pmxg8gsgz7tmu",
+   "name": "Seema Goenka"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Old",
+   "family": "60",
+   "id": "pmxg8gsgzw4qa",
+   "name": "Raju Goenka"
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Srivastava (Delhi)",
+   "id": "f8",
+   "name": "Manju Srivastava (Delhi)",
+   "yrs": 57
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Elder",
+   "family": "Srivastava (Delhi)",
+   "id": "f7",
+   "name": "Ajay Srivastava",
+   "yrs": 65
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Srivastava (Gwalior)",
+   "id": "f5",
+   "name": "Meena Srivastava",
+   "yrs": 67
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Srivastava (Gwalior)",
+   "id": "f6",
+   "name": "Shashi Srivastava",
+   "yrs": 33
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Elder",
+   "family": "Srivastava (Gwalior)",
+   "id": "f19",
+   "name": "Brijesh Srivastava",
+   "yrs": 54
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Srivastava (Gwalior)",
+   "id": "f20",
+   "name": "Rachna Srivastava",
+   "yrs": 51
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Khandelwal (Anurag)",
+   "id": "f14",
+   "name": "Nisha Khandelwal",
+   "yrs": 65
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Khandelwal (Anurag)",
+   "id": "f16",
+   "name": "Meena Khandelwal",
+   "yrs": 55
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Old",
+   "family": "Khandelwal (Anurag)",
+   "id": "f15",
+   "name": "Padma Khandelwal",
+   "yrs": 70
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Srivastava (Delhi)",
+   "id": "f18",
+   "name": "Neeta Agarwal",
+   "yrs": 58
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Elder",
+   "family": "",
+   "id": "pmx256070pevc",
+   "name": "Girish Shah"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Tanay's friends",
+   "id": "f85",
+   "name": "Piyush Panchal"
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Jhunjhunwala (Goldy didi)",
+   "id": "f41",
+   "name": "Priya Jhunjhunwala (Goldy didi)",
+   "yrs": 32
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Jhunjhunwala (Goldy didi)",
+   "id": "f40",
+   "name": "Arpan Jhunjhunwala",
+   "yrs": 34
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Kid",
+   "family": "Khandelwal (Aarti)",
+   "id": "f114",
+   "name": "Atharv Khandelwal",
+   "yrs": 15
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Khandelwal (Atul)",
+   "id": "f104",
+   "name": "Ritu Khandelwal",
+   "yrs": 38
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Khandelwal (Atul)",
+   "id": "f103",
+   "name": "Atul Khandelwal",
+   "yrs": 39
   }
  ],
  "assign": {
   "f9": "206",
   "f10": "206",
-  "f13": "107",
-  "f14": "107",
-  "f18": "207",
+  "f13": "106",
+  "f14": "106",
+  "f18": "201",
   "f19": "102",
   "f20": "102",
   "f21": "203",
@@ -1002,8 +1002,8 @@
   "f33": "301",
   "f34": "301",
   "f37": "306",
-  "f44": "601",
-  "f45": "601",
+  "f44": "806",
+  "f45": "806",
   "f47": "505",
   "f48": "505",
   "f49": "505",
@@ -1013,9 +1013,9 @@
   "f56": "602",
   "f57": "602",
   "f58": "802",
-  "f60": "806",
-  "f61": "806",
-  "f62": "601",
+  "f60": "601",
+  "f61": "601",
+  "f62": "806",
   "f63": "805",
   "f64": "805",
   "f65": "801",
@@ -1037,9 +1037,9 @@
   "f106": "K205",
   "f119": "K302",
   "f121": "K302",
-  "f114": "201",
-  "f104": "201",
-  "f103": "201",
+  "f114": "207",
+  "f104": "207",
+  "f103": "207",
   "f108": "K206",
   "f107": "K206",
   "f30": "K108",
@@ -1047,8 +1047,8 @@
   "f125": "K105",
   "f126": "K106",
   "f127": "K106",
-  "f40": "K201",
-  "f41": "K201",
+  "f40": "K202",
+  "f41": "K202",
   "f99": "K207",
   "f100": "K207",
   "f35": "K107",
@@ -1057,23 +1057,20 @@
   "f96": "303",
   "f97": "205",
   "f98": "205",
-  "f17": "207",
+  "f17": "201",
   "f93": "K607",
   "f94": "K607",
-  "f7": "103",
-  "f8": "103",
-  "f5": "101",
-  "f6": "101",
-  "f86": "K101",
-  "f85": "K101",
-  "f59": "806",
+  "f7": "101",
+  "f8": "101",
+  "f5": "103",
+  "f6": "103",
+  "f86": "K201",
+  "f85": "K201",
+  "f59": "601",
   "pmxeas1gesdv7": "K608",
   "pmxebhhyu5t6o": "602",
-  "pmxebl5lifxhr": "702",
-  "pmxebl5lisxb2": "702",
   "f42": "401",
   "f43": "401",
-  "pmxebnhhbf0uf": "605",
   "pmxebrg71ai1m": "603",
   "f46": "505",
   "f38": "302",
@@ -1084,10 +1081,10 @@
   "pmxg5ox2barf4": "304",
   "pmxg5ox2bqn0b": "304",
   "f112": "K108",
-  "pmx256070pevc": "K202",
-  "f101": "K202",
-  "f16": "106",
-  "f15": "106",
+  "pmx256070pevc": "K101",
+  "f101": "K101",
+  "f16": "107",
+  "f15": "107",
   "f2": "403",
   "f3": "403",
   "f0": "404",
@@ -1100,7 +1097,10 @@
   "f71": "204",
   "f72": "204",
   "f120": "K301",
-  "f117": "K301"
+  "f117": "K301",
+  "pmxg8b2fu2rfg": "605",
+  "pmxg8gsgz7tmu": "702",
+  "pmxg8gsgzw4qa": "702"
  },
  "auto": {},
  "caps": {},
