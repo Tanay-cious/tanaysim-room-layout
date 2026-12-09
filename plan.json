@@ -142,22 +142,6 @@
    "name": "Purushottam Dhanuka"
   },
   {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Tanay's friends",
-   "id": "f92",
-   "name": "Bhavik Panchal"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Tanay's friends",
-   "id": "f91",
-   "name": "Advait Shirvaikar"
-  },
-  {
    "side": "Bride",
    "gender": "M",
    "age": "Adult",
@@ -595,22 +579,6 @@
    "yrs": 25
   },
   {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Tanay's friends",
-   "id": "f85",
-   "name": "Piyush Panchal"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Binjrajka",
-   "id": "f86",
-   "name": "Madhav Nathani"
-  },
-  {
    "side": "Bride",
    "gender": "M",
    "age": "Adult",
@@ -627,24 +595,6 @@
    "id": "f113",
    "name": "Ujwal Khandelwal",
    "yrs": 22
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Khandelwal (Anurag)",
-   "id": "f105",
-   "name": "Himanshu Khandelwal",
-   "yrs": 29
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Khandelwal (Anurag)",
-   "id": "f106",
-   "name": "Abhinav Khandelwal",
-   "yrs": 30
   },
   {
    "side": "Groom",
@@ -669,14 +619,6 @@
    "family": "Kedia (Binod)",
    "id": "f79",
    "name": "Dhiraj Kedia (Gullu)"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "26",
-   "id": "pmxeas1gesdv7",
-   "name": "Yagnesh Salian"
   },
   {
    "side": "Bride",
@@ -1031,6 +973,64 @@
    "family": "Binjrajka",
    "id": "f62",
    "name": "Sakshi Binjrajka"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Tanay's friends",
+   "id": "f92",
+   "name": "Bhavik Panchal"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Tanay's friends",
+   "id": "f91",
+   "name": "Advait Shirvaikar"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Tanay's friends",
+   "id": "f85",
+   "name": "Piyush Panchal"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Binjrajka",
+   "id": "f86",
+   "name": "Madhav Nathani"
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Khandelwal (Anurag)",
+   "id": "f105",
+   "name": "Himanshu Khandelwal",
+   "yrs": 29
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Khandelwal (Anurag)",
+   "id": "f106",
+   "name": "Abhinav Khandelwal",
+   "yrs": 30
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "26",
+   "id": "pmxeas1gesdv7",
+   "name": "Yagnesh Salian"
   }
  ],
  "assign": {
@@ -1089,11 +1089,11 @@
   "f82": "604",
   "f83": "605",
   "f87": "K202",
-  "f91": "K107",
-  "f92": "K107",
+  "f91": "K608",
+  "f92": "K608",
   "f102": "K202",
-  "f105": "K101",
-  "f106": "K101",
+  "f105": "K107",
+  "f106": "K107",
   "f113": "K301",
   "f119": "K201",
   "f121": "K201",
@@ -1131,11 +1131,11 @@
   "f8": "102",
   "f5": "101",
   "f6": "101",
-  "f86": "K608",
-  "f85": "K608",
+  "f86": "K101",
+  "f85": "K101",
   "f59": "806",
   "pmx8x220sdj7a": "403",
-  "pmxeas1gesdv7": "K107",
+  "pmxeas1gesdv7": "K608",
   "pmxebhhyu5t6o": "602",
   "f15": "302",
   "f16": "302",
