@@ -119,14 +119,6 @@
   },
   {
    "side": "Groom",
-   "gender": "M",
-   "age": "Old",
-   "family": "Modi",
-   "id": "f75",
-   "name": "Deepak Modi"
-  },
-  {
-   "side": "Groom",
    "gender": "F",
    "age": "Old",
    "family": "Modi",
@@ -284,48 +276,11 @@
   {
    "side": "Bride",
    "gender": "F",
-   "age": "Adult",
-   "family": "Khandelwal (Anurag)",
-   "id": "f118",
-   "name": "Megha Khandelwal",
-   "yrs": 32,
-   "tent": true
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
    "age": "Elder",
    "family": "Khandelwal (Rajni)",
    "id": "f97",
    "name": "Rajni Khandelwal",
    "yrs": 55
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Srivastava (Delhi)",
-   "id": "f37",
-   "name": "Ankita Srivastava",
-   "yrs": 30
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Singh",
-   "id": "f96",
-   "name": "Narendra Singh",
-   "yrs": 36
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Singh",
-   "id": "f95",
-   "name": "Kanchan Singh",
-   "yrs": 35
   },
   {
    "side": "Bride",
@@ -415,42 +370,6 @@
    "id": "f24",
    "name": "Rahul Bhatnagar",
    "yrs": 55
-  },
-  {
-   "side": "Bride",
-   "gender": "",
-   "age": "Elder",
-   "family": "Jaipur",
-   "id": "f26",
-   "name": "Jaipur guest 4",
-   "yrs": 60
-  },
-  {
-   "side": "Bride",
-   "gender": "",
-   "age": "Elder",
-   "family": "Jaipur",
-   "id": "f25",
-   "name": "Jaipur guest 3",
-   "yrs": 60
-  },
-  {
-   "side": "Bride",
-   "gender": "",
-   "age": "Elder",
-   "family": "Jaipur",
-   "id": "f27",
-   "name": "Jaipur guest 1",
-   "yrs": 55
-  },
-  {
-   "side": "Bride",
-   "gender": "",
-   "age": "Elder",
-   "family": "Jaipur",
-   "id": "f28",
-   "name": "Jaipur guest 2",
-   "yrs": 60
   },
   {
    "side": "Bride",
@@ -588,15 +507,6 @@
    "yrs": 26
   },
   {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Khandelwal (Aarti)",
-   "id": "f113",
-   "name": "Ujwal Khandelwal",
-   "yrs": 22
-  },
-  {
    "side": "Groom",
    "gender": "M",
    "age": "Adult",
@@ -611,14 +521,6 @@
    "family": "Tanay's friends",
    "id": "f93",
    "name": "Anuj Singhal"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Kedia (Binod)",
-   "id": "f79",
-   "name": "Dhiraj Kedia (Gullu)"
   },
   {
    "side": "Bride",
@@ -639,38 +541,12 @@
    "yrs": 55
   },
   {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Jain",
-   "id": "f38",
-   "name": "Mansi Jain",
-   "yrs": 25
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Jain",
-   "id": "f39",
-   "name": "Mayank Jain",
-   "yrs": 26
-  },
-  {
    "side": "Groom",
    "gender": "F",
    "age": "Adult",
    "family": "Tanay's friends",
    "id": "f87",
    "name": "Liza Patel"
-  },
-  {
-   "side": "Bride",
-   "gender": "",
-   "age": "Adult",
-   "family": "32 Khandelwal",
-   "id": "pmxebkai2goc9",
-   "name": "Mohit Khandelwal"
   },
   {
    "side": "Bride",
@@ -1031,6 +907,91 @@
    "family": "26",
    "id": "pmxeas1gesdv7",
    "name": "Yagnesh Salian"
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Jain",
+   "id": "f38",
+   "name": "Mansi Jain",
+   "yrs": 25
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Jain",
+   "id": "f39",
+   "name": "Mayank Jain",
+   "yrs": 26
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Srivastava (Delhi)",
+   "id": "f37",
+   "name": "Ankita Srivastava",
+   "yrs": 30
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Singh",
+   "id": "f95",
+   "name": "Kanchan Singh",
+   "yrs": 35
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Singh",
+   "id": "f96",
+   "name": "Narendra Singh",
+   "yrs": 36
+  },
+  {
+   "id": "pmxg5ox2a2emk",
+   "name": "Anil Tambi",
+   "side": "Bride",
+   "gender": "",
+   "age": "Adult",
+   "family": "41"
+  },
+  {
+   "id": "pmxg5ox2b1afl",
+   "name": "Reena Tambi",
+   "side": "Bride",
+   "gender": "",
+   "age": "Adult",
+   "family": "30"
+  },
+  {
+   "id": "pmxg5ox2besq5",
+   "name": "Nikhil Tambi",
+   "side": "Bride",
+   "gender": "",
+   "age": "Adult",
+   "family": "25"
+  },
+  {
+   "id": "pmxg5ox2barf4",
+   "name": "Aarvi Tambi",
+   "side": "Bride",
+   "gender": "",
+   "age": "Kid",
+   "family": "12"
+  },
+  {
+   "id": "pmxg5ox2bqn0b",
+   "name": "Shivansh Tambi",
+   "side": "Bride",
+   "gender": "",
+   "age": "Kid",
+   "family": "9"
   }
  ],
  "assign": {
@@ -1050,10 +1011,6 @@
   "f22": "203",
   "f23": "202",
   "f24": "202",
-  "f25": "204",
-  "f26": "204",
-  "f27": "205",
-  "f28": "205",
   "f31": "105",
   "f32": "105",
   "f33": "301",
@@ -1094,7 +1051,6 @@
   "f102": "K202",
   "f105": "K107",
   "f106": "K107",
-  "f113": "K301",
   "f119": "K201",
   "f121": "K201",
   "f114": "201",
@@ -1121,12 +1077,9 @@
   "f96": "303",
   "f97": "207",
   "f98": "207",
-  "f101": "304",
-  "pmx256070pevc": "304",
   "f17": "104",
   "f93": "K607",
   "f94": "K607",
-  "f112": "107",
   "f7": "102",
   "f8": "102",
   "f5": "101",
@@ -1137,11 +1090,6 @@
   "pmx8x220sdj7a": "403",
   "pmxeas1gesdv7": "K608",
   "pmxebhhyu5t6o": "602",
-  "f15": "302",
-  "f16": "302",
-  "f38": "K305",
-  "f39": "K305",
-  "pmxebkai2goc9": "K302",
   "pmxebl5lifxhr": "702",
   "pmxebl5lisxb2": "702",
   "f42": "401",
@@ -1150,7 +1098,14 @@
   "f51": "K306",
   "pmxebnhhbf0uf": "605",
   "pmxebrg71ai1m": "603",
-  "f46": "505"
+  "f46": "505",
+  "f38": "302",
+  "f39": "302",
+  "pmxg5ox2a2emk": "305",
+  "pmxg5ox2b1afl": "305",
+  "pmxg5ox2besq5": "304",
+  "pmxg5ox2barf4": "304",
+  "pmxg5ox2bqn0b": "304"
  },
  "auto": {},
  "caps": {},
