@@ -87,24 +87,6 @@
   {
    "side": "Bride",
    "gender": "F",
-   "age": "Adult",
-   "family": "Khandelwal (Kajal)",
-   "id": "f99",
-   "name": "Kajal Khandelwal",
-   "yrs": 33
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Khandelwal (Kajal)",
-   "id": "f100",
-   "name": "Rounak Khandelwal",
-   "yrs": 36
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
    "age": "Elder",
    "family": "Srivastava (Delhi)",
    "id": "f17",
@@ -164,22 +146,6 @@
    "id": "f9",
    "name": "Mahesh Khandelwal",
    "yrs": 33
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Tanay's friends",
-   "id": "f94",
-   "name": "Amol Agrawal"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Tanay's friends",
-   "id": "f93",
-   "name": "Anuj Singhal"
   },
   {
    "side": "Groom",
@@ -382,33 +348,16 @@
    "gender": "M",
    "age": "Adult",
    "family": "Tanay's friends",
-   "id": "f92",
-   "name": "Bhavik Panchal"
+   "id": "f94",
+   "name": "Amol Agrawal"
   },
   {
    "side": "Groom",
    "gender": "M",
    "age": "Adult",
    "family": "Tanay's friends",
-   "id": "f91",
-   "name": "Advait Shirvaikar"
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Elder",
-   "family": "Shah",
-   "id": "f101",
-   "name": "Shalini Shah",
-   "yrs": 55
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "26",
-   "id": "pmxeas1gesdv7",
-   "name": "Yagnesh Salian"
+   "id": "f93",
+   "name": "Anuj Singhal"
   },
   {
    "side": "Bride",
@@ -681,42 +630,6 @@
    "yrs": 25
   },
   {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Srivastava (Gwalior)",
-   "id": "f35",
-   "name": "Ravi Srivastava",
-   "yrs": 35
-  },
-  {
-   "side": "Bride",
-   "gender": "F",
-   "age": "Adult",
-   "family": "Srivastava (Gwalior)",
-   "id": "f36",
-   "name": "Ashita Srivastava",
-   "yrs": 33
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Khandelwal (Anurag)",
-   "id": "f30",
-   "name": "Rajat Khandelwal",
-   "yrs": 26
-  },
-  {
-   "side": "Bride",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Khandelwal (Anurag)",
-   "id": "f112",
-   "name": "Vedansh Khandelwal",
-   "yrs": 22
-  },
-  {
    "side": "Groom",
    "gender": "F",
    "age": "Adult",
@@ -925,22 +838,6 @@
   },
   {
    "side": "Bride",
-   "gender": "M",
-   "age": "Elder",
-   "family": "",
-   "id": "pmx256070pevc",
-   "name": "Girish Shah"
-  },
-  {
-   "side": "Groom",
-   "gender": "M",
-   "age": "Adult",
-   "family": "Tanay's friends",
-   "id": "f85",
-   "name": "Piyush Panchal"
-  },
-  {
-   "side": "Bride",
    "gender": "F",
    "age": "Adult",
    "family": "Jhunjhunwala (Goldy didi)",
@@ -983,6 +880,109 @@
    "id": "f103",
    "name": "Atul Khandelwal",
    "yrs": 39
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Elder",
+   "family": "Shah",
+   "id": "f101",
+   "name": "Shalini Shah",
+   "yrs": 55
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Elder",
+   "family": "",
+   "id": "pmx256070pevc",
+   "name": "Girish Shah"
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Khandelwal (Anurag)",
+   "id": "f30",
+   "name": "Rajat Khandelwal",
+   "yrs": 26
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Khandelwal (Anurag)",
+   "id": "f112",
+   "name": "Vedansh Khandelwal",
+   "yrs": 22
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Srivastava (Gwalior)",
+   "id": "f35",
+   "name": "Ravi Srivastava",
+   "yrs": 35
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Srivastava (Gwalior)",
+   "id": "f36",
+   "name": "Ashita Srivastava",
+   "yrs": 33
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Tanay's friends",
+   "id": "f85",
+   "name": "Piyush Panchal"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "26",
+   "id": "pmxeas1gesdv7",
+   "name": "Yagnesh Salian"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Tanay's friends",
+   "id": "f91",
+   "name": "Advait Shirvaikar"
+  },
+  {
+   "side": "Groom",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Tanay's friends",
+   "id": "f92",
+   "name": "Bhavik Panchal"
+  },
+  {
+   "side": "Bride",
+   "gender": "M",
+   "age": "Adult",
+   "family": "Khandelwal (Kajal)",
+   "id": "f100",
+   "name": "Rounak Khandelwal",
+   "yrs": 36
+  },
+  {
+   "side": "Bride",
+   "gender": "F",
+   "age": "Adult",
+   "family": "Khandelwal (Kajal)",
+   "id": "f99",
+   "name": "Kajal Khandelwal",
+   "yrs": 33
   }
  ],
  "assign": {
@@ -1029,10 +1029,10 @@
   "f81": "604",
   "f82": "604",
   "f83": "605",
-  "f87": "K204",
-  "f91": "K608",
-  "f92": "K608",
-  "f102": "K204",
+  "f87": "K107",
+  "f91": "K607",
+  "f92": "K607",
+  "f102": "K107",
   "f105": "K205",
   "f106": "K205",
   "f119": "K302",
@@ -1042,32 +1042,30 @@
   "f103": "207",
   "f108": "K206",
   "f107": "K206",
-  "f30": "K108",
+  "f30": "K207",
   "f124": "K105",
   "f125": "K105",
   "f126": "K106",
   "f127": "K106",
   "f40": "K202",
   "f41": "K202",
-  "f99": "K207",
-  "f100": "K207",
-  "f35": "K107",
-  "f36": "K107",
+  "f35": "K204",
+  "f36": "K204",
   "f95": "303",
   "f96": "303",
   "f97": "205",
   "f98": "205",
   "f17": "201",
-  "f93": "K607",
-  "f94": "K607",
+  "f93": "K608",
+  "f94": "K608",
   "f7": "101",
   "f8": "101",
   "f5": "103",
   "f6": "103",
   "f86": "K201",
-  "f85": "K201",
+  "f85": "K101",
   "f59": "601",
-  "pmxeas1gesdv7": "K608",
+  "pmxeas1gesdv7": "K101",
   "pmxebhhyu5t6o": "602",
   "f42": "401",
   "f43": "401",
@@ -1080,9 +1078,9 @@
   "pmxg5ox2besq5": "304",
   "pmxg5ox2barf4": "304",
   "pmxg5ox2bqn0b": "304",
-  "f112": "K108",
-  "pmx256070pevc": "K101",
-  "f101": "K101",
+  "f112": "K207",
+  "pmx256070pevc": "K108",
+  "f101": "K108",
   "f16": "107",
   "f15": "107",
   "f2": "403",
@@ -1100,7 +1098,9 @@
   "f117": "K301",
   "pmxg8b2fu2rfg": "605",
   "pmxg8gsgz7tmu": "702",
-  "pmxg8gsgzw4qa": "702"
+  "pmxg8gsgzw4qa": "702",
+  "f100": "K303",
+  "f99": "K303"
  },
  "auto": {},
  "caps": {},
